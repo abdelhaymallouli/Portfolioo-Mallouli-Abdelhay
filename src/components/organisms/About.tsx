@@ -18,6 +18,8 @@ import { ABOUT, SITE } from "@/data/content";
  */
 export async function About() {
   const t = await getTranslations("about");
+  const paragraphs = t.raw("paragraphs") as string[];
+  const facts = t.raw("facts") as Array<{ label: string; value: string }>;
 
   const socialLabels: Record<SocialKey, string> = {
     github:   t("github"),
@@ -33,7 +35,7 @@ export async function About() {
       <GlowBackdrop />
 
       <Container className="relative z-10 pb-20 pt-section-sm md:pb-24 md:pt-section">
-        <SectionHeading tone="dark" title={ABOUT.heading} />
+        <SectionHeading tone="dark" title={t("heading")} />
 
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-5 lg:gap-16">
           {/* ---------------- Portrait ---------------- */}
@@ -71,7 +73,7 @@ export async function About() {
             </Reveal>
 
             <div className="mt-8 space-y-5">
-              {ABOUT.paragraphs.map((paragraph, index) => (
+              {paragraphs.map((paragraph, index) => (
                 <Reveal key={paragraph} delay={Math.min(index * 0.05, 0.2)}>
                   <p
                     className={
@@ -88,7 +90,7 @@ export async function About() {
 
             <Reveal delay={0.15}>
               <dl className="mt-10 grid gap-x-8 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-3">
-                {ABOUT.facts.map((fact) => (
+                {facts.map((fact) => (
                   <div key={fact.label}>
                     <Eyebrow as="dt" tone="dark">
                       {fact.label}

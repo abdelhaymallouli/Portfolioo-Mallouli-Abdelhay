@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/atoms/Button";
 import { GlowBackdrop } from "@/components/atoms/GlowBackdrop";
 import { SocialLinks, type SocialKey } from "@/components/atoms/SocialLinks";
 import { CopyEmail } from "@/components/molecules/CopyEmail";
-import { CONTACT, NAV_LINKS, SITE } from "@/data/content";
+import { NAV_LINKS, SITE } from "@/data/content";
 
 /**
  * Site footer — the closing statement, not just a sitemap.
@@ -89,8 +89,8 @@ export async function Footer() {
             <div className="max-w-[34rem]">
               <SectionHeading
                 tone="dark"
-                title={CONTACT.heading}
-                description={CONTACT.body}
+                title={t("contactHeading")}
+                description={t("contactBody")}
               />
             </div>
 
@@ -172,7 +172,7 @@ export async function Footer() {
               {SITE.name}
             </Link>
             <p className="mt-1 text-xs text-white/50">
-              © {year} · {SITE.positioning}
+              © {year} · {t("positioning")}
             </p>
           </div>
 

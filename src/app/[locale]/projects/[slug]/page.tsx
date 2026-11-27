@@ -21,8 +21,9 @@ import { ProjectSidebar } from "@/components/organisms/CaseStudy/ProjectSidebar"
 import { ProjectChallenges } from "@/components/organisms/CaseStudy/ProjectChallenges";
 import { ProjectMetrics } from "@/components/organisms/CaseStudy/ProjectMetrics";
 import {
+  getLocalizedProjectBySlug,
+  getLocalizedProjects,
   VISIBLE_PROJECTS,
-  getProjectBySlug,
   type ProjectImage,
 } from "@/data/projects";
 
@@ -43,7 +44,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = getLocalizedProjectBySlug(slug, locale);
 
   if (!project) {
     const t = await getTranslations({ locale, namespace: "caseStudy" });
@@ -86,12 +87,13 @@ export default async function ProjectCaseStudy({
   setRequestLocale(locale);
 
   const t = await getTranslations("caseStudy");
-  const index = VISIBLE_PROJECTS.findIndex((p) => p.slug === slug);
+  const localizedProjects = getLocalizedProjects(locale);
+  const index = localizedProjects.findIndex((p) => p.slug === slug);
 
   if (index === -1) notFound();
 
-  const project = VISIBLE_PROJECTS[index];
-  const next = VISIBLE_PROJECTS[(index + 1) % VISIBLE_PROJECTS.length];
+  const project = localizedProjects[index];
+  const next = localizedProjects[(index + 1) % localizedProjects.length];
 
   const live =
     project.links?.live && project.links.live !== "#" ? project.links.live : null;
@@ -111,11 +113,11 @@ export default async function ProjectCaseStudy({
   const metrics = project.metrics ?? [];
 
   const facts = [
-    { label: "Role", value: project.role },
-    { label: "Team", value: project.team },
-    { label: "Year", value: project.year },
-    { label: "Duration", value: project.duration },
-    { label: "Status", value: project.status },
+    { label: t("facts.role"), value: project.role },
+    { label: t("facts.team"), value: project.team },
+    { label: t("facts.year"), value: project.year },
+    { label: t("facts.duration"), value: project.duration },
+    { label: t("facts.status"), value: project.status },
   ].filter((fact): fact is { label: string; value: string } =>
     Boolean(fact.value),
   );

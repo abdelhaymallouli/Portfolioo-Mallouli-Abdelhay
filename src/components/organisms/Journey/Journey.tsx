@@ -29,10 +29,11 @@ const MilestoneDialog = dynamic(
  */
 export function Journey() {
   const t = useTranslations("journey");
+  const tCareer = useTranslations("career");
   const reduceMotion = useReducedMotion();
   const trackRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<Milestone | null>(null);
-  const milestones = useMemo(() => buildMilestones(), []);
+  const milestones = useMemo(() => buildMilestones(tCareer), [tCareer]);
 
   const { scrollYProgress } = useScroll({
     target: trackRef,

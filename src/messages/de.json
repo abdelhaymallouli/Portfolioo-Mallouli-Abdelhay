@@ -4,7 +4,7 @@
     "description": "Full-Stack Webentwickler & Software-Ingenieur für individuelle Webentwicklung, Website-Erstellung, Next.js, React, Laravel und Go. Entwickler für moderne Webanwendungen engagieren."
   },
   "nav": {
-    "work": "Arbeiten",
+    "work": "Projekte",
     "about": "Über mich",
     "journey": "Werdegang",
     "home": "{name} — Startseite",
@@ -32,10 +32,18 @@
     "linkedin": "LinkedIn",
     "email": "E-Mail",
     "resume": "Lebenslauf",
-    "getInTouch": "Kontakt aufnehmen"
+    "getInTouch": "Kontakt aufnehmen",
+    "positioning": "Individuelle Webentwicklung & Software-Engineering-Lösungen.",
+    "contactHeading": "Sprechen wir über Ihr Projekt.",
+    "contactBody": "Enge Zusammenarbeit mit Ihrem Team für Full-Stack-Systeme, die im Produktivbetrieb bestehen — vom Datenmodell bis zur Oberfläche. Wenn Sie genau solche Systeme bauen, erreichen Sie mich am schnellsten per E-Mail; ich antworte innerhalb von zwei Tagen."
   },
   "hero": {
-    "availability": "Verfügbar für {mode}"
+    "availability": "Verfügbar für {mode}",
+    "availabilityMode": "Festanstellung",
+    "headline": "Individuelle Webentwicklung & performante Webanwendungen.",
+    "intro": "Spezialisiert auf maßgeschneiderte Webentwicklung, Full-Stack-Anwendungen und skalierbare Backend-Architekturen. Hochperformante Websysteme mit React, Next.js, Laravel und Go.",
+    "primaryCta": "Projekte ansehen",
+    "secondaryCta": "Lebenslauf herunterladen"
   },
   "evidence": {
     "eyebrow": "Nachweise",
@@ -44,7 +52,21 @@
     "languages": "Sprachen",
     "certifications": "Zertifikate",
     "coreStack": "Stack & Ökosystem",
-    "more": "{count} weitere"
+    "more": "{count} weitere",
+    "stats": {
+      "hackathon": {
+        "label": "OFPPT Hackathon 2026",
+        "note": "Erster Platz mit CampusOS im vierköpfigen Team"
+      },
+      "integrations": {
+        "label": "Produktiv-Integrationen ausgeliefert",
+        "note": "Mattermost-Plugins zur Automatisierung von HR-Prozessen bei Pragmatic Minds"
+      },
+      "tests": {
+        "label": "Automatisierte Tests geschrieben",
+        "note": "61 PHPUnit-Tests bei AttendanceFlow, 69 bei CampusOS"
+      }
+    }
   },
   "certifications": {
     "credentials": "Qualifikationen",
@@ -65,6 +87,90 @@
       "Outlook": "Ausblick"
     }
   },
+  "career": {
+    "employmentType": {
+      "Full-time": "Festanstellung",
+      "Contract": "Werkvertrag",
+      "Internship": "Praktikum",
+      "Freelance": "Freiberuflich",
+      "remote": "remote"
+    },
+    "education": {
+      "baccalaureate": {
+        "programme": "Baccalauréat, Physik und Chemie",
+        "period": "2023 — 2024",
+        "detail": "Marokkanisches Abitur mit Schwerpunkt auf fortgeschrittener Mathematik und Naturwissenschaften.",
+        "details": [
+          "Fundierte Grundlagen in Mathematik: Analysis, komplexe Zahlen und Statistik.",
+          "Kernmodule in Physik: Mechanik, Elektrizitätslehre und Kernphysik.",
+          "Aufbau der analytischen Denkweise, auf der meine Softwareentwicklung aufbaut.",
+          "Zertifizierte Mehrsprachigkeit in Arabisch, Französisch und Englisch."
+        ]
+      },
+      "solicode-web": {
+        "programme": "Webentwicklung — Doppelzertifizierung Simplon & OFPPT",
+        "period": "2024 — 2025",
+        "detail": "Vollständiger Entwicklungszyklus in praxisorientierter Pädagogik — vom UI/UX-Design bis zum Backend.",
+        "details": [
+          "Entwurf nutzerzentrierter Oberflächen und Wireframes in Figma nach Design-Thinking- und Usability-Prinzipien.",
+          "Entwicklung dynamischer Backends in nativem PHP mit OOP und PDO für sicheren Datenbankzugriff.",
+          "Entwurf relationaler Datenbanken: MCD/MLD-Modelle, komplexes SQL und sichere CRUD-Operationen.",
+          "Umsetzung responsiver Frontends mit modernem JavaScript (ES6+), React (Hooks, Router) und Tailwind CSS.",
+          "Versionsverwaltung und Teamarbeit in Git/GitHub: Branching-Workflows, Pull Requests und Merges.",
+          "Durchführung von Projektzyklen nach Agile/Scrum vom ersten Entwurf bis zum Deployment."
+        ],
+        "certificateName": "Abschlusszertifikat: Webentwicklung"
+      },
+      "solicode-mobile": {
+        "programme": "Mobile- & Full-Stack-Entwicklung — Doppelzertifizierung Simplon & OFPPT",
+        "period": "2025 — 2026",
+        "detail": "Vertiefung in nativer Android-Entwicklung und Enterprise-Webarchitektur mit DevOps, automatisierten Tests und Serveradministration.",
+        "details": [
+          "Entwicklung nativer Android-Apps mit Kotlin und Jetpack Compose, MVVM und reaktivem State.",
+          "Architektur robuster Laravel-Backends: Eloquent ORM, eigene Middleware und REST-APIs.",
+          "API-Anbindung auf Mobile mit Retrofit und Coroutines für asynchrone Abläufe.",
+          "Umsetzung einer vollständigen Teststrategie — Unit- und Integrationstests mit PHPUnit und Mocking.",
+          "Professionelle Teamarbeit nach Scrum: GitFlow und strikte Code-Reviews.",
+          "System- und Webserver-Administration: Apache, VirtualHosts, IPv4-Routing, DNS/DHCP und SSL/TLS-Zertifikate."
+        ],
+        "certificateName": "Abschlusszertifikat: Mobile- & Full-Stack-Entwicklung"
+      }
+    },
+    "experience": {
+      "mooroot": {
+        "role": "Full-Stack- & KI-Entwickler",
+        "period": "Juni 2026 — Heute",
+        "summary": "End-to-End-Feature-Entwicklung und KI-Integration für eine Dokumentenplattform, die Markdown in gebrandete Präsentationen umwandelt.",
+        "achievements": [
+          "Entwurf und Umsetzung der UI- und Backend-Schichten (Laravel, Alpine.js, Tailwind CSS) zum Rendern und Strukturieren von Präsentationen.",
+          "Wartung und Optimierung einer Multi-Tenant-Architektur sowie einer automatisierten PDF-Pipeline mit Headless Chromium auf einem Linux-Server.",
+          "Qualitätssicherung durch SOLID-Prinzipien und TDD mit PHPUnit, um Layout-Regressionen im Render-Pfad zu verhindern."
+        ]
+      },
+      "pragmatic-minds": {
+        "role": "Backend- & Automatisierungsentwickler",
+        "period": "Juli 2025 — August 2025",
+        "summary": "Architektur und Auslieferung einer Reihe von Mattermost-Plugins und Go-Microservices zur Automatisierung interner HR-Prozesse.",
+        "achievements": [
+          "Entwicklung von Moco-bot in Go zur Automatisierung der Zeiterfassungs-Compliance durch Integration der Personio- und MOCO-APIs.",
+          "Implementierung eines Echtzeit-Kalendersynchronisations-Plugins über die Microsoft Graph API mit OAuth 2.0.",
+          "Entwurf einer sicheren, DSGVO-konformen Key-Value-Speicherung für interne Kollaborationsdaten.",
+          "Containerisierung aller Dienste mit Docker inklusive Hot-Reloading-Entwicklungsumgebungen."
+        ]
+      }
+    },
+    "outlook": {
+      "year": "Nächster Schritt",
+      "title": "Backend-Tiefe und ein starkes Team",
+      "detail": "Auf der Suche nach einer Full-Stack- oder Backend-Position, in der Codequalität und nachhaltige Architektur zählen und ich meine Erfahrung mit Tests und API-Design einbringen kann."
+    },
+    "languages": {
+      "ar": { "name": "Arabisch", "level": "Muttersprache" },
+      "en": { "name": "Englisch", "level": "B2/C1 — Verhandlungssicher" },
+      "fr": { "name": "Französisch", "level": "B1 — Mittelstufe" },
+      "de": { "name": "Deutsch", "level": "B1/B2 — Mittelstufe" }
+    }
+  },
   "skills": {
     "title": "Ökosystem & Kerntechnologien"
   },
@@ -73,7 +179,37 @@
     "emailPrompt": "Etwas nicht beantwortet? Schreiben Sie mir an",
     "hiringTitle": "Suchen Sie jemanden für eine passende Stelle?",
     "hiringBody": "Ich bin offen für Festanstellung, Werkverträge und freiberufliche Arbeit — vor Ort in Marokko oder remote. Gerne gehe ich jede der Fallstudien im Detail durch.",
-    "getInTouch": "Kontakt aufnehmen"
+    "getInTouch": "Kontakt aufnehmen",
+    "items": [
+      {
+        "question": "Welche Art von Position suchen Sie?",
+        "answer": "Full-Stack-Positionen in Festanstellung, auf Vertragsbasis oder freiberuflich. Ich schließe derzeit ein Praktikum bei Mooroot in Tanger ab und bin offen für Arbeit vor Ort in Marokko oder remote mit internationalen Teams. Ein Remote-Praktikum bei einem Unternehmen in Deutschland habe ich bereits erfolgreich abgeschlossen."
+      },
+      {
+        "question": "Wo befinden Sie sich und wie funktioniert die Zusammenarbeit über Zeitzonen hinweg?",
+        "answer": "Tanger, Marokko — UTC+1, die meiste Zeit des Jahres dieselbe Zeitzone wie Berlin und Paris und eine Stunde vor London. Während meines Praktikums bei Pragmatic Minds in Kirchheim unter Teck habe ich den gesamten deutschen Arbeitstag ohne Reibungsverluste mitgearbeitet."
+      },
+      {
+        "question": "Wie sieht Ihr Tech-Stack in der Praxis aus?",
+        "answer": "Laravel und PHP für den Großteil der Backend-Arbeit. Go überall dort, wo ein Dienst klein und schnell sein muss. React mit TypeScript im Frontend, meist über Inertia oder Next.js. Dazu MySQL und PostgreSQL, Docker, GitHub Actions und Tailwind. CampusOS und AttendanceFlow sind hier vollständig dokumentiert."
+      },
+      {
+        "question": "Wie nähern Sie sich einem unbekannten System?",
+        "answer": "Ich möchte zuerst das Datenmodell, die Systemgrenzen und mögliche Fehlerzustände verstehen, bevor ich auf die Feature-Liste schaue. Saubere Schichten zahlen sich nur aus, wenn sie früh festgelegt werden — in den ersten Tagen lese ich daher Migrationen und verfolge Requests Ende-zu-Ende."
+      },
+      {
+        "question": "Schreiben Sie wirklich Tests?",
+        "answer": "Ja. AttendanceFlow hat 61 PHPUnit-Tests und CampusOS 69 — mit gezielter Abdeckung für kritische Bereiche wie Token-Fälschung, Ablaufzeiten, Geofence-Grenzen, Subnetz-Prüfung und Score-Berechnung. TDD ist für mich der Weg, Korrektheit zu verifizieren, keine nachträgliche Kennzahl."
+      },
+      {
+        "question": "Wie gehen Sie mit Sicherheit und Datenschutz um?",
+        "answer": "RBAC, OAuth2 und DSGVO-bewusste Datenverarbeitung gehören in denselben Commit wie das Feature selbst, nicht in einen nachträglichen Check vor dem Launch. Bei CampusOS lief die gesamte KI-Inferenz lokal über Ollama und Mistral, damit regulierte Studierendendaten das Campus-Netzwerk nie verlassen."
+      },
+      {
+        "question": "Wie erreicht man Sie am schnellsten?",
+        "answer": "Per E-Mail an abdelhay.mallouli@gmail.com — ich antworte innerhalb von zwei Tagen. Lebenslauf und LinkedIn sind oben auf der Seite verlinkt, und ich stelle Ihnen jede der Fallstudien gerne persönlich vor."
+      }
+    ]
   },
   "showcase": {
     "watermark": "Projekte",
@@ -113,7 +249,14 @@
     "moreScreens": "Weitere Ansichten",
     "results": "Ergebnisse",
     "nextProject": "Nächstes Projekt",
-    "screenshots": "Screenshots"
+    "screenshots": "Screenshots",
+    "facts": {
+      "role": "Rolle",
+      "team": "Team",
+      "year": "Jahr",
+      "duration": "Dauer",
+      "status": "Status"
+    }
   },
   "bewerbung": {
     "metaTitle": "Bewerbung",
@@ -125,13 +268,36 @@
     "experience": "Berufserfahrung",
     "languages": "Sprachen",
     "close": "Sprechen wir.",
-    "availability": "Verfügbar für {modes}. Per E-Mail erreichen Sie mich am schnellsten."
+    "availability": "Verfügbar für {modes}. Per E-Mail erreichen Sie mich am schnellsten.",
+    "modes": "Festanstellung, Werkvertrag, freiberufliche Webentwicklung",
+    "eyebrow": "Bewerbung",
+    "headline": "Was ich in Ihr Team einbringe.",
+    "intro": "Was ich mache, wie ich arbeite und wo ich es eingesetzt habe — mit den technischen Details, die Entscheider vor dem ersten Gespräch brauchen.",
+    "pitch": [
+      "Ich liefere Ende-zu-Ende: Datenmodell, API, Oberfläche, Deployment. SOLID-Prinzipien und Atomic Design definieren klare Schnittstellen, sodass kein Feature an Übergaben hängen bleibt.",
+      "Ich teste dort, wo es zählt. TDD mit PHPUnit ist Teil meines Entwicklungsprozesses, kein nachträglicher Haken.",
+      "Ich habe Produktivsysteme mit Laravel, Go und KI-Integrationen ausgeliefert — im internen Team in Tanger ebenso wie remote für ein Team in Deutschland.",
+      "Ich schreibe Code für den nächsten Leser. Review-Feedback setze ich konstruktiv um, statt es zu verteidigen."
+    ]
   },
   "about": {
+    "heading": "Über mich",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "E-Mail",
-    "portraitPlaceholder": "{name} — Platzhalter für Porträt"
+    "portraitPlaceholder": "{name} — Platzhalter für Porträt",
+    "paragraphs": [
+      "Ich bin Full-Stack-Entwickler aus Tanger. Die meisten Systeme, an denen ich arbeite, haben reale Konsequenzen — Anwesenheitsnachweise, Prüfungszulassungen oder Risikobewertungen. Das erfordert eine andere Verantwortung als ein beliebiges Frontend-Feature.",
+      "Wenn ein System darüber entscheidet, ob jemand zur Prüfung zugelassen wird, zählt Korrektheit vor Cleverness. Ich beginne nicht bei der Oberfläche, sondern beim Datenmodell, durchdenke jeden Fehlerfall und baue das Frontend erst, wenn das Fundament steht.",
+      "Die Remote-Arbeit für ein deutsches Team hat meine Arbeitsweise geprägt. Ich konnte Entscheidungen nicht am Schreibtisch erklären — die Commit-Historie und der Code mussten über Zeitzonen und Sprachgrenzen hinweg für sich sprechen.",
+      "Im Backend verbringe ich die meiste Zeit, weil sich Fehler dort potenzieren. Eine Oberfläche lässt sich an einem Nachmittag neu gestalten, mit einem fehlerhaften Datenbankschema lebt man jahrelang. Aus demselben Grund betreibe ich KI auf eigener Infrastruktur statt externer APIs.",
+      "Ich habe mich mehr als einmal für Korrektheit statt Geschwindigkeit entschieden. Lieber übergebe ich vier Systeme, die ich Zeile für Zeile erklären kann, als zwanzig, die ich ungern wieder öffne."
+    ],
+    "facts": [
+      { "label": "Standort", "value": "Tanger, Marokko" },
+      { "label": "Fokus", "value": "Backend-Architektur, Full-Stack-Umsetzung" },
+      { "label": "Aktuell", "value": "Offen für neue Aufgaben" }
+    ]
   },
   "common": {
     "emailCopied": "E-Mail in die Zwischenablage kopiert"

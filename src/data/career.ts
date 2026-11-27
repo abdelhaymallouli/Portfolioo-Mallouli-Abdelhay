@@ -13,6 +13,7 @@ import type { TechKey } from "@/lib/tech-icons";
  */
 
 export interface EducationEntry {
+  id: "baccalaureate" | "solicode-web" | "solicode-mobile";
   school: string;
   /** Programme or diploma as it appears on the certificate. */
   programme: string;
@@ -35,6 +36,7 @@ export interface EducationEntry {
 
 export const EDUCATION: EducationEntry[] = [
   {
+    id: "baccalaureate",
     school: "Lycée Anoual",
     programme: "Baccalauréat, Physics and Chemistry",
     startDate: "2023-09-01",
@@ -52,6 +54,7 @@ export const EDUCATION: EducationEntry[] = [
     tech: ["Mathematics", "Physics", "Chemistry", "Logic & Analysis"],
   },
   {
+    id: "solicode-web",
     school: "SOLICODE — Centre de Solidarité Numérique",
     programme: "Web Development — dual Simplon & OFPPT certification",
     startDate: "2024-09-01",
@@ -86,6 +89,7 @@ export const EDUCATION: EducationEntry[] = [
     },
   },
   {
+    id: "solicode-mobile",
     school: "SOLICODE — Centre de Solidarité Numérique",
     programme: "Mobile & Full-Stack Development — dual Simplon & OFPPT certification",
     startDate: "2025-09-01",
@@ -129,6 +133,7 @@ export const JOURNEY_OUTLOOK = {
 export type EmploymentType = "Full-time" | "Contract" | "Internship" | "Freelance";
 
 export interface ExperienceEntry {
+  id: "mooroot" | "pragmatic-minds";
   company: string;
   /** Clean role title without parenthetical qualifiers. */
   role: string;
@@ -149,6 +154,7 @@ export interface ExperienceEntry {
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
+    id: "mooroot",
     company: "Mooroot",
     role: "Full Stack & AI Developer",
     employmentType: "Internship",
@@ -165,6 +171,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     stack: ["laravel", "php", "tailwind", "alpine"],
   },
   {
+    id: "pragmatic-minds",
     company: "Pragmatic Minds GmbH",
     role: "Backend & Automation Developer",
     employmentType: "Internship",
@@ -232,13 +239,14 @@ export const CERTIFICATIONS: Certification[] = [
 ];
 
 export interface SpokenLanguage {
+  id: "ar" | "en" | "fr" | "de";
   name: string;
   level: string;
 }
 
 export const LANGUAGES: SpokenLanguage[] = [
-  { name: "Arabic", level: "Native" },
-  { name: "English", level: "B2/C1 — Professional" },
-  { name: "French", level: "B1 — Intermediate" },
-  { name: "German", level: "B1/B2 — Intermediate" },
+  { id: "ar", name: "Arabic", level: "Native" },
+  { id: "en", name: "English", level: "B2/C1 — Professional" },
+  { id: "fr", name: "French", level: "B1 — Intermediate" },
+  { id: "de", name: "German", level: "B1/B2 — Intermediate" },
 ];

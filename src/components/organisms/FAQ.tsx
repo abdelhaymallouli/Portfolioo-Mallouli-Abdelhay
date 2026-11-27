@@ -4,7 +4,7 @@ import { Container, Section } from "@/components/atoms/Container";
 import { Card } from "@/components/atoms/Card";
 import { ButtonLink } from "@/components/atoms/Button";
 import { Reveal } from "@/components/motion/Reveal";
-import { FAQ as FAQ_ITEMS, SITE } from "@/data/content";
+import { SITE } from "@/data/content";
 
 /**
  * Frequently asked questions.
@@ -26,6 +26,7 @@ import { FAQ as FAQ_ITEMS, SITE } from "@/data/content";
  */
 export async function FAQ() {
   const t = await getTranslations("faq");
+  const faqItems = t.raw("items") as Array<{ question: string; answer: string }>;
 
   return (
     <Section id="faq">
@@ -77,7 +78,7 @@ export async function FAQ() {
 
           {/* ---------------- Right: accordion ---------------- */}
           <div>
-            {FAQ_ITEMS.map((item, index) => (
+            {faqItems.map((item, index) => (
               <Reveal key={item.question} delay={Math.min(index * 0.04, 0.2)}>
                 <details className="group border-b border-line">
                   {/*

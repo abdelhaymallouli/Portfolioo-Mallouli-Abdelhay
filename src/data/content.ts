@@ -131,6 +131,7 @@ export const ABOUT = {
  * ------------------------------------------------------------------ */
 
 export interface Stat {
+  id: "hackathon" | "integrations" | "tests";
   value: number;
   suffix?: string;
   prefix?: string;
@@ -141,31 +142,24 @@ export interface Stat {
 
 export const STATS: Stat[] = [
   {
+    id: "hackathon",
     value: 1,
     prefix: "#",
     label: "OFPPT Hackathon 2026",
     note: "First place, building CampusOS with a team of four",
   },
   {
+    id: "integrations",
     value: 6,
     label: "Production integrations shipped",
     note: "Mattermost plugins automating HR operations at Pragmatic Minds",
   },
   {
+    id: "tests",
     value: 130,
     suffix: "+",
     label: "Automated tests written",
     note: "61 PHPUnit tests on AttendanceFlow, 69 on CampusOS",
-  },
-  {
-    value: 2,
-    label: "Countries worked in",
-    note: "Morocco on-site, Germany remote",
-  },
-  {
-    value: 4,
-    label: "Languages spoken",
-    note: "Arabic, English, French and German",
   },
 ];
 

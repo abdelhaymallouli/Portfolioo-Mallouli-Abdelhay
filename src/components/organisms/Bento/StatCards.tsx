@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/atoms/Card";
 import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,6 +8,8 @@ import type { Stat } from "@/data/content";
 
 /** Lead metric card with subtle SVG grid backdrop. */
 export function LeadStatCard({ stat }: { stat: Stat }) {
+  const t = useTranslations("evidence");
+
   return (
     <Reveal className="h-full" offset={16}>
       <Card className="group relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden border border-line bg-card p-8 shadow-subtle">
@@ -46,13 +49,13 @@ export function LeadStatCard({ stat }: { stat: Stat }) {
             />
           </span>
           <span className="text-lg font-semibold tracking-tight text-ink">
-            {stat.label}
+            {t(`stats.${stat.id}.label`)}
           </span>
         </div>
 
         <div className="z-10">
           <span className="block text-sm leading-relaxed text-secondary">
-            {stat.note}
+            {t(`stats.${stat.id}.note`)}
           </span>
         </div>
       </Card>
@@ -68,6 +71,8 @@ export function SupportingStatCard({
   stat: Stat;
   delay?: number;
 }) {
+  const t = useTranslations("evidence");
+
   return (
     <Reveal delay={delay} offset={16}>
       <Card className="group flex h-full min-h-[240px] flex-col justify-between border border-line bg-card p-8 shadow-subtle">
@@ -79,10 +84,12 @@ export function SupportingStatCard({
               suffix={stat.suffix}
             />
           </span>
-          <p className="mt-3 text-base font-semibold text-ink">{stat.label}</p>
+          <p className="mt-3 text-base font-semibold text-ink">
+            {t(`stats.${stat.id}.label`)}
+          </p>
         </div>
         <p className="mt-4 text-xs leading-relaxed text-secondary">
-          {stat.note}
+          {t(`stats.${stat.id}.note`)}
         </p>
       </Card>
     </Reveal>

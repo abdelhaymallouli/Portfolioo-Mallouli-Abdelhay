@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 import { TECH } from "@/lib/tech-icons";
 import { Card } from "@/components/atoms/Card";
 import {
+  getLocalizedProjects,
   PROJECT_CATEGORIES,
-  VISIBLE_PROJECTS,
   type Project,
   type ProjectCategory,
 } from "@/data/projects";
@@ -109,7 +109,9 @@ function ProjectCard({ project }: { project: Project }) {
  * matches projects even when the word never appears in the prose.
  */
 export function ProjectGrid() {
+  const locale = useLocale();
   const t = useTranslations("projects");
+  const projects = useMemo(() => getLocalizedProjects(locale), [locale]);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<ProjectCategory | "All">(
     "All",
@@ -118,7 +120,7 @@ export function ProjectGrid() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
 
-    return VISIBLE_PROJECTS.filter((project) => {
+    return projects.filter((project) => {
       if (activeCategory !== "All" && !project.categories.includes(activeCategory)) {
         return false;
       }
@@ -134,7 +136,7 @@ export function ProjectGrid() {
         .toLowerCase()
         .includes(needle);
     });
-  }, [query, activeCategory]);
+  }, [projects, query, activeCategory]);
 
   const categories: (ProjectCategory | "All")[] = ["All", ...PROJECT_CATEGORIES];
 

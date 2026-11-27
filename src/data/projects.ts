@@ -1,4 +1,5 @@
 import type { TechKey } from "@/lib/tech-icons";
+import { PROJECTS_DE } from "./projects-de";
 
 /**
  * ============================================================
@@ -843,4 +844,61 @@ export const PROJECT_CATEGORIES = Array.from(
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return VISIBLE_PROJECTS.find((project) => project.slug === slug);
+}
+
+/**
+ * Applies locale-specific copy overlays onto a structural `Project` entry,
+ * leaving slugs, stacks, URLs, images, and metric numbers untouched.
+ */
+export function localizeProject(project: Project, locale: string): Project {
+  if (locale !== "de") return project;
+  const tr = PROJECTS_DE[project.slug];
+  if (!tr) return project;
+
+  return {
+    ...project,
+    tagline: tr.tagline,
+    summary: tr.summary,
+    role: tr.role,
+    status: tr.status ?? project.status,
+    duration: tr.duration ?? project.duration,
+    team: tr.team ?? project.team,
+    problem: tr.problem ?? project.problem,
+    solution: tr.solution ?? project.solution,
+    highlights: tr.highlights ?? project.highlights,
+    challenges: tr.challenges ?? project.challenges,
+    metrics: project.metrics?.map((metric, i) => ({
+      ...metric,
+      label: tr.metrics?.[i]?.label ?? metric.label,
+      note: tr.metrics?.[i]?.note ?? metric.note,
+    })),
+    cover: project.cover
+      ? {
+          ...project.cover,
+          alt: tr.coverAlt ?? project.cover.alt,
+          caption: tr.coverCaption ?? project.cover.caption,
+        }
+      : undefined,
+    gallery: project.gallery?.map((img, i) => ({
+      ...img,
+      alt: tr.gallery?.[i]?.alt ?? img.alt,
+      caption: tr.gallery?.[i]?.caption ?? img.caption,
+    })),
+  };
+}
+
+export function getLocalizedProjects(locale: string): Project[] {
+  return VISIBLE_PROJECTS.map((project) => localizeProject(project, locale));
+}
+
+export function getLocalizedFeaturedProjects(locale: string): Project[] {
+  return FEATURED_PROJECTS.map((project) => localizeProject(project, locale));
+}
+
+export function getLocalizedProjectBySlug(
+  slug: string,
+  locale: string,
+): Project | undefined {
+  const project = getProjectBySlug(slug);
+  return project ? localizeProject(project, locale) : undefined;
 }

@@ -45,7 +45,7 @@ export async function Hero() {
               <p className="inline-flex w-fit items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-1.5 pl-3 pr-4 text-caption text-white/70 backdrop-blur-sm">
                 <StatusDot />
                 {t("availability", {
-                  mode: SITE.availability.modes[0].toLowerCase(),
+                  mode: t("availabilityMode"),
                 })}
               </p>
             </Reveal>
@@ -59,14 +59,14 @@ export async function Hero() {
                * column width already does that job.
                */}
               <h1 className="text-balance text-display-sm font-semibold leading-[1.03] tracking-tight text-white sm:text-display-lg md:text-display-lg lg:text-display-xl">
-                {HERO.headline}
+                {t("headline")}
               </h1>
             </Reveal>
 
             <div className="lg:max-w-md lg:pt-3">
               <Reveal delay={0.1}>
                 <p className="text-pretty text-lead leading-[1.7] text-white/70">
-                  {HERO.intro}
+                  {t("intro")}
                 </p>
               </Reveal>
 
@@ -77,7 +77,7 @@ export async function Hero() {
                     size="lg"
                     className="border-white/25"
                   >
-                    {HERO.primaryCta.label}
+                    {t("primaryCta")}
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
                       aria-hidden="true"
@@ -91,7 +91,7 @@ export async function Hero() {
                     /* Secondary defaults to a light fill — inverted here. */
                     className="border-white/25 bg-white/5 text-white hover:border-white/40 hover:bg-white/10"
                   >
-                    {HERO.secondaryCta.label}
+                    {t("secondaryCta")}
                     <Download
                       className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-y-0.5"
                       aria-hidden="true"

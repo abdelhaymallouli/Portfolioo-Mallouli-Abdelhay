@@ -32,10 +32,18 @@
     "linkedin": "LinkedIn",
     "email": "Email",
     "resume": "Résumé",
-    "getInTouch": "Get in touch"
+    "getInTouch": "Get in touch",
+    "positioning": "Custom Web Development & Software Engineering Solutions.",
+    "contactHeading": "Let's talk about what you're building.",
+    "contactBody": "Working closely with your team to build full-stack systems that hold up under real use — from the schema to the interface. If that's the kind of work you're building, email is the fastest way to reach me, and I answer within two days."
   },
   "hero": {
-    "availability": "Available for {mode} work"
+    "availability": "Available for {mode} work",
+    "availabilityMode": "full-time",
+    "headline": "Custom Web Development & High-Performance Website Creation.",
+    "intro": "Specialized in custom website creation, full-stack web applications, and scalable backend architecture. Building high-performance web systems with React, Next.js, Laravel, and Go that scale seamlessly.",
+    "primaryCta": "View projects",
+    "secondaryCta": "Download résumé"
   },
   "evidence": {
     "eyebrow": "Evidence",
@@ -44,7 +52,21 @@
     "languages": "Languages",
     "certifications": "Certifications",
     "coreStack": "Core Stack & Ecosystem",
-    "more": "{count} more"
+    "more": "{count} more",
+    "stats": {
+      "hackathon": {
+        "label": "OFPPT Hackathon 2026",
+        "note": "First place, building CampusOS with a team of four"
+      },
+      "integrations": {
+        "label": "Production integrations shipped",
+        "note": "Mattermost plugins automating HR operations at Pragmatic Minds"
+      },
+      "tests": {
+        "label": "Automated tests written",
+        "note": "61 PHPUnit tests on AttendanceFlow, 69 on CampusOS"
+      }
+    }
   },
   "certifications": {
     "credentials": "Credentials",
@@ -65,6 +87,90 @@
       "Outlook": "Outlook"
     }
   },
+  "career": {
+    "employmentType": {
+      "Full-time": "Full-time",
+      "Contract": "Contract",
+      "Internship": "Internship",
+      "Freelance": "Freelance",
+      "remote": "remote"
+    },
+    "education": {
+      "baccalaureate": {
+        "programme": "Baccalauréat, Physics and Chemistry",
+        "period": "2023 — 2024",
+        "detail": "Moroccan National Baccalaureate, specialising in advanced mathematics and the physical sciences.",
+        "details": [
+          "Solid grounding in mathematics: calculus, complex numbers and statistics.",
+          "Core physics modules: mechanics, electricity and nuclear physics.",
+          "Built the analytical and problem-solving habits the engineering work rests on.",
+          "Certified multilingual proficiency in Arabic, French and English."
+        ]
+      },
+      "solicode-web": {
+        "programme": "Web Development — dual Simplon & OFPPT certification",
+        "period": "2024 — 2025",
+        "detail": "A full development lifecycle under an active-pedagogy model, from UI/UX design through to back-end systems.",
+        "details": [
+          "Designed user-centred interfaces and wireframes in Figma, applying design thinking and usability principles.",
+          "Built dynamic back-end systems in native PHP using OOP and PDO for secure database access.",
+          "Architected relational databases: MCD/MLD models, complex SQL and secure CRUD operations.",
+          "Built responsive front-ends with modern JavaScript (ES6+), React (Hooks, Router) and Tailwind CSS.",
+          "Managed versioning and team collaboration in Git/GitHub: branch workflows, pull requests and merges.",
+          "Ran project cycles under Agile/Scrum, from initial design through to deployment."
+        ],
+        "certificateName": "Certificate of Completion: Web Development"
+      },
+      "solicode-mobile": {
+        "programme": "Mobile & Full-Stack Development — dual Simplon & OFPPT certification",
+        "period": "2025 — 2026",
+        "detail": "Advanced specialisation in native Android and enterprise web architecture, with DevOps, automated testing and server administration.",
+        "details": [
+          "Built native Android applications in Kotlin and Jetpack Compose, using MVVM and reactive state.",
+          "Architected robust Laravel back-ends: Eloquent ORM, custom middleware and REST APIs.",
+          "Consumed APIs from mobile using Retrofit and Coroutines for asynchronous work.",
+          "Implemented a full automated testing strategy — unit and integration, with PHPUnit and mocking.",
+          "Worked to professional collaboration standards under Scrum: GitFlow and strict code review.",
+          "Covered systems and web server administration: Apache, VirtualHosts, IPv4 routing, DNS/DHCP and SSL/TLS certificates."
+        ],
+        "certificateName": "Certificate of Completion in Mobile & Full-Stack Development"
+      }
+    },
+    "experience": {
+      "mooroot": {
+        "role": "Full Stack & AI Developer",
+        "period": "June 2026 — Present",
+        "summary": "End-to-end feature development and AI integration for a document platform that converts Markdown into branded presentations.",
+        "achievements": [
+          "Designed and implemented the UI and back-end layers (Laravel, Alpine.js, Tailwind CSS) that render and structure presentations.",
+          "Maintained and tuned a multi-tenant architecture and an automated PDF pipeline running headless Chromium on a Linux server.",
+          "Held the quality line with SOLID principles and TDD in PHPUnit, which is what keeps layout regressions out of the render path."
+        ]
+      },
+      "pragmatic-minds": {
+        "role": "Backend & Automation Developer",
+        "period": "July 2025 — August 2025",
+        "summary": "Architected and shipped a suite of Mattermost plugins and Go microservices automating the company's HR processes.",
+        "achievements": [
+          "Built Moco-bot in Go, automating time-tracking compliance by integrating the Personio and MOCO APIs with targeted alerts.",
+          "Implemented a real-time calendar sync plugin over the Microsoft Graph API using OAuth 2.0.",
+          "Designed secure, GDPR-compliant key-value storage for internal collaboration data.",
+          "Containerised every service with Docker, with hot-reloading local development environments."
+        ]
+      }
+    },
+    "outlook": {
+      "year": "Next",
+      "title": "Backend depth, and a team to build with",
+      "detail": "Looking for a full-stack or back-end role where code quality and durable architecture matter, and where I can bring what I have built around testing and API design."
+    },
+    "languages": {
+      "ar": { "name": "Arabic", "level": "Native" },
+      "en": { "name": "English", "level": "B2/C1 — Professional" },
+      "fr": { "name": "French", "level": "B1 — Intermediate" },
+      "de": { "name": "German", "level": "B1/B2 — Intermediate" }
+    }
+  },
   "skills": {
     "title": "Ecosystem & Core Technologies"
   },
@@ -73,7 +179,37 @@
     "emailPrompt": "Anything not covered here? Email me at",
     "hiringTitle": "Hiring for a role I'd fit?",
     "hiringBody": "I'm open to full-time, contract and freelance work — on-site in Morocco or remote. Happy to walk through any of the case studies in detail.",
-    "getInTouch": "Get in touch"
+    "getInTouch": "Get in touch",
+    "items": [
+      {
+        "question": "What kind of work are you looking for?",
+        "answer": "Full-time, contract, or freelance full-stack roles. I'm finishing an internship at Mooroot in Tangier and open to on-site work in Morocco or remote work with teams elsewhere. I've already completed a remote engagement with a company in Germany, so the working model is proven, not theoretical."
+      },
+      {
+        "question": "Where are you based, and how does that work across time zones?",
+        "answer": "Tangier, Morocco — UTC+1, the same hour as Berlin and Paris for most of the year, and one ahead of London. During my internship with Pragmatic Minds in Kirchheim unter Teck, I worked the full German business day with no scheduling friction."
+      },
+      {
+        "question": "What does your stack actually look like in production?",
+        "answer": "Laravel and PHP for most backend work. Go where a service needs to be small and fast. React with TypeScript on the front end, usually over Inertia or Next.js. Around that: MySQL and PostgreSQL, Docker, GitHub Actions, and Tailwind. CampusOS and AttendanceFlow are both documented in full on this site if you want to see it in practice."
+      },
+      {
+        "question": "How do you approach a system you've never seen before?",
+        "answer": "I want the data model, the boundaries, and the failure modes before I want the feature list. Clean layering only pays off when it's decided early rather than patched in afterwards, so expect me to spend the first days reading migrations and tracing a request end to end, rather than shipping something that has to be unpicked later."
+      },
+      {
+        "question": "Do you write tests, or is that a stated preference?",
+        "answer": "I write them. AttendanceFlow has 61 PHPUnit tests and CampusOS has 69, with dedicated coverage for the parts that would be dangerous to get wrong: token forgery and expiry, geofence boundaries, subnet matching, score aggregation. TDD is how I verify a feature is correct — not a coverage number I chase afterwards."
+      },
+      {
+        "question": "How do you handle security and data protection?",
+        "answer": "RBAC, OAuth2, and GDPR-aware data handling belong in the same commit as the feature they protect, not a hardening pass before launch. On CampusOS that meant keeping the entire AI inference path on-premise, with Ollama and Mistral running locally, so regulated student data never left the campus network. Slower answers, in exchange for data residency — that trade-off wasn't close."
+      },
+      {
+        "question": "What's the fastest way to reach you?",
+        "answer": "Email: abdelhay.mallouli@gmail.com. I answer within two days. If it's easier to talk it through, my CV and LinkedIn are linked at the top of this page, and I'm happy to walk you through any of the case studies in more detail."
+      }
+    ]
   },
   "showcase": {
     "watermark": "Projects",
@@ -113,7 +249,14 @@
     "moreScreens": "More screens",
     "results": "Results",
     "nextProject": "Next project",
-    "screenshots": "Screenshots"
+    "screenshots": "Screenshots",
+    "facts": {
+      "role": "Role",
+      "team": "Team",
+      "year": "Year",
+      "duration": "Duration",
+      "status": "Status"
+    }
   },
   "bewerbung": {
     "metaTitle": "Bewerbung",
@@ -125,13 +268,36 @@
     "experience": "Experience",
     "languages": "Languages",
     "close": "Let's talk.",
-    "availability": "Available for {modes}. Email is the fastest way to reach me."
+    "availability": "Available for {modes}. Email is the fastest way to reach me.",
+    "modes": "Full-time, Contract, Freelance Web Development",
+    "eyebrow": "Application",
+    "headline": "What I'd bring to your team.",
+    "intro": "What I do, how I work, and where I've done it — written with the detail a technical interviewer wants before the first call, so we can start further along.",
+    "pitch": [
+      "I deliver end to end: schema, API, interface, deployment. SOLID principles and Atomic Design guide the seams, so a feature never stalls waiting on someone else's hand-off.",
+      "I test where it counts. TDD with PHPUnit is part of how I build a feature, not a box I tick afterward.",
+      "I've shipped production work in Laravel, Go, and AI-integrated tooling, with an in-house team in Tangier and a remote team in Germany.",
+      "I write for the next reader. Review feedback is something I act on rather than defend."
+    ]
   },
   "about": {
+    "heading": "About",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "Email",
-    "portraitPlaceholder": "{name} — portrait placeholder"
+    "portraitPlaceholder": "{name} — portrait placeholder",
+    "paragraphs": [
+      "I'm a full-stack developer based in Tangier. Most of the work I take on has real consequences attached — someone's attendance record, someone's exam eligibility, someone's risk score. That's a different kind of responsibility than shipping another feature nobody depends on.",
+      "When a system decides whether someone gets to sit an exam, correct beats clever every time. I don't start with the interface. I start with the data model, map out every failure mode, and only build the front end once I trust what's underneath it.",
+      "Working remotely for a team abroad changed how I write code. I couldn't explain decisions in person; the commit history had to speak for me across time zones and language barriers. I still write that way today — for whoever opens the file next.",
+      "Backend is where I stay longest because that's where mistakes compound. You can redesign an interface in an afternoon, but you live with a broken schema for years. It's the same reason I run AI on infrastructure I control rather than calling an external API — keeping sensitive data in-house is non-negotiable, even if response times are slightly slower.",
+      "I've chosen correctness over speed more than once. I'd rather hand you four systems I can explain line by line than twenty I'd rather not open again."
+    ],
+    "facts": [
+      { "label": "Based in", "value": "Tangier, Morocco" },
+      { "label": "Focus", "value": "Backend architecture, full-stack delivery" },
+      { "label": "Currently", "value": "Open to new roles" }
+    ]
   },
   "common": {
     "emailCopied": "Email copied to clipboard"

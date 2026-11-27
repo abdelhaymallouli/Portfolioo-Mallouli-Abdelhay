@@ -49,6 +49,8 @@ export default async function BewerbungPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("bewerbung");
+  const tCareer = await getTranslations("career");
+  const pitch = t.raw("pitch") as string[];
 
   return (
     <PageShell>
@@ -68,14 +70,14 @@ export default async function BewerbungPage({
 
         {/* Header */}
         <Reveal delay={0.05}>
-          <Eyebrow className="mt-10">{BEWERBUNG.eyebrow}</Eyebrow>
+          <Eyebrow className="mt-10">{t("eyebrow")}</Eyebrow>
 
           <h1 className="mt-6 text-balance text-display-sm font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-display-lg">
-            {BEWERBUNG.headline}
+            {t("headline")}
           </h1>
 
           <p className="mt-6 text-pretty text-lead leading-[1.7] text-secondary">
-            {BEWERBUNG.intro}
+            {t("intro")}
           </p>
         </Reveal>
 
@@ -104,7 +106,7 @@ export default async function BewerbungPage({
           <section className="mt-20 border-t border-line pt-12">
             <Eyebrow as="h2">{t("whatIBring")}</Eyebrow>
             <ul className="mt-8 space-y-5">
-              {BEWERBUNG.pitch.map((point) => (
+              {pitch.map((point) => (
                 <li
                   key={point}
                   className="flex gap-4 text-pretty text-lead leading-[1.7] text-secondary"
@@ -126,35 +128,39 @@ export default async function BewerbungPage({
             <Eyebrow as="h2">{t("experience")}</Eyebrow>
 
             <ol className="mt-8 space-y-10">
-              {EXPERIENCE.map((job) => (
-                <li key={`${job.company}-${job.period}`}>
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                    <h3 className="text-lead font-medium text-ink">
-                      {formatRoleTitle(job)}
-                    </h3>
-                    <span className="shrink-0 font-mono text-xs text-muted">
-                      {job.period}
-                    </span>
-                  </div>
+              {EXPERIENCE.map((job) => {
+                const achievements = tCareer.raw(
+                  `experience.${job.id}.achievements`,
+                ) as string[];
+                return (
+                  <li key={`${job.company}-${job.startDate}`}>
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <h3 className="text-lead font-medium text-ink">
+                        {formatRoleTitle(job, tCareer)}
+                      </h3>
+                      <span className="shrink-0 font-mono text-xs text-muted">
+                        {tCareer(`experience.${job.id}.period`)}
+                      </span>
+                    </div>
 
-                  <p className="mt-1 text-sm text-secondary">
-                    {job.company} · {job.location}
-                  </p>
+                    <p className="mt-1 text-sm text-secondary">
+                      {job.company} · {job.location}
+                    </p>
 
-                  <ul className="mt-4 space-y-2.5">
-                    {job.achievements.map((achievement) => (
-                      <li
-                        key={achievement}
-                        className="flex gap-3 text-pretty text-body leading-[1.65] text-secondary"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.6875rem] h-px w-3 shrink-0 bg-line-strong"
-                        />
-                        {achievement}
-                      </li>
-                    ))}
-                  </ul>
+                    <ul className="mt-4 space-y-2.5">
+                      {achievements.map((achievement) => (
+                        <li
+                          key={achievement}
+                          className="flex gap-3 text-pretty text-body leading-[1.65] text-secondary"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.6875rem] h-px w-3 shrink-0 bg-line-strong"
+                          />
+                          {achievement}
+                        </li>
+                      ))}
+                    </ul>
 
                   <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                     {job.stack.map((tech) => {
@@ -174,7 +180,8 @@ export default async function BewerbungPage({
                     })}
                   </ul>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </section>
         </Reveal>
@@ -186,11 +193,15 @@ export default async function BewerbungPage({
             <ul className="mt-8">
               {LANGUAGES.map((lang) => (
                 <li
-                  key={lang.name}
+                  key={lang.id}
                   className="flex items-baseline justify-between gap-6 border-b border-line py-4 last:border-b-0"
                 >
-                  <span className="text-body text-ink">{lang.name}</span>
-                  <span className="text-sm text-muted">{lang.level}</span>
+                  <span className="text-body text-ink">
+                    {tCareer(`languages.${lang.id}.name`)}
+                  </span>
+                  <span className="text-sm text-muted">
+                    {tCareer(`languages.${lang.id}.level`)}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -205,7 +216,7 @@ export default async function BewerbungPage({
             </h2>
             <p className="mt-3 text-pretty text-body leading-[1.7] text-secondary">
               {t("availability", {
-                modes: SITE.availability.modes.join(", ").toLowerCase(),
+                modes: t("modes").toLowerCase(),
               })}
             </p>
             <div className="mt-7">

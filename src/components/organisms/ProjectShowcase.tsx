@@ -1,11 +1,14 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/atoms/Container";
 import { ButtonLink } from "@/components/atoms/Button";
 import { Watermark } from "@/components/atoms/Watermark";
 import { ProjectShowcaseCard } from "@/components/molecules/ProjectShowcaseCard";
 import { Reveal } from "@/components/motion/Reveal";
-import { FEATURED_PROJECTS, VISIBLE_PROJECTS } from "@/data/projects";
+import {
+  getLocalizedFeaturedProjects,
+  VISIBLE_PROJECTS,
+} from "@/data/projects";
 
 /**
  * Column spans on a 14-track bed, cycling 9/5 then 5/9.
@@ -40,7 +43,9 @@ const SIZES = [
  * imagery first, with the written detail living on each case-study route.
  */
 export async function ProjectShowcase() {
+  const locale = await getLocale();
   const t = await getTranslations("showcase");
+  const featured = getLocalizedFeaturedProjects(locale);
 
   return (
     <section
@@ -69,7 +74,7 @@ export async function ProjectShowcase() {
          * the word is cut, not floating clear of it.
          */}
         <div className="relative z-10 mt-14 grid grid-cols-1 gap-6 md:mt-28 md:grid-cols-14 lg:mt-40">
-          {FEATURED_PROJECTS.slice(0, 4).map((project, index) => (
+          {featured.slice(0, 4).map((project, index) => (
             <Reveal
               key={project.slug}
               delay={index * 0.05}
