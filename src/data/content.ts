@@ -1,5 +1,3 @@
-import type { TechKey } from "@/lib/tech-icons";
-
 /**
  * ============================================================
  * SITE CONTENT
@@ -127,102 +125,6 @@ export const ABOUT = {
 } as const;
 
 /* ------------------------------------------------------------------ *
- * ENGINEERING PHILOSOPHY
- * Principles that shape your decisions. Each needs a real position —
- * something another developer could reasonably disagree with.
- *
- * @deprecated Philosophy section removed from the page. Keep this data
- * or delete it — the Philosophy component has been removed.
- * ------------------------------------------------------------------ */
-
-export interface Principle {
-  /** Short title. Two or three words. */
-  title: string;
-  /** One or two sentences stating the position and why you hold it. */
-  body: string;
-}
-
-export const PRINCIPLES: Principle[] = [
-  {
-    title: "Architecture first",
-    body: "SOLID principles and N-tier boundaries are decided before the first line of a feature is written. Moving a seam later costs far more than drawing it correctly the first time.",
-  },
-  {
-    title: "TDD, not test theater",
-    body: "Tests are written against the behavior a user or another system depends on, and verified with PHPUnit before a feature is considered done — not added afterward to hit a coverage number.",
-  },
-  {
-    title: "Componentized by design",
-    body: "Atomic Design keeps UI systems modular and white-label-ready from the start, so a new client workspace is a configuration change, not a rebuild.",
-  },
-  {
-    title: "Maintainability over cleverness",
-    body: "The next person to read this code — often me, some months later — matters more than a concise trick. Clean, organized code is part of the deliverable, not a nice-to-have.",
-  },
-  {
-    title: "Security is not a phase",
-    body: "RBAC, OAuth2, and GDPR-aware handling of data belong in the same commit as the feature they protect, not in a hardening pass before launch.",
-  },
-  {
-    title: "Discipline in version control",
-    body: "Git Flow isn't bureaucracy. It's what keeps a codebase structurally intact when several people are shipping into it at once.",
-  },
-];
-
-/* ------------------------------------------------------------------ *
- * SKILLS
- * Categorised chips. No percentages, no proficiency bars — they imply
- * a precision that doesn't exist and invite scepticism.
- *
- * @deprecated Not currently rendered on any page. Keep for future use
- * or delete once a consumer is confirmed unnecessary.
- * ------------------------------------------------------------------ */
-
-export interface SkillGroup {
-  title: string;
-  /** Technologies with icons — keys from `@/lib/tech-icons`. */
-  items: TechKey[];
-  /** Plain-text entries for things without a recognisable logo. */
-  extras?: string[];
-}
-
-export const SKILLS: SkillGroup[] = [
-  {
-    title: "Backend",
-    items: ["laravel", "php", "go", "mysql"],
-    extras: ["PostgreSQL", "REST & GraphQL APIs", "RBAC", "SOLID", "TDD (PHPUnit)"],
-  },
-  {
-    title: "Frontend",
-    items: ["react", "nextjs", "typescript", "tailwind"],
-    extras: ["GraphQL", "React Query", "Alpine.js", "Atomic Design"],
-  },
-  {
-    title: "Infrastructure",
-    items: ["docker", "githubactions"],
-    extras: ["Linux (Apache)", "CI/CD", "Astro"],
-  },
-  {
-    title: "Practice",
-    items: ["gitflow", "figma"],
-    extras: ["Code review", "ESLint / Prettier", "Clean architecture", "Client presentation"],
-  },
-  {
-    title: "Also working with",
-    items: [],
-    extras: [
-      "Django",
-      "Python (automation / Selenium)",
-      "Kotlin (Jetpack Compose)",
-      "OAuth2 / OpenID",
-      "Microsoft Graph API",
-      "Claude API",
-      "GDPR compliance",
-    ],
-  },
-];
-
-/* ------------------------------------------------------------------ *
  * STATISTICS
  * Numbers that are true and checkable. Every one of these is derived
  * from work documented elsewhere on this site — nothing aspirational.
@@ -265,28 +167,6 @@ export const STATS: Stat[] = [
     label: "Languages spoken",
     note: "Arabic, English, French and German",
   },
-];
-
-/* ------------------------------------------------------------------ *
- * PROGRAMMING LANGUAGES
- * The languages actually written in production, ordered by how much
- * of the work is in them.
- *
- * Kept separate from SKILLS, which groups by architectural layer —
- * "what I write in" and "what I build with" are different questions,
- * and deriving one from the other would mix frameworks into the list.
- *
- * @deprecated Not currently imported anywhere. Keep for future use
- * or delete once confirmed unnecessary.
- * ------------------------------------------------------------------ */
-
-export const DEV_LANGUAGES: TechKey[] = [
-  "php",
-  "go",
-  "typescript",
-  "javascript",
-  "python",
-  "kotlin",
 ];
 
 /* ------------------------------------------------------------------ *

@@ -12,8 +12,9 @@ import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
 import { Marquee } from "@/components/molecules/Marquee";
 import { CertRow } from "@/components/molecules/CertRow";
-import { TECH, type TechKey } from "@/lib/tech-icons";
+import { TECH } from "@/lib/tech-icons";
 import { STATS } from "@/data/content";
+import { CORE_STACK } from "@/data/skills";
 import { CERTIFICATIONS, LANGUAGES } from "@/data/career";
 
 const CertificationsDialog = dynamic(
@@ -28,34 +29,6 @@ const CertificationsDialog = dynamic(
  * The three numbers, read from STATS rather than re-typed.
  */
 const [LEAD_STAT, ...SUPPORTING_STATS] = STATS;
-
-/*
- * Every technology in the set, ordered by how central it is to the work
- * rather than alphabetically.
- */
-const TECH_MARQUEE: TechKey[] = [
-  "laravel",
-  "php",
-  "go",
-  "react",
-  "nextjs",
-  "typescript",
-  "javascript",
-  "kotlin",
-  "python",
-  "tailwind",
-  "alpine",
-  "inertia",
-  "vite",
-  "mysql",
-  "postgresql",
-  "sqlite",
-  "docker",
-  "githubactions",
-  "gitflow",
-  "ollama",
-  "figma",
-];
 
 /**
  * How many certifications the card lists before deferring to the dialog.
@@ -211,7 +184,7 @@ export function Bento() {
                 </Eyebrow>
 
                 <Marquee duration="40s" label={t("coreStack")}>
-                  {TECH_MARQUEE.map((key) => {
+                  {CORE_STACK.map((key) => {
                     const { Icon, label } = TECH[key];
                     return (
                       <div
