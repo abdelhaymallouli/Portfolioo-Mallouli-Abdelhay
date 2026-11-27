@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/atoms/Container";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { TECH } from "@/lib/tech-icons";
@@ -8,13 +6,13 @@ import { ECOSYSTEM_EXTRAS, ECOSYSTEM_TECH } from "@/data/skills";
 
 /**
  * Technologies section — mirrors the "Trusted by fast-growing startups"
- * logo-grid pattern from the reference, adapted for a developer portfolio.
+ * logo-grid pattern, adapted for a developer portfolio.
  *
- * Icons come from the central TECH registry and lists come from `@/data/skills`.
+ * Server component: icons come from the central TECH registry and lists
+ * come from `@/data/skills`, avoiding shipping the icon map to the client.
  */
-
-export function Skills() {
-  const t = useTranslations("skills");
+export async function Skills() {
+  const t = await getTranslations("skills");
 
   return (
     <section
@@ -22,14 +20,12 @@ export function Skills() {
       className="relative w-full border-t border-line bg-canvas py-12 md:py-16"
     >
       <Container className="max-w-7xl">
-        {/* Label matching the reference's mono uppercase eyebrow */}
         <Reveal offset={8}>
           <p className="text-center font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted">
             {t("title")}
           </p>
         </Reveal>
 
-        {/* Icon grid */}
         <RevealGroup
           as="div"
           className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-4 md:gap-x-10 md:gap-y-6"
@@ -56,10 +52,8 @@ export function Skills() {
           })}
         </RevealGroup>
 
-        {/* Divider */}
         <div className="mx-auto mt-6 h-px max-w-3xl bg-gradient-to-r from-transparent via-line-strong to-transparent" />
 
-        {/* Plain-text extras — tools without a logo mark */}
         <RevealGroup
           as="div"
           className="mx-auto mt-5 flex max-w-5xl flex-wrap items-center justify-center gap-x-3 gap-y-3"

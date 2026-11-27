@@ -2,7 +2,7 @@
 
 import { useEffect, useCallback, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +39,8 @@ export function Modal({
   maxWidth?: string;
   children: ReactNode;
 }) {
+  const reduceMotion = useReducedMotion();
+
   /* ── Scroll lock ─────────────────────────────────────────────── */
   useEffect(() => {
     if (!open) return;
@@ -76,7 +78,7 @@ export function Modal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22, ease: "easeOut" }}
+          transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
           onClick={onBackdropClick}
           aria-modal="true"
           role="dialog"
@@ -90,10 +92,10 @@ export function Modal({
           {/* ── Panel ── */}
           <motion.div
             key="panel"
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: reduceMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "relative w-full",
               maxWidth,

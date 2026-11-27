@@ -1,14 +1,12 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Card } from "@/components/atoms/Card";
 import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Stat } from "@/data/content";
 
 /** Lead metric card with subtle SVG grid backdrop. */
-export function LeadStatCard({ stat }: { stat: Stat }) {
-  const t = useTranslations("evidence");
+export async function LeadStatCard({ stat }: { stat: Stat }) {
+  const t = await getTranslations("evidence");
 
   return (
     <Reveal className="h-full" offset={16}>
@@ -64,14 +62,14 @@ export function LeadStatCard({ stat }: { stat: Stat }) {
 }
 
 /** Supporting numeric metric card. */
-export function SupportingStatCard({
+export async function SupportingStatCard({
   stat,
   delay = 0.05,
 }: {
   stat: Stat;
   delay?: number;
 }) {
-  const t = useTranslations("evidence");
+  const t = await getTranslations("evidence");
 
   return (
     <Reveal delay={delay} offset={16}>

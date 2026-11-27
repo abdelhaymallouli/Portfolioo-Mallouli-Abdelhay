@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Card } from "@/components/atoms/Card";
 import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Marquee } from "@/components/molecules/Marquee";
@@ -8,8 +6,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TECH, type TechKey } from "@/lib/tech-icons";
 
 /** Bento card rendering the core technology stack on an infinite marquee. */
-export function CoreStackCard({ stack }: { stack: TechKey[] }) {
-  const t = useTranslations("evidence");
+export async function CoreStackCard({ stack }: { stack: TechKey[] }) {
+  const t = await getTranslations("evidence");
 
   return (
     <Reveal delay={0.25} offset={16} className="md:col-span-2">

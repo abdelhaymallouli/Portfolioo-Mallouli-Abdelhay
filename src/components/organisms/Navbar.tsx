@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useLenis } from "lenis/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
@@ -36,6 +36,7 @@ export function Navbar({
   darkHero?: boolean;
 }) {
   const t = useTranslations("nav");
+  const reduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [passedHero, setPassedHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -66,9 +67,19 @@ export function Navbar({
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = "hidden";
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+
     return () => {
-      document.body.style.overflow = "";
+      html.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
@@ -101,13 +112,13 @@ export function Navbar({
     <AnimatePresence>
       {passedHero && (
         <motion.button
-          initial={{ opacity: 0, y: 16, scale: 0.85 }}
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 16, scale: 0.85 }}
-          transition={{ duration: 0.3, ease: [0, 0, 0.2, 1] }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.85 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0, 0, 0.2, 1] }}
           onClick={scrollToTop}
           aria-label={t("backToTop")}
-          className="fixed bottom-8 right-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-primary shadow-lift transition-all duration-200 hover:scale-110 hover:shadow-xl"
+          className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-primary shadow-lift transition-all duration-200 hover:scale-110 hover:shadow-xl sm:bottom-8 sm:right-8"
         >
           <ArrowUp className="h-5 w-5 text-ink" aria-hidden="true" />
         </motion.button>
@@ -118,9 +129,9 @@ export function Navbar({
     {!nearFooter && (
     <motion.header
       initial={{ opacity: 1, y: 0 }}
-      animate={{ opacity: nearFooter ? 0 : 1, y: nearFooter ? -80 : 0 }}
-      exit={{ opacity: 0, y: -80 }}
-      transition={{ duration: 0.35, ease: [0, 0, 0.2, 1] }}
+      animate={{ opacity: nearFooter ? 0 : 1, y: reduceMotion ? 0 : nearFooter ? -80 : 0 }}
+      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -80 }}
+      transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0, 0, 0.2, 1] }}
       className="fixed inset-x-0 top-4 z-50 mx-auto w-full lg:max-w-[calc(100%-4rem)]">
       <Container>
         <div
@@ -242,7 +253,7 @@ export function Navbar({
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3, ease: [0, 0, 0.2, 1] }}
+                transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0, 0, 0.2, 1] }}
                 className="overflow-hidden md:hidden"
               >
                 <div className="flex flex-col px-4 pb-4 sm:px-5">

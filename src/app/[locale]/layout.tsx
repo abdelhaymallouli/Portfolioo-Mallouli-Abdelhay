@@ -122,102 +122,108 @@ export async function generateMetadata({
 }
 
 /**
- * Multi-entity JSON-LD structured data for Google & Search Engine indexing.
+ * Builds multi-entity JSON-LD structured data localized for the active locale.
  */
-const STRUCTURED_DATA = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": `${SITE.url}/#person`,
-    name: SITE.name,
-    jobTitle: SITE.role,
-    description:
-      "Full Stack Web Developer & Software Engineer specializing in custom web development, website creation, Next.js, React, Laravel, and Go.",
-    email: `mailto:${SITE.email}`,
-    url: SITE.url,
-    telephone: SITE.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Tangier",
-      addressCountry: "Morocco",
-    },
-    sameAs: [SITE.github, SITE.linkedin],
-    knowsAbout: [
-      "Web Development",
-      "Website Creation",
-      "Custom Software Development",
-      "Full Stack Web Development",
-      "React.js",
-      "Next.js",
-      "Laravel",
-      "Go",
-      "TypeScript",
-      "API Architecture",
-    ],
-    knowsLanguage: LANGUAGES.map((language) => language.name),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${SITE.url}/#organization`,
-    name: `${SITE.name} — Web Development & Custom Software Services`,
-    url: SITE.url,
-    logo: `${SITE.url}/logo/Logo_Primary.png`,
-    image: `${SITE.url}/logo/Logo_Primary.png`,
-    description:
-      "Professional web development services, custom website creation, and software engineering.",
-    telephone: SITE.phone,
-    email: SITE.email,
-    priceRange: "$$",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Tangier",
-      addressCountry: "Morocco",
-    },
-    areaServed: "Worldwide",
-    serviceType: [
-      "Web Development",
-      "Website Creation",
-      "Custom Web Application Development",
-      "Full Stack Software Engineering",
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Web Development Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Custom Website Creation",
-            description:
-              "High-performance website development tailored to business objectives.",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Full Stack Web Application Development",
-            description:
-              "End-to-end web software development using Next.js, React, Laravel, and Go.",
-          },
-        },
-      ],
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${SITE.url}/#website`,
-    url: SITE.url,
-    name: `${SITE.name} — Custom Web Development & Software Creation`,
-    publisher: {
+function buildStructuredData({
+  role,
+  description,
+}: {
+  role: string;
+  description: string;
+}) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
       "@id": `${SITE.url}/#person`,
+      name: SITE.name,
+      jobTitle: role,
+      description,
+      email: `mailto:${SITE.email}`,
+      url: SITE.url,
+      telephone: SITE.phone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tangier",
+        addressCountry: "Morocco",
+      },
+      sameAs: [SITE.github, SITE.linkedin],
+      knowsAbout: [
+        "Web Development",
+        "Website Creation",
+        "Custom Software Development",
+        "Full Stack Web Development",
+        "React.js",
+        "Next.js",
+        "Laravel",
+        "Go",
+        "TypeScript",
+        "API Architecture",
+      ],
+      knowsLanguage: LANGUAGES.map((language) => language.name),
     },
-    inLanguage: ["en", "de"],
-  },
-];
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": `${SITE.url}/#organization`,
+      name: `${SITE.name} — Web Development & Custom Software Services`,
+      url: SITE.url,
+      logo: `${SITE.url}/logo/Logo_Primary.png`,
+      image: `${SITE.url}/logo/Logo_Primary.png`,
+      description,
+      telephone: SITE.phone,
+      email: SITE.email,
+      priceRange: "$$",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Tangier",
+        addressCountry: "Morocco",
+      },
+      areaServed: "Worldwide",
+      serviceType: [
+        "Web Development",
+        "Website Creation",
+        "Custom Web Application Development",
+        "Full Stack Software Engineering",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Web Development Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Custom Website Creation",
+              description:
+                "High-performance website development tailored to business objectives.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Full Stack Web Application Development",
+              description:
+                "End-to-end web software development using Next.js, React, Laravel, and Go.",
+            },
+          },
+        ],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: `${SITE.name} — Custom Web Development & Software Creation`,
+      publisher: {
+        "@id": `${SITE.url}/#person`,
+      },
+      inLanguage: ["en", "de"],
+    },
+  ];
+}
 
 export const viewport: Viewport = {
   colorScheme: "light",
@@ -254,6 +260,11 @@ export default async function RootLayout({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "nav" });
+  const tMeta = await getTranslations({ locale, namespace: "meta" });
+  const structuredData = buildStructuredData({
+    role: tMeta("role"),
+    description: tMeta("description"),
+  });
 
   return (
     <html
@@ -274,7 +285,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           /* Serialised from structured literals we control — no untrusted input. */
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
 
         <a

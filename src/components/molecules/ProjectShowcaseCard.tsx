@@ -94,14 +94,15 @@ export function ProjectShowcaseCard({
           )}
 
           {/*
-           * Desktop hover overlay (md+): fades in on hover/focus via Framer
-           * variants. Hidden on mobile so the persistent label below is never
-           * obscured by an invisible glass div.
+           * Desktop hover overlay (md+ with true hover capability): fades in on
+           * hover/focus via Framer variants. Hidden on touch devices even at
+           * tablet/desktop widths (e.g. 768px iPad) so the persistent label
+           * below stays visible where hover never fires.
            */}
           <motion.div
             variants={panel}
             transition={{ duration: 0.3, ease: EASE }}
-            className="surface-glass absolute inset-0 hidden flex-col justify-between rounded-3xl p-6 md:flex md:p-8"
+            className="surface-glass absolute inset-0 hidden flex-col justify-between rounded-3xl p-6 [@media(hover:hover)]:md:flex md:p-8"
           >
             <motion.div
               variants={row}
@@ -136,14 +137,13 @@ export function ProjectShowcaseCard({
           </motion.div>
 
           {/*
-           * Mobile-only persistent label — always visible on touch where
-           * hover never fires. A gradient scrim keeps the text legible
-           * regardless of what colour the screenshot is underneath.
-           * Hidden on md+ where the hover overlay takes over.
+           * Persistent label — always visible on mobile AND on touch devices
+           * at any viewport width where `@media (hover: hover)` is false.
+           * Hidden only on md+ devices that actually support pointer hover.
            */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 rounded-b-3xl bg-gradient-to-t from-black/80 to-transparent px-5 pb-5 pt-12 md:hidden"
+            className="absolute inset-x-0 bottom-0 rounded-b-3xl bg-gradient-to-t from-black/80 to-transparent px-5 pb-5 pt-12 [@media(hover:hover)]:md:hidden"
           >
             <p className="text-base font-semibold leading-snug tracking-tight text-white">
               {project.title}

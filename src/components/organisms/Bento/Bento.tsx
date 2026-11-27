@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Container, Section } from "@/components/atoms/Container";
 import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { STATS } from "@/data/content";
@@ -14,11 +12,11 @@ import { CoreStackCard } from "./CoreStackCard";
 const [LEAD_STAT, ...SUPPORTING_STATS] = STATS;
 
 /**
- * Bento — evidence grid composing metrics, spoken languages,
- * verifiable certifications, and the core technology marquee.
+ * Bento — Server Component composing metrics, spoken languages,
+ * verifiable certifications (interactive island), and the core tech marquee.
  */
-export function Bento() {
-  const t = useTranslations("evidence");
+export async function Bento() {
+  const t = await getTranslations("evidence");
 
   return (
     <Section id="credentials" className="bg-subtle py-20 md:py-30">

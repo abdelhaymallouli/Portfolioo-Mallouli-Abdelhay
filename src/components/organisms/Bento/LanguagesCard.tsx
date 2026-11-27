@@ -1,15 +1,17 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Card } from "@/components/atoms/Card";
 import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Reveal } from "@/components/motion/Reveal";
 import type { SpokenLanguage } from "@/data/career";
 
 /** Bento card listing spoken languages and localized proficiency levels. */
-export function LanguagesCard({ languages }: { languages: SpokenLanguage[] }) {
-  const t = useTranslations("evidence");
-  const tCareer = useTranslations("career");
+export async function LanguagesCard({
+  languages,
+}: {
+  languages: SpokenLanguage[];
+}) {
+  const t = await getTranslations("evidence");
+  const tCareer = await getTranslations("career");
 
   return (
     <Reveal delay={0.15} offset={16} className="md:col-span-1">
