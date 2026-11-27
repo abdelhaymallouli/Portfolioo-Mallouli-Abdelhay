@@ -8,15 +8,19 @@ import type { TechKey } from "@/lib/tech-icons";
  * would carry, split out of `content.ts` because it is the part that
  * changes on a different clock from the site's copy.
  *
- * `Journey` derives its whole sequence from these arrays, so adding a
- * programme or a role here is enough to place it on the timeline.
+ * `Journey` derives its whole sequence from these arrays using structured
+ * `startDate` / `endDate` fields rather than parsing human-readable strings.
  */
 
 export interface EducationEntry {
   school: string;
   /** Programme or diploma as it appears on the certificate. */
   programme: string;
-  /** e.g. "2024 — 2025" */
+  /** ISO date ("YYYY-MM-DD") used for reliable chronological sorting. */
+  startDate: string;
+  /** ISO date ("YYYY-MM-DD"), omitted if ongoing. */
+  endDate?: string;
+  /** Display label, e.g. "2024 — 2025". */
   period: string;
   location: string;
   /** One sentence for the card. */
@@ -33,6 +37,8 @@ export const EDUCATION: EducationEntry[] = [
   {
     school: "Lycée Anoual",
     programme: "Baccalauréat, Physics and Chemistry",
+    startDate: "2023-09-01",
+    endDate: "2024-06-30",
     period: "2023 — 2024",
     location: "Tangier, Morocco",
     detail:
@@ -48,6 +54,8 @@ export const EDUCATION: EducationEntry[] = [
   {
     school: "SOLICODE — Centre de Solidarité Numérique",
     programme: "Web Development — dual Simplon & OFPPT certification",
+    startDate: "2024-09-01",
+    endDate: "2025-06-30",
     period: "2024 — 2025",
     location: "Tangier, Morocco",
     detail:
@@ -80,6 +88,8 @@ export const EDUCATION: EducationEntry[] = [
   {
     school: "SOLICODE — Centre de Solidarité Numérique",
     programme: "Mobile & Full-Stack Development — dual Simplon & OFPPT certification",
+    startDate: "2025-09-01",
+    endDate: "2026-06-30",
     period: "2025 — 2026",
     location: "Tangier, Morocco",
     detail:
@@ -116,9 +126,19 @@ export const JOURNEY_OUTLOOK = {
     "Looking for a full-stack or back-end role where code quality and durable architecture matter, and where I can bring what I have built around testing and API design.",
 } as const;
 
+export type EmploymentType = "Full-time" | "Contract" | "Internship" | "Freelance";
+
 export interface ExperienceEntry {
   company: string;
+  /** Clean role title without parenthetical qualifiers. */
   role: string;
+  employmentType: EmploymentType;
+  remote?: boolean;
+  /** ISO date ("YYYY-MM-DD") used for reliable chronological sorting. */
+  startDate: string;
+  /** ISO date ("YYYY-MM-DD"), omitted when the role is ongoing. */
+  endDate?: string;
+  /** Display label, e.g. "June 2026 — Present". */
   period: string;
   location: string;
   logo?: string;
@@ -130,7 +150,9 @@ export interface ExperienceEntry {
 export const EXPERIENCE: ExperienceEntry[] = [
   {
     company: "Mooroot",
-    role: "Full Stack & AI Developer (Internship)",
+    role: "Full Stack & AI Developer",
+    employmentType: "Internship",
+    startDate: "2026-06-01",
     period: "June 2026 — Present",
     location: "Tangier, Morocco",
     summary:
@@ -144,7 +166,11 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
   {
     company: "Pragmatic Minds GmbH",
-    role: "Backend & Automation Developer (Internship, remote)",
+    role: "Backend & Automation Developer",
+    employmentType: "Internship",
+    remote: true,
+    startDate: "2025-07-01",
+    endDate: "2025-08-31",
     period: "July 2025 — August 2025",
     location: "Kirchheim unter Teck, Germany",
     summary:
@@ -202,7 +228,7 @@ export const CERTIFICATIONS: Certification[] = [
     issuer: "Udemy",
     date: "2024",
     href: "https://www.udemy.com/certificate/UC-e1caa10f-61d7-4149-abc2-388e4987d3f2/",
-  }
+  },
 ];
 
 export interface SpokenLanguage {

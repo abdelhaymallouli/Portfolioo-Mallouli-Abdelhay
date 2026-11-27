@@ -12,6 +12,7 @@ import { CopyEmail } from "@/components/molecules/CopyEmail";
 import { TECH } from "@/lib/tech-icons";
 import { BEWERBUNG, SITE } from "@/data/content";
 import { EXPERIENCE, LANGUAGES } from "@/data/career";
+import { formatRoleTitle } from "@/utils/career";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -129,7 +130,7 @@ export default async function BewerbungPage({
                 <li key={`${job.company}-${job.period}`}>
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <h3 className="text-lead font-medium text-ink">
-                      {job.role}
+                      {formatRoleTitle(job)}
                     </h3>
                     <span className="shrink-0 font-mono text-xs text-muted">
                       {job.period}
