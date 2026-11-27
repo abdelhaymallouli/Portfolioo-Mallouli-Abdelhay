@@ -10,6 +10,8 @@ import { Card } from "@/components/atoms/Card";
 import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
+import { Marquee } from "@/components/molecules/Marquee";
+import { CertRow } from "@/components/molecules/CertRow";
 import { TECH, type TechKey } from "@/lib/tech-icons";
 import { STATS } from "@/data/content";
 import { CERTIFICATIONS, LANGUAGES } from "@/data/career";
@@ -23,17 +25,13 @@ const CertificationsDialog = dynamic(
 );
 
 /*
- * The three numbers, read from STATS rather than re-typed. The values were
- * hard-coded here as `CLIENTS_SERVED_VAL = 6` and `COUNTRIES_VAL = 2` beside a
- * `STATS[0]` lookup — so two of the three cards silently ignored the data file
- * they appeared to come from.
+ * The three numbers, read from STATS rather than re-typed.
  */
 const [LEAD_STAT, ...SUPPORTING_STATS] = STATS;
 
 /*
- * Every technology in the set, ordered by how central it is to the work rather
- * than alphabetically — the first names to scroll past are the ones worth
- * being read. Previously ten of these were listed and eleven silently omitted.
+ * Every technology in the set, ordered by how central it is to the work
+ * rather than alphabetically.
  */
 const TECH_MARQUEE: TechKey[] = [
   "laravel",
@@ -59,19 +57,11 @@ const TECH_MARQUEE: TechKey[] = [
   "figma",
 ];
 
-/*
- * Two copies, and the track translates exactly -50% — so the second copy lands
- * where the first began and the loop is seamless at any list length. The old
- * version animated to a hard-coded `-1000` px, a distance unrelated to the
- * real content width, which is why the strip visibly jumped on repeat.
- */
-const MARQUEE_TECH = [...TECH_MARQUEE, ...TECH_MARQUEE];
-
 /**
  * How many certifications the card lists before deferring to the dialog.
  *
- * Four is a layout constraint, not a preference: the card shares a grid row
- * with Languages, and a fifth entry makes it the taller of the two.
+ * Four is a layout constraint: the card shares a grid row with Languages,
+ * and a fifth entry makes it the taller of the two.
  */
 const CERTS_SHOWN = 4;
 
@@ -90,7 +80,7 @@ export function Bento() {
 
         {/* Lead stat left, everything else in a two-column stack at right. */}
         <div className="mt-16 flex min-h-[500px] flex-col gap-4 lg:grid lg:grid-cols-3">
-          
+
           {/* Card 1: the lead stat, over a grid graphic background */}
           <Reveal className="h-full" offset={16}>
             <Card className="group relative overflow-hidden flex h-full flex-col justify-between p-8 bg-card border border-line shadow-subtle min-h-[360px]">
@@ -119,9 +109,6 @@ export function Bento() {
                 </span>
               </div>
 
-              {/* The note alone. A hard-coded sentence about TDD used to be
-                  appended here, which silently contradicted the stat the day
-                  the lead metric changed. */}
               <div className="z-10">
                 <span className="block text-sm leading-relaxed text-secondary">
                   {LEAD_STAT.note}
@@ -132,7 +119,7 @@ export function Bento() {
 
           {/* Column containing Cards 2 & 3 (Right hand stacked grid) */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:col-span-2 lg:grid-cols-2">
-            
+
             {/* Cards 2 & 3: the supporting numbers, straight from STATS. */}
             {SUPPORTING_STATS.slice(0, 2).map((stat, i) => (
               <Reveal key={stat.label} delay={0.05 + i * 0.05} offset={16}>
@@ -174,63 +161,25 @@ export function Bento() {
             {/*
              * Card 5: Certifications.
              *
-             * Four of the six, with the rest behind the dialog: at full length
-             * the list outgrew its grid row and pushed the card taller than the
-             * one beside it. Four is what fits without the tile changing shape.
-             *
-             * Each row is a link — every entry carries a verifiable `href`, and
-             * a credential nobody can check is barely a credential. Titles wrap
-             * rather than truncate: "Deploy Scalable React Apps on the Cloud"
-             * cut off at the card edge read as a vaguer certificate than it is.
+             * Four of the full set, with the rest behind the dialog.
+             * Each row links directly to its credential — a credential
+             * nobody can verify is barely a credential.
              */}
             <Reveal delay={0.2} offset={16} className="md:col-span-1">
               <Card className="flex h-full flex-col border border-line bg-card p-8 shadow-subtle">
                 <Eyebrow as="h3">{t("certifications")}</Eyebrow>
                 <ul className="mt-5 flex flex-col divide-y divide-line">
-                  {CERTIFICATIONS.slice(0, CERTS_SHOWN).map((cert) => {
-                    const body = (
-                      <>
-                        <span className="min-w-0 flex-1 pr-3">
-                          <span className="block text-sm font-medium text-ink">
-                            {cert.title}
-                          </span>
-                          <span className="mt-0.5 block text-xs text-muted">
-                            {cert.issuer}
-                          </span>
-                        </span>
-                        <span className="shrink-0 font-mono text-xs text-muted">
-                          {cert.date}
-                        </span>
-                      </>
-                    );
-
-                    return (
-                      <li key={cert.title} className="first:pt-0 last:pb-0">
-                        {cert.href ? (
-                          <a
-                            href={cert.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-start justify-between gap-2 py-2.5 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                          >
-                            {body}
-                          </a>
-                        ) : (
-                          <span className="flex items-start justify-between gap-2 py-2.5">
-                            {body}
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
+                  {CERTIFICATIONS.slice(0, CERTS_SHOWN).map((cert) => (
+                    <li key={cert.title} className="first:pt-0 last:pb-0">
+                      <CertRow cert={cert} />
+                    </li>
+                  ))}
                 </ul>
 
                 {/*
                  * `mt-auto` pins this to the bottom of the card, so the trigger
-                 * sits on the same line regardless of how tall the titles wrap.
-                 * Only rendered when something is actually hidden — with six
-                 * entries and four shown it always is, but the card should not
-                 * offer to reveal nothing if the data shrinks.
+                 * sits on the same baseline regardless of how tall titles wrap.
+                 * Only rendered when something is actually hidden.
                  */}
                 {CERTIFICATIONS.length > CERTS_SHOWN && (
                   <button
@@ -254,50 +203,29 @@ export function Bento() {
               </Card>
             </Reveal>
 
-            {/* Card 6: the full stack, on an infinite marquee. */}
+            {/* Card 6: the full stack on an infinite marquee. */}
             <Reveal delay={0.25} offset={16} className="md:col-span-2">
               <Card className="relative flex min-h-[120px] flex-col justify-center overflow-hidden border border-line bg-card p-8 shadow-subtle">
                 <Eyebrow as="h4" className="mb-4">
                   {t("coreStack")}
                 </Eyebrow>
 
-                <div className="relative flex w-full items-center overflow-hidden py-2">
-                  {/* Edge fades, so names enter and leave rather than clipping. */}
-                  <div className="pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-12 bg-gradient-to-r from-card to-transparent" />
-                  <div className="pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-12 bg-gradient-to-l from-card to-transparent" />
-
-                  {/*
-                   * The track holds two identical halves and translates by
-                   * exactly -50%, so the second half arrives where the first
-                   * started and the seam is invisible at any list length.
-                   *
-                   * `w-max` is load-bearing: the track must size to its content.
-                   * With the previous `min-w-full` the halves were stretched to
-                   * the container and -50% no longer lined them up.
-                   */}
-                  <div
-                    className="marquee-track"
-                    style={{ "--marquee-duration": "40s" } as React.CSSProperties}
-                  >
-                    {MARQUEE_TECH.map((key, i) => {
-                      const { Icon, label } = TECH[key];
-                      return (
-                        <div
-                          key={`${key}-${i}`}
-                          /* The duplicated half is decorative — it would
-                             otherwise read the whole stack out twice. */
-                          aria-hidden={i >= TECH_MARQUEE.length}
-                          className="flex shrink-0 cursor-default select-none items-center gap-2.5 pr-8 text-muted transition-colors duration-200 hover:text-ink"
-                        >
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                          <span className="whitespace-nowrap text-sm font-semibold tracking-tight">
-                            {label}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                <Marquee duration="40s" label={t("coreStack")}>
+                  {TECH_MARQUEE.map((key) => {
+                    const { Icon, label } = TECH[key];
+                    return (
+                      <div
+                        key={key}
+                        className="flex shrink-0 cursor-default select-none items-center gap-2.5 pr-8 text-muted transition-colors duration-200 hover:text-ink"
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                        <span className="whitespace-nowrap text-sm font-semibold tracking-tight">
+                          {label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </Marquee>
               </Card>
             </Reveal>
 

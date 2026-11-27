@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -76,7 +77,23 @@ export function Navbar({
   // page, which never change `pathname`, so an effect would miss them.
   const closeMenu = () => setMenuOpen(false);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  /*
+   * Use Lenis for the scroll-to-top FAB so the easing stays consistent with
+   * the rest of the page. `window.scrollTo` bypasses Lenis and produces a
+   * jarring jump when smooth-scroll is active on desktop.
+   *
+   * Lenis is null on mobile/touch (SmoothScroll disables it on coarse
+   * pointers) and when `prefers-reduced-motion` is on. In those cases the
+   * hook returns null and we fall back to the native instant scroll.
+   */
+  const lenis = useLenis();
+  const scrollToTop = () => {
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
+  };
 
   return (
     <>

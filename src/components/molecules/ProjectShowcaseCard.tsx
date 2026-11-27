@@ -20,18 +20,18 @@ const MotionLink = motion.create(Link);
 /**
  * Image-led project tile for the showcase grid.
  *
- * The detail panel is hidden until the card is hovered or focused, then fades
- * up over a blurred scrim. Keeping it hidden at rest is what lets the grid
- * read as photography rather than as a wall of text — the imagery carries the
- * first impression and the words arrive on demand.
+ * Desktop (md+): title/tagline panel fades in on hover/focus over a glass scrim.
+ * Mobile (<md):  a persistent gradient label at the bottom of every card ensures
+ *                the title is always visible — touch devices have no hover state,
+ *                so the animated overlay would leave the cards unlabeled.
  *
- * Framer Motion drives it rather than CSS because the panel and its two rows
+ * Framer Motion drives the desktop overlay because the panel and its two rows
  * stagger, which `:hover` alone cannot sequence.
  *
  * The variants live on the anchor rather than a wrapper: `whileFocus` fires
  * only for the element that actually receives focus, so a wrapper would leave
- * the panel unreachable by keyboard. One anchor per tile also means one tab
- * stop, and hover state and focus state are the same state.
+ * the panel unreachable by keyboard. One anchor per tile = one tab stop, and
+ * hover state and focus state share the same variant.
  */
 export function ProjectShowcaseCard({
   project,
@@ -93,10 +93,15 @@ export function ProjectShowcaseCard({
             </div>
           )}
 
+          {/*
+           * Desktop hover overlay (md+): fades in on hover/focus via Framer
+           * variants. Hidden on mobile so the persistent label below is never
+           * obscured by an invisible glass div.
+           */}
           <motion.div
             variants={panel}
             transition={{ duration: 0.3, ease: EASE }}
-            className="surface-glass absolute inset-0 flex flex-col justify-between rounded-3xl p-6 md:p-8"
+            className="surface-glass absolute inset-0 hidden flex-col justify-between rounded-3xl p-6 md:flex md:p-8"
           >
             <motion.div
               variants={row}
@@ -129,6 +134,27 @@ export function ProjectShowcaseCard({
               </span>
             </motion.div>
           </motion.div>
+
+          {/*
+           * Mobile-only persistent label — always visible on touch where
+           * hover never fires. A gradient scrim keeps the text legible
+           * regardless of what colour the screenshot is underneath.
+           * Hidden on md+ where the hover overlay takes over.
+           */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 rounded-b-3xl bg-gradient-to-t from-black/80 to-transparent px-5 pb-5 pt-12 md:hidden"
+          >
+            <p className="text-base font-semibold leading-snug tracking-tight text-white">
+              {project.title}
+            </p>
+            <p className="mt-1 line-clamp-2 text-sm leading-5 text-white/70">
+              {project.tagline}
+            </p>
+            <p className="mt-1.5 text-xs font-medium text-white/50">
+              {project.categories.slice(0, 2).join(", ")}
+            </p>
+          </div>
         </div>
       </MotionLink>
     </div>

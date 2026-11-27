@@ -27,7 +27,6 @@
     "allProjects": "Alle Projekte",
     "evidence": "Nachweise",
     "journey": "Werdegang",
-    "philosophy": "Philosophie",
     "faq": "FAQ",
     "github": "GitHub",
     "linkedin": "LinkedIn",
@@ -65,11 +64,6 @@
       "Role": "Position",
       "Outlook": "Ausblick"
     }
-  },
-  "philosophy": {
-    "eyebrow": "Philosophie",
-    "title": "Wie ich technische Entscheidungen treffe.",
-    "description": "Positionen, zu denen ich durch das Ausliefern und Warten von Produktivsystemen gekommen bin. Jede davon ist ein Kompromiss, den ich im Review vertreten würde."
   },
   "skills": {
     "title": "Ökosystem & Kerntechnologien"

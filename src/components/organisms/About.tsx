@@ -1,20 +1,12 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { SiGithub, FaLinkedin } from "@/lib/icons";
-import { Mail } from "lucide-react";
 import { Container } from "@/components/atoms/Container";
 import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { GlowBackdrop } from "@/components/atoms/GlowBackdrop";
+import { SocialLinks, type SocialKey } from "@/components/atoms/SocialLinks";
 import { Reveal } from "@/components/motion/Reveal";
 import { ABOUT, SITE } from "@/data/content";
-
-/** `key` selects the sr-only label from the catalogue — see Footer. */
-const SOCIALS = [
-  { key: "github", href: SITE.github, Icon: SiGithub },
-  { key: "linkedin", href: SITE.linkedin, Icon: FaLinkedin },
-  { key: "email", href: `mailto:${SITE.email}`, Icon: Mail },
-] as const;
 
 /**
  * About — a full-bleed dark band with the portrait beside the story.
@@ -26,6 +18,12 @@ const SOCIALS = [
  */
 export async function About() {
   const t = await getTranslations("about");
+
+  const socialLabels: Record<SocialKey, string> = {
+    github:   t("github"),
+    linkedin: t("linkedin"),
+    email:    t("email"),
+  };
 
   return (
     <section
@@ -69,25 +67,7 @@ export async function About() {
           {/* ---------------- Story ---------------- */}
           <div className="flex flex-col lg:col-span-3">
             <Reveal delay={0.05}>
-              <ul className="flex items-center gap-3 lg:justify-end">
-                {SOCIALS.map(({ key, href, Icon }) => (
-                  <li key={key}>
-                    <a
-                      href={href}
-                      target={href.startsWith("http") ? "_blank" : undefined}
-                      rel={
-                        href.startsWith("http")
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-white/60 transition-colors duration-200 ease-out hover:border-white/40 hover:text-white"
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                      <span className="sr-only">{t(key)}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <SocialLinks labels={socialLabels} className="lg:justify-end" />
             </Reveal>
 
             <div className="mt-8 space-y-5">
@@ -113,9 +93,7 @@ export async function About() {
                     <Eyebrow as="dt" tone="dark">
                       {fact.label}
                     </Eyebrow>
-                    <dd className="mt-2 text-body text-white">
-                      {fact.value}
-                    </dd>
+                    <dd className="mt-2 text-body text-white">{fact.value}</dd>
                   </div>
                 ))}
               </dl>

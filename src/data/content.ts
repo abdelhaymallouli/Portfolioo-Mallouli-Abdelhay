@@ -40,8 +40,8 @@ export const SITE = {
    * "resume.pdf" among a dozen others.
    */
   resumeHref: "/resume/Resume_Abdelhay_Mallouli.pdf",
-  /** Booking link for the interview CTA. Cal.com, Calendly, etc. */
-  schedulingHref: "https://cal.com/",
+  /** Booking link for the interview CTA (Cal.com, Calendly, etc.). Leave empty to hide the CTA. */
+  schedulingHref: "",
 
   availability: {
     open: true,
@@ -130,6 +130,9 @@ export const ABOUT = {
  * ENGINEERING PHILOSOPHY
  * Principles that shape your decisions. Each needs a real position —
  * something another developer could reasonably disagree with.
+ *
+ * @deprecated Philosophy section removed from the page. Keep this data
+ * or delete it — the Philosophy component has been removed.
  * ------------------------------------------------------------------ */
 
 export interface Principle {
@@ -170,6 +173,9 @@ export const PRINCIPLES: Principle[] = [
  * SKILLS
  * Categorised chips. No percentages, no proficiency bars — they imply
  * a precision that doesn't exist and invite scepticism.
+ *
+ * @deprecated Not currently rendered on any page. Keep for future use
+ * or delete once a consumer is confirmed unnecessary.
  * ------------------------------------------------------------------ */
 
 export interface SkillGroup {
@@ -269,6 +275,9 @@ export const STATS: Stat[] = [
  * Kept separate from SKILLS, which groups by architectural layer —
  * "what I write in" and "what I build with" are different questions,
  * and deriving one from the other would mix frameworks into the list.
+ *
+ * @deprecated Not currently imported anywhere. Keep for future use
+ * or delete once confirmed unnecessary.
  * ------------------------------------------------------------------ */
 
 export const DEV_LANGUAGES: TechKey[] = [

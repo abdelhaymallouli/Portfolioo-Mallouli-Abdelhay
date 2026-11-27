@@ -85,14 +85,16 @@ export default async function BewerbungPage({
               <Download className="h-4 w-4" aria-hidden="true" />
               {t("downloadResume")}
             </ButtonLink>
-            <ButtonLink
-              href={SITE.schedulingHref}
-              variant="secondary"
-              size="lg"
-            >
-              {t("scheduleCall")}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
+            {SITE.schedulingHref && (
+              <ButtonLink
+                href={SITE.schedulingHref}
+                variant="secondary"
+                size="lg"
+              >
+                {t("scheduleCall")}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+            )}
           </div>
         </Reveal>
 

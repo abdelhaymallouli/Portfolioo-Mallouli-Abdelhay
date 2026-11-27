@@ -17,11 +17,11 @@ const ARROW_MATRIX = [
   [0, 0, 0, 1, 0],
 ] as const;
 
-/** Marker box dimensions per size, and how far it travels on hover. */
+/** Marker box dimensions per size. */
 const MARKER_GEOMETRY: Record<Size, string> = {
-  sm: "size-7 group-hover/btn:left-[calc(100%-1.9rem)]",
-  md: "size-8 group-hover/btn:left-[calc(100%-2.3rem)]",
-  lg: "size-10 group-hover/btn:left-[calc(100%-2.8rem)]",
+  sm: "size-7",
+  md: "size-8",
+  lg: "size-10",
 };
 
 /**
@@ -33,7 +33,7 @@ function Marker({ size }: { size: Size }) {
       aria-hidden="true"
       className={cn(
         "absolute inset-y-0 left-1 z-10 my-auto flex flex-col items-center justify-center",
-        "rounded-sm bg-primary transition-all duration-700 ease-in-out",
+        "rounded-sm bg-primary transition-transform duration-300 ease-out",
         "group-hover/btn:rotate-180",
         MARKER_GEOMETRY[size],
       )}
@@ -119,12 +119,13 @@ export function ButtonLink({
   const body = (
     <>
       {marked && <Marker size={size} />}
-      <span
-        className={cn(
-          "inline-flex items-center gap-2 transition-opacity duration-700 ease-in-out",
-          marked ? "text-white group-hover/btn:opacity-0" : "",
-        )}
-      >
+      {/*
+       * Label stays fully visible at all times. The original `group-hover/btn:opacity-0`
+       * faded the text out as the marker swept across — the button appeared blank
+       * mid-hover, which looked broken and made the action unclear. The marker
+       * animation is enough visual feedback on its own.
+       */}
+      <span className="inline-flex items-center gap-2 text-white">
         {children}
       </span>
     </>
@@ -182,12 +183,13 @@ export function Button({
       {...rest}
     >
       {marked && <Marker size={size} />}
-      <span
-        className={cn(
-          "inline-flex items-center gap-2 transition-opacity duration-700 ease-in-out",
-          marked ? "text-white group-hover/btn:opacity-0" : "",
-        )}
-      >
+      {/*
+       * Label stays fully visible at all times. The original `group-hover/btn:opacity-0`
+       * faded the text out as the marker swept across — the button appeared blank
+       * mid-hover, which looked broken and made the action unclear. The marker
+       * animation provides enough visual feedback on its own.
+       */}
+      <span className="inline-flex items-center gap-2 text-white">
         {children}
       </span>
     </button>

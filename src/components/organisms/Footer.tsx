@@ -1,25 +1,14 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { SiGithub, FaLinkedin } from "@/lib/icons";
 import { Container } from "@/components/atoms/Container";
 import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { ButtonLink } from "@/components/atoms/Button";
 import { GlowBackdrop } from "@/components/atoms/GlowBackdrop";
+import { SocialLinks, type SocialKey } from "@/components/atoms/SocialLinks";
 import { CopyEmail } from "@/components/molecules/CopyEmail";
 import { CONTACT, NAV_LINKS, SITE } from "@/data/content";
-
-/**
- * Icon links in the bottom bar. `key` selects the sr-only label from the
- * catalogue — GitHub and LinkedIn are proper nouns and identical in both
- * locales, but "Email" is not.
- */
-const SOCIALS = [
-  { key: "github", href: SITE.github, Icon: SiGithub },
-  { key: "linkedin", href: SITE.linkedin, Icon: FaLinkedin },
-  { key: "email", href: `mailto:${SITE.email}`, Icon: Mail },
-] as const;
 
 /**
  * Site footer — the closing statement, not just a sitemap.
@@ -41,6 +30,12 @@ export async function Footer() {
   const tNav = await getTranslations("nav");
   const year = new Date().getFullYear();
 
+  const socialLabels: Record<SocialKey, string> = {
+    github:   t("github"),
+    linkedin: t("linkedin"),
+    email:    t("email"),
+  };
+
   const columns = [
     {
       heading: t("navigate"),
@@ -57,16 +52,16 @@ export async function Footer() {
       links: [
         { label: t("evidence"), href: "/#credentials" },
         { label: t("journey"), href: "/#journey" },
-        { label: t("faq"), href: "/#faq" },
+        { label: t("faq"),     href: "/#faq" },
       ],
     },
     {
       heading: t("connect"),
       links: [
-        { label: t("github"), href: SITE.github },
+        { label: t("github"),   href: SITE.github },
         { label: t("linkedin"), href: SITE.linkedin },
-        { label: t("email"), href: `mailto:${SITE.email}` },
-        { label: t("resume"), href: SITE.resumeHref },
+        { label: t("email"),    href: `mailto:${SITE.email}` },
+        { label: t("resume"),   href: SITE.resumeHref },
       ],
     },
   ];
@@ -181,23 +176,7 @@ export async function Footer() {
             </p>
           </div>
 
-          <ul className="flex items-center gap-3">
-            {SOCIALS.map(({ key, href, Icon }) => (
-              <li key={key}>
-                <a
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    href.startsWith("http") ? "noopener noreferrer" : undefined
-                  }
-                  className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-white/60 transition-colors duration-200 ease-out hover:border-white/40 hover:text-white"
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span className="sr-only">{t(key)}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks labels={socialLabels} />
         </div>
       </Container>
     </footer>

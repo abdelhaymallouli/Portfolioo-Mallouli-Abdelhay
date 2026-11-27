@@ -27,7 +27,6 @@
     "allProjects": "All projects",
     "evidence": "Evidence",
     "journey": "Journey",
-    "philosophy": "Philosophy",
     "faq": "FAQ",
     "github": "GitHub",
     "linkedin": "LinkedIn",
@@ -65,11 +64,6 @@
       "Role": "Role",
       "Outlook": "Outlook"
     }
-  },
-  "philosophy": {
-    "eyebrow": "Philosophy",
-    "title": "How I make engineering decisions.",
-    "description": "Positions I arrived at by shipping and maintaining production systems. Each one is a trade-off I would defend in review."
   },
   "skills": {
     "title": "Ecosystem & Core Technologies"
