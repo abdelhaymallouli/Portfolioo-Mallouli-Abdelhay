@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { useRef } from "react";
+import { useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { useMotionPreference } from "@/hooks/useMotionPreference";
 
 /**
  * Reading-progress bar pinned to the top of the viewport.
@@ -10,7 +12,8 @@ import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
  * is preferred.
  */
 export function ScrollProgress() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
+  const bar = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
 
   const scaleX = useSpring(scrollYProgress, {
@@ -19,10 +22,15 @@ export function ScrollProgress() {
     restDelta: 0.001,
   });
 
+  useMotionValueEvent(reduceMotion ? scrollYProgress : scaleX, "change", (value) => {
+    if (bar.current) bar.current.style.transform = `scaleX(${value})`;
+  });
+
   return (
-    <motion.div
+    <div
+      ref={bar}
       aria-hidden="true"
-      style={{ scaleX: reduceMotion ? scrollYProgress : scaleX }}
+      style={{ transform: "scaleX(0)" }}
       className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent"
     />
   );

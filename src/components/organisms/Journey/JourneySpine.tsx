@@ -1,17 +1,18 @@
-import { motion, type MotionValue } from "framer-motion";
+import type { Ref } from "react";
 
 export function JourneySpine({
-  progress,
+  ref,
   reduceMotion,
 }: {
-  progress: MotionValue<number>;
+  ref: Ref<HTMLDivElement>;
   reduceMotion: boolean;
 }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-2 w-px bg-line-strong">
-      <motion.div
+      <div
+        ref={ref}
         className="h-full origin-top bg-primary"
-        style={reduceMotion ? undefined : { scaleY: progress }}
+        style={{ transform: reduceMotion ? "none" : "scaleY(0)" }}
       />
     </div>
   );

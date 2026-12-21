@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
@@ -35,9 +35,10 @@ export function Navbar({
   darkHero?: boolean;
 }) {
   const t = useTranslations("nav");
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
   const [scrolled, setScrolled] = useState<boolean | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuMounted, setMenuMounted] = useState(false);
   const [nearFooter, setNearFooter] = useState(false);
 
   const toggle = useRef<HTMLButtonElement>(null);
@@ -56,6 +57,22 @@ export function Navbar({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Match the shared underline's position and width without a layout projection tree.
+  const underline = useRef<HTMLSpanElement>(null);
+  const previous = useRef<DOMRect | null>(null);
+  useLayoutEffect(() => {
+    const line = underline.current;
+    const from = previous.current;
+    const to = line?.getBoundingClientRect() ?? null;
+    previous.current = to;
+    if (!line || !from?.width || !to?.width || reduceMotion) return;
+    const shift = from.left - to.left;
+    line.animate([
+      { transform: `translateX(${shift}px) scaleX(${from.width / to.width})` },
+      { transform: "none" },
+    ], { duration: 300, easing: "cubic-bezier(0, 0, 0.2, 1)" });
+  }, [activeSection, reduceMotion]);
 
   // A short results page can expose the footer even before the first scroll.
   useEffect(() => {
@@ -105,16 +122,10 @@ export function Navbar({
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <>
-    <AnimatePresence>
-    {!hideBar && (
-    <motion.header
+    <header
       ref={header}
-      initial={{ opacity: 1, y: 0 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -80 }}
-      transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0, 0, 0.2, 1] }}
-      className="fixed inset-x-0 top-3 sm:top-4 z-50 mx-auto w-full lg:max-w-[calc(100%-4rem)]">
+      inert={Boolean(hideBar)}
+      className="motion-safe:transition-[transform,opacity] motion-safe:duration-350 motion-safe:ease-[cubic-bezier(0,0,0.2,1)] inert:opacity-0 inert:motion-safe:[transform:translateY(-80px)] fixed inset-x-0 top-3 sm:top-4 z-50 mx-auto w-full lg:max-w-[calc(100%-4rem)]">
       <Container>
         <div
           className={cn(
@@ -172,10 +183,9 @@ export function Navbar({
                         catalogue keeps the words. */}
                     {t(link.id)}
                     {active && (
-                      <motion.span
-                        layoutId="nav-underline"
-                        transition={{ duration: 0.3, ease: [0, 0, 0.2, 1] }}
-                        className="absolute inset-x-3 -bottom-0.5 h-px bg-primary"
+                      <span
+                        ref={underline}
+                        className="absolute origin-left inset-x-3 -bottom-0.5 h-px bg-primary"
                       />
                     )}
                   </SectionLink>
@@ -202,9 +212,12 @@ export function Navbar({
               <button
                 ref={toggle}
                 type="button"
-                onClick={() => setMenuOpen((open) => !open)}
+                onClick={() => {
+                  setMenuMounted(true);
+                  setMenuOpen((open) => !open);
+                }}
                 aria-expanded={menuOpen}
-                aria-controls="mobile-nav"
+                aria-controls={menuMounted ? "mobile-nav" : undefined}
                 aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
                 className="-mr-1 grid size-11 place-items-center rounded-lg text-white transition-colors duration-200 hover:bg-white/10 lg:hidden"
               >
@@ -218,17 +231,17 @@ export function Navbar({
           </div>
 
           {/* Mobile sheet — lives inside the pill so it shares the rounding. */}
-          <AnimatePresence>
-            {menuOpen && (
-              <motion.nav
-                id="mobile-nav"
-                aria-label={t("mobile")}
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0, 0, 0.2, 1] }}
-                className="overflow-hidden lg:hidden"
-              >
+          {menuMounted && (
+          <nav
+            id="mobile-nav"
+            aria-label={t("mobile")}
+            inert={!menuOpen}
+            className={cn(
+              "grid overflow-hidden lg:hidden motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0,0,0.2,1)]",
+              menuOpen ? "grid-rows-[1fr] opacity-100 starting:grid-rows-[0fr] starting:opacity-0" : "grid-rows-[0fr] opacity-0",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
                 <div data-lenis-prevent className="flex max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom))] [@media(max-height:480px)]:grid [@media(max-height:480px)]:grid-cols-2 [@media(max-height:480px)]:gap-x-4 flex-col overflow-y-auto overscroll-contain px-4 pb-4 sm:px-5">
                   {NAV_LINKS.map((link) => (
                     <SectionLink
@@ -271,14 +284,11 @@ export function Navbar({
                     {t("downloadResume")}
                   </ButtonLink>
                 </div>
-              </motion.nav>
-            )}
-          </AnimatePresence>
+            </div>
+          </nav>
+          )}
         </div>
       </Container>
-    </motion.header>
-    )}
-    </AnimatePresence>
-    </>
+    </header>
   );
 }

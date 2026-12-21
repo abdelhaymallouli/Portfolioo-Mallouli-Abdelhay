@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { Container, Section } from "@/components/atoms/Container";
 import { HeroBackdrop } from "@/components/atoms/HeroBackdrop";
@@ -31,31 +30,51 @@ export function Journey() {
   const milestones = useMemo(() => buildMilestones(tCareer), [tCareer]);
 
   const entries = milestones.filter(({ kind }) => kind !== "Outlook");
-  const { scrollYProgress } = useScroll({
-    target: trackRef,
-    offset: ["start center", "end center"],
-  });
+  const spine = useRef<HTMLDivElement>(null);
 
-  // Measure only when row geometry changes. Scroll frames read cached boundaries.
-  const boundaries = useRef<number[]>([]);
   useEffect(() => {
     const list = trackRef.current;
-    if (!list) return;
+    const line = spine.current;
+    if (!list || !line) return;
     const rows = Array.from(list.children) as HTMLLIElement[];
-    const observer = new ResizeObserver(() => {
-      const height = list.offsetHeight;
-      if (!height) return;
-      boundaries.current = rows.map((row) => row.offsetTop / height);
-      const progress = scrollYProgress.get();
-      setActive(Math.max(0, boundaries.current.findLastIndex((top) => top <= progress)));
-    });
-    for (const row of rows) observer.observe(row);
-    return () => observer.disconnect();
-  }, [milestones, scrollYProgress]);
+    let boundaries: number[] = [];
+    let last = -1;
 
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    setActive(Math.max(0, boundaries.current.findLastIndex((top) => top <= progress)));
-  });
+    // Track the viewport centre only while the timeline is close to the screen.
+    function update() {
+      const { top, height } = list!.getBoundingClientRect();
+      if (!height) return;
+      const position = window.innerHeight / 2 - top;
+      const progress = Math.min(1, Math.max(0, position / height));
+      if (!reduceMotion) line!.style.transform = `scaleY(${progress})`;
+      const index = Math.max(0, boundaries.findLastIndex((offset) => offset <= position));
+      if (index !== last) {
+        last = index;
+        setActive(index);
+      }
+    }
+
+    const sizes = new ResizeObserver(() => {
+      boundaries = rows.map((row) => row.offsetTop);
+      update();
+    });
+    function stop() {
+      sizes.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return stop();
+      for (const row of rows) sizes.observe(row);
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+    }, { rootMargin: "300px 0px" });
+    visibility.observe(list);
+    return () => {
+      stop();
+      visibility.disconnect();
+    };
+  }, [milestones, reduceMotion]);
 
   return (
     <Section id="journey" tone="subtle" className="scroll-mt-12 pb-0 md:pb-0">
@@ -74,9 +93,9 @@ export function Journey() {
             <JourneyArc active={active} count={milestones.length} />
           </div>
           <div aria-hidden="true" className="relative flex items-end justify-between gap-4 bg-surface-dark px-6 pb-6 lg:px-9 lg:pb-9">
-            <motion.span key={milestones[active].year} initial={reduceMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="text-[clamp(2.75rem,5.2vw,4.75rem)] font-medium leading-none tracking-[-0.06em]">
+            <span key={milestones[active].year} className="motion-safe:animate-[journey-year_200ms_ease-out] text-[clamp(2.75rem,5.2vw,4.75rem)] font-medium leading-none tracking-[-0.06em]">
               {milestones[active].kind === "Outlook" ? "→" : milestones[active].year}
-            </motion.span>
+            </span>
             <span className="mb-1 font-mono text-xs text-white/65">
               {milestones[active].kind === "Outlook" ? t("kind.Outlook") : (
                 <>
@@ -89,7 +108,7 @@ export function Journey() {
         </header>
 
         <div className="relative min-w-0">
-          <JourneySpine progress={scrollYProgress} reduceMotion={Boolean(reduceMotion)} />
+          <JourneySpine ref={spine} reduceMotion={reduceMotion} />
           <ol ref={trackRef} className="relative">
             {milestones.map((milestone, index) => (
               <JourneyCard

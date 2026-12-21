@@ -370,18 +370,20 @@ main :is(section, div)[id] { scroll-margin-top: 0; }
 }
 
 /* Offscreen sections retain their last rendered height for scroll navigation. */
-#about, #skills, #faq, footer {
+#about, #journey, #skills, #faq, footer {
   content-visibility: auto;
   contain-intrinsic-block-size: auto var(--section-height);
 }
 
 #about { --section-height: 28rem; }
+#journey { --section-height: 50rem; }
 #skills { --section-height: 39rem; }
 #faq { --section-height: 26rem; }
 footer { --section-height: 38rem; }
 
 @media (width < 48rem) {
   #about { --section-height: 36rem; }
+  #journey { --section-height: 68rem; }
   #skills { --section-height: 58rem; }
   #faq { --section-height: 36rem; }
 }
@@ -396,4 +398,9 @@ footer { --section-height: 38rem; }
     transition: opacity 450ms cubic-bezier(0, 0, 0.2, 1) var(--delay),
                 transform 450ms cubic-bezier(0, 0, 0.2, 1) var(--delay);
   }
+}
+
+@keyframes journey-year {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
