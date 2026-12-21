@@ -1,38 +1,25 @@
 import { getTranslations } from "next-intl/server";
-import { Card } from "@/components/atoms/Card";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
-import { Marquee } from "@/components/molecules/Marquee";
-import { Reveal } from "@/components/motion/Reveal";
-import { TECH, type TechKey } from "@/lib/tech-icons";
+import { Technology } from "@/components/atoms/Technology";
+import type { SkillGroup } from "@/data/skills";
+import { TECH } from "@/lib/tech-icons";
 
-/** Bento card rendering the core technology stack on an infinite marquee. */
-export async function CoreStackCard({ stack }: { stack: TechKey[] }) {
-  const t = await getTranslations("evidence");
-
+export async function SkillRow({ group }: { group: SkillGroup }) {
+  const t = await getTranslations("skills");
+  const labels = [...group.tools.map(key => TECH[key].label), ...group.concepts];
   return (
-    <Reveal delay={0.25} offset={16} className="md:col-span-2">
-      <Card className="relative flex min-h-[120px] flex-col justify-center overflow-hidden border border-line bg-card p-8 shadow-subtle">
-        <Eyebrow as="h4" className="mb-4">
-          {t("coreStack")}
-        </Eyebrow>
-
-        <Marquee duration="40s" label={t("coreStack")}>
-          {stack.map((key) => {
-            const { Icon, label } = TECH[key];
-            return (
-              <div
-                key={key}
-                className="flex shrink-0 cursor-default select-none items-center gap-2.5 pr-8 text-muted transition-colors duration-200 hover:text-ink"
-              >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span className="whitespace-nowrap text-sm font-semibold tracking-tight">
-                  {label}
-                </span>
-              </div>
-            );
-          })}
-        </Marquee>
-      </Card>
-    </Reveal>
+    <div className="grid items-center gap-3 py-5 md:grid-cols-[23%_1fr] md:gap-5">
+      <h3 className="text-base font-semibold tracking-tight sm:text-lg">{t(group.id)}</h3>
+      <ul className="grid grid-cols-2 items-center [overflow-wrap:anywhere] gap-x-3 gap-y-3 text-meta leading-6 text-ink min-[480px]:grid-cols-3 lg:flex lg:flex-wrap lg:gap-x-7">
+        {labels.map(label => (
+          <li key={label} className="flex items-center"><Technology label={label} /></li>
+        ))}
+        {group.learning && (
+          <li className="col-span-full flex items-center gap-2 text-meta text-muted lg:ml-auto">
+            <span className="size-1.5 shrink-0 rounded-full bg-primary ring-1 ring-ink/50" aria-hidden="true" />
+            {t("learning", { topics: group.learning.join(" & ") })}
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }

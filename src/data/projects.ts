@@ -37,6 +37,8 @@ export type ProjectCategory =
   | "Full Stack"
   | "Backend"
   | "Frontend"
+  | "Website"
+  | "Desktop"
   | "AI & LLM"
   | "Mobile"
   | "EdTech"
@@ -70,6 +72,7 @@ export interface ProjectMetric {
 
 /** A problem you hit, and how you actually resolved it. */
 export interface ProjectChallenge {
+  title: string;
   /** The problem, in concrete terms. What broke, or what was too slow? */
   challenge: string;
   /** What you did about it — the specific technique, not "optimised it". */
@@ -78,7 +81,7 @@ export interface ProjectChallenge {
   tradeoff?: string;
 }
 
-/** One stage in the request/data flow, rendered as a numbered diagram. */
+/** One step in the project walkthrough. */
 export interface ArchitectureNode {
   /** The component. e.g. "React SPA", "Laravel API", "MySQL" */
   layer: string;
@@ -100,10 +103,7 @@ export interface ProjectImage {
   /** Describe the content for screen readers — not "screenshot". */
   alt: string;
   /**
-   * Optional hint at the frame's shape. Leave it out and the gallery measures
-   * the file instead, which is almost always what you want: 13 of these were
-   * wrong before the ratios were checked against the actual images, because
-   * nothing forced the label and the file to agree.
+   * Use "wide" on the opening screen for a panoramic preview frame.
    *
    * Note this describes the *capture*, not the device — a desktop page saved
    * as one tall full-page screenshot is `tall`, not `mobile`.
@@ -146,11 +146,23 @@ export interface Project {
    * never scroll to.
    */
   featured?: boolean;
+  repositoryDiagram?: boolean;
   status?: ProjectStatus;
   /** Display URL shown in the browser frame. e.g. "attendanceflow.app" */
   url?: string;
   /** Hero image for the case study. Falls back to a placeholder. */
   cover?: ProjectImage;
+  /** Responsive artwork composed around the original application screens. */
+  poster?: {
+    name: string;
+    /** Finished 16:9 artwork for the archive and next-project thumbnail. */
+    artwork?: string;
+    accent: string;
+    layout: "monitor" | "laptop" | "stage" | "window" | "layers";
+    headline: [string, string];
+    screen?: string;
+    inset?: string;
+  };
 
   /* ---------- Context ---------- */
 
@@ -205,13 +217,17 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     slug: "campusos-smart-campus-ofppt",
+    highlights: [
+      "Laravel checks a rotating QR code, the device and the student’s location or campus network.",
+      "The attendance dashboard flags missed hours for staff to review.",
+      "Ollama runs the assistant locally with Mistral.",
+    ],
     title: "CampusOS — Smart Campus OFPPT",
     tagline:
-      "Fraud-proof QR attendance, dropout risk detection, and an on-premise AI assistant for OFPPT campuses.",
-    summary:
-      "A full-stack campus operations platform built for OFPPT, Morocco's vocational training office. It replaces paper roll-call with a rotating, HMAC-signed QR code that trainers project in class and students scan from a native mobile app. Every scan is validated against GPS geofencing, campus Wi-Fi subnet and device fingerprinting, so proxy check-ins fail. On top of that attendance ledger it encodes OFPPT's real regulatory logic, surfaces at-risk trainees before they cross the exam-exclusion threshold, and answers regulatory questions through a role-aware AI assistant running entirely on-premise.",
+      "CampusOS tracks attendance, flags missed hours and answers questions with a local AI assistant.",
+    summary: "Our team of four built this prototype for the 2026 OFPPT Hackathon. Students and staff can see missed hours before absences put exam eligibility at risk.",
     year: "2026",
-    role: "Full-stack developer: architecture, Laravel backend, React/Inertia frontend, AI layer, NativePHP mobile app",
+    role: "I worked on the Laravel backend, React and Inertia interface, local AI assistant and NativePHP mobile app.",
     categories: ["Full Stack", "EdTech", "AI & LLM", "Mobile", "Dashboard"],
     stack: [
       "php",
@@ -245,48 +261,21 @@ export const PROJECTS: Project[] = [
     team: "4 contributors",
 
     problem:
-      "OFPPT campuses still run attendance on paper. Roll-call eats the first ten minutes of every session, sheets are easy to fake through friends signing in for absentees, and totals are only tallied weeks later. By that point a trainee has already crossed the 30-hour unjustified-absence threshold and is barred from end-of-module exams. Nobody sees the slide coming: administration has no live view of who is drifting, trainers cannot intervene early, and trainees have no visibility into a score that quietly decides their academic year. Timetabling has the same blind spot. Sessions get rescheduled into rooms already booked or over capacity, because conflicts are only caught by whoever happens to notice.",
+      "Paper registers took up the first ten minutes of class. Staff often added up missed hours weeks later, sometimes after a student had crossed the 30-hour limit. A friend could also sign in on someone else’s behalf.",
     solution:
-      "One system that owns the attendance ledger end to end. The trainer projects a QR code that regenerates every 30 seconds, each payload carrying an HMAC-SHA256 signature over the session ID and timestamp. A scan is accepted only if the signature verifies, the timestamp is inside the tolerance window, the device is within 50m of the room or on the campus Wi-Fi subnet, and its fingerprint has not already been used by another trainee in the same session. That combination structurally kills screenshot sharing and proxy check-ins. Every accepted scan feeds three engines: assiduity applies OFPPT's penalty rules and flags risk tiers, gamification awards badges and recomputes standing, and the notification layer alerts the trainee.",
+      "Teachers project a signed QR code that changes every 30 seconds. CampusOS checks the scan time, location or campus network, and device before recording attendance. The same record drives risk alerts and notifications.",
 
-    highlights: [
-      "Rotating HMAC-SHA256 QR codes on a 30-second validity window, layered with GPS geofencing, Wi-Fi subnet matching, and per-session device fingerprinting — four independent checks a proxy check-in has to beat at once.",
-      "Predictive risk dashboard encoding OFPPT's actual exclusion rule (30h unjustified absences), ranking trainees by accumulated hours and attendance rate with escalation actions built into the row.",
-      "Fully on-premise AI assistant: Ollama with Mistral for generation, nomic-embed-text for embeddings, cosine-similarity RAG over institutional regulations, and a guardrail layer scoping it to campus topics — zero third-party API calls.",
-      "Conflict-aware timetable manager with room, trainer, and group collision detection plus a trainer→admin approval workflow for reschedules, fully audit-logged.",
-      "Companion NativePHP mobile app for trainees — camera QR scanning, timetable, assiduity, messaging — sharing the same Laravel API behind token-authenticated middleware.",
-    ],
 
     architecture: [
-      {
-        layer: "Frontend — React 19 over Inertia.js",
-        detail:
-          "18 page components split by role (8 admin, 6 trainer, 3 student, 1 auth) sharing one DashboardLayout, styled with Tailwind 4 and built by Vite 8. Inertia removes the REST/state boilerplate — controllers pass typed props straight into React — while genuinely live surfaces poll dedicated JSON endpoints.",
-      },
-      {
-        layer: "Backend — Laravel 13 modular monolith",
-        detail:
-          "11 controllers over 28 Eloquent models and 35 migrations. Business rules live in service classes rather than controllers: GenerateurQR (payload signing), ValidateurPointage (the four-factor gate), MoteurAssiduite (penalty and risk rules), MoteurGamification, SolveurConflits. Role-based authorization via Spatie Permission.",
-      },
-      {
-        layer: "AI layer — local LLM with RAG",
-        detail:
-          "OllamaClient talks to a local Mistral instance; ContextBuilder injects the caller's role-scoped data; VectorStore, EmbeddingService and DocumentChunker implement retrieval over document_chunks ranked by cosine similarity; GuardrailService allow-lists campus topics before a request reaches the model. Every request is journalled.",
-      },
-      {
-        layer: "Mobile — NativePHP companion",
-        detail:
-          "A separate Laravel 13 app packaged with nativephp/mobile, rendering Blade views inside a native shell with camera access for QR scanning. It consumes the main app's API behind auth.mobile token middleware, covered by feature tests.",
-      },
-      {
-        layer: "Data & persistence",
-        detail:
-          "MySQL in deployment, SQLite for zero-config local runs, with cache, queues and sessions all database-driven so the stack needs no external broker. Alongside the domain tables sit an offline check-in queue and audit tables for schedule edits, warning letters, read receipts and AI queries.",
-      },
+      { layer: "QR scan", detail: "The NativePHP app scans a classroom code and sends the check-in to Laravel." },
+      { layer: "Attendance rules", detail: "Laravel validates the check-in and calculates how missed hours affect exam eligibility." },
+      { layer: "Dashboard", detail: "Inertia sends the results to React. Students and staff see different views of the same attendance records." },
+      { layer: "Campus assistant", detail: "A local Mistral model answers questions using campus documents and records available to the signed-in user." },
     ],
 
     challenges: [
       {
+        title: "Verifying a check-in",
         challenge:
           "A QR code on a projector is trivially screenshotted and forwarded to an absent friend. The whole attendance ledger is worthless if one photo can mark someone present.",
         solution:
@@ -295,6 +284,7 @@ export const PROJECTS: Project[] = [
           "Signature verification depends on server/client clock agreement, and a tight window means a slow camera or bad signal can cost a legitimate trainee their scan. We accepted that friction and gave trainers a manual override endpoint as the escape hatch, rather than widening the window and weakening the guarantee.",
       },
       {
+        title: "Keeping student data on campus",
         challenge:
           "Campus attendance is regulated student data, and 'add an AI assistant' normally means shipping it to a third-party API, which is a non-starter for an institutional deployment.",
         solution:
@@ -303,6 +293,7 @@ export const PROJECTS: Project[] = [
           "Cosine similarity computed in PHP over all stored chunks is O(n) per query. That is fine at hackathon corpus size, but it needs a real vector index before the document set grows. Local Mistral also answers slower and less fluently than a frontier hosted model. Both were the right trade for data residency.",
       },
       {
+        title: "Updating records after a scan",
         challenge:
           "Attendance is not one action — a single scan has to update the assiduity score, re-evaluate risk, award badges, recompute leaderboard rank and notify the trainee, without leaving the ledger half-written if any step fails.",
         solution:
@@ -311,6 +302,7 @@ export const PROJECTS: Project[] = [
           "Running gamification and risk recalculation synchronously inside the check-in request adds latency at exactly the moment 30 students scan at once. The database queue is already wired up, so moving that work async is the next step — we kept it inline so demo state stayed immediately consistent.",
       },
       {
+        title: "Preventing timetable conflicts",
         challenge:
           "Rescheduling a session can quietly create a double-booked room, a trainer in two places, or a group with overlapping courses — and trainers, not admins, are the ones who need to move sessions.",
         solution:
@@ -372,71 +364,29 @@ export const PROJECTS: Project[] = [
       "Ship PDF exports and analytics per filière, module and period, plus Arabic localisation alongside the current French interface.",
     ],
 
+    poster: {
+      name: "CampusOS",
+      artwork: "/imgs/covers/campusos.webp",
+      accent: "#527de4",
+      layout: "monitor",
+      headline: ["Academic attendance,", "measured with rigour."],
+      screen: "/imgs/campusos/optimised/login.webp",
+      inset: "/imgs/campusos/optimised/admin-risk.webp",
+    },
     cover: {
-      src: "/imgs/campusos/optimised/trainer-qr-live.webp",
-      alt: "Trainer view of the dynamic QR code with cryptographic token countdown and live scan feed",
+      src: "/imgs/campusos/optimised/campusos-showcase.webp",
+      alt: "CampusOS — Academic attendance, measured with rigour",
     },
 
     gallery: [
       {
         src: "/imgs/campusos/optimised/admin-dashboard.webp",
-        alt: "Admin dashboard showing campus attendance rate, enrolment counts, pending justifications, and critical absenteeism alerts",
-        caption:
-          "Administration overview: campus-wide attendance at a glance, a moderation queue for justifications and reschedules, and dropout alerts naming the trainees closest to exam exclusion.",
+        device: "wide",
+        alt: "CampusOS attendance dashboard with absence reports and pending reviews",
       },
       {
         src: "/imgs/campusos/optimised/admin-risk.webp",
-        alt: "Predictive risk management table ranking trainees by accumulated unjustified absence hours and attendance rate",
-        caption:
-          "The predictive risk table, built around OFPPT's 30-hour exclusion rule — every row carries its intervention: call, AI analysis, or formal warning.",
-      },
-      {
-        src: "/imgs/campusos/optimised/trainer-dashboard.webp",
-        alt: "Trainer dashboard listing the day's sessions with attendance activation locked until each session starts",
-        caption:
-          "Trainer day view. Attendance can only be activated inside a session's own time slot — upcoming slots stay locked.",
-      },
-      {
-        src: "/imgs/campusos/optimised/admin-schedule.webp",
-        alt: "Weekly timetable manager with per-group, per-room, and per-trainer views and inline session editing",
-        caption:
-          "Timetable manager, pivotable by group, room or trainer — collisions and capacity overruns are caught before a change is written.",
-      },
-      {
-        src: "/imgs/campusos/optimised/admin-leaderboard.webp",
-        alt: "Global trainee leaderboard with engagement scores, attendance rates, and awarded badges",
-        caption:
-          "The engagement leaderboard: attendance, assiduity note and badges collapsed into one transparent score across all groups.",
-      },
-      {
-        src: "/imgs/campusos/optimised/login.webp",
-        alt: "CampusOS institutional login page with split layout and academic email sign-in",
-        caption:
-          "Institutional entry point. A single login routes admins, trainers and trainees to their own dashboard via role-based redirects.",
-      },
-      {
-        src: "/imgs/campusos/optimised/admin-announcements.webp",
-        alt: "Announcement composer with recipient targeting and broadcast history",
-        caption:
-          "Announcements targeted by group, filière or campus-wide, with priority levels and per-trainee read receipts.",
-      },
-      {
-        src: "/imgs/campusos/optimised/admin-users.webp",
-        alt: "User directory listing trainees, trainers, and administrators with roles and profile details",
-        caption:
-          "Directory of all 64 accounts, filterable by role — each trainee resolved to their matricule, filière and group.",
-      },
-      {
-        src: "/imgs/campusos/optimised/admin-absences.webp",
-        alt: "Absence history and validation table with filters and exportable records",
-        caption:
-          "Absence ledger with justification status, supporting documents and exports for administrative follow-up.",
-      },
-      {
-        src: "/imgs/campusos/optimised/student-dashboard.webp",
-        alt: "Student dashboard showing regulatory assiduity score, next session, QR scan action, and announcements",
-        caption:
-          "The trainee's view — a 14.5/15 assiduity score they can finally see moving, the next session, and one button to scan in.",
+        alt: "Risk table showing unexcused hours and follow-up actions",
       },
     ],
 
@@ -446,14 +396,60 @@ export const PROJECTS: Project[] = [
   },
 
   {
+    slug: "personal-management-system",
+    title: "Personal Management System",
+    featured: true,
+    repositoryDiagram: true,
+    year: "2026",
+    status: "In Development",
+    categories: ["Desktop"],
+    stack: ["csharp", "dotnet"],
+    stackExtras: ["LINQ", "xUnit", "JSON"],
+    tagline: "A C# console app built on .NET 10 for tasks, priorities and deadlines.",
+    summary: "The dashboard shows what’s done, what’s pending and which deadlines have passed. I can filter my list by category, search across titles and descriptions, and pick up where I left off after closing the app.",
+    role: "I built the console interface, task rules and JSON storage, and wrote xUnit tests for the task rules and storage.",
+    highlights: [
+      "LINQ sorts pending tasks by priority and overdue tasks by their due date.",
+      "A task due today stays off the overdue list. Completed tasks and tasks without dates stay off it too.",
+      "The JSON repository checks for invalid or duplicate IDs when it loads the file.",
+    ],
+    challenges: [
+      {
+        title: "How do I test deadlines without touching my task file?",
+        challenge: "A test that marks a task complete should never change my own saved tasks.",
+        solution: "TaskManager takes an ITaskRepository in its constructor. I pass in a fake for the rule tests. Separate xUnit tests save tasks to JSON and reopen the file to check that changes persist.",
+        tradeoff: "The fake can’t catch file errors. I test empty files, malformed JSON and duplicate IDs against the file repository itself.",
+      },
+    ],
+    poster: {
+      name: "Personal Management System",
+      accent: "#9366ff",
+      layout: "window",
+      headline: ["My tasks,", "in C#."],
+    },
+    cover: {
+      src: "/imgs/personal-management/dashboard.webp",
+      alt: "Console productivity dashboard showing pending, completed and overdue sample tasks",
+    },
+    links: {
+      source: "https://github.com/abdelhaymallouli/PersonalManagementSystem",
+    },
+  },
+
+  {
     slug: "attendanceflow-ams",
+    highlights: [
+      "Laravel services validate the QR token and score each check-in.",
+      "Offline scans enter a queue. Sync removes duplicates before updating the register.",
+      "Staff review absence notes and export attendance records as CSV.",
+    ],
     title: "AttendanceFlow AMS",
     tagline:
-      "QR-based attendance for schools, with multi-factor anti-fraud scoring and an offline-capable mobile app.",
+      "Teachers start a QR session. Students check in by phone and can submit absence notes from the same app.",
     summary:
-      "AttendanceFlow AMS replaces paper attendance sheets and the manual Excel re-entry that follows them. Teachers project a rotating HMAC-signed QR code; students scan it from their phone and the scan is validated against four independent signals (token signature, GPS geofence, campus Wi-Fi subnet and device fingerprint) before it is written as a present or late record. Around that core sit role-scoped portals for administrators, teachers, and students: dashboards, timetable management with a change-request workflow, digital absence justifications with document upload, notifications, audit logs, and CSV/PDF reporting for at-risk students.",
+      "I built AttendanceFlow so teachers could record attendance once and use the same data for reporting. A phone scan updates the class register, and staff can review absences, supporting documents and timetable changes in one place.",
     year: "2026",
-    role: "Full-stack developer: architecture, backend, UI, and mobile",
+    role: "I designed the architecture and built the backend, web interface and mobile app.",
     categories: ["Full Stack", "EdTech", "Mobile", "Dashboard"],
     stack: ["laravel", "php", "tailwind", "alpine", "mysql", "vite", "chartjs"],
     stackExtras: [
@@ -464,7 +460,6 @@ export const PROJECTS: Project[] = [
       "PHPUnit",
     ],
 
-    featured: true,
     /*
      * The build ran Oct 2025 to Jun 2026 and is finished; "In Development"
      * alongside a completed date range read as a contradiction to anyone
@@ -477,62 +472,30 @@ export const PROJECTS: Project[] = [
     team: "Solo",
 
     problem:
-      "Attendance in most training centers is captured on paper, then re-typed by hand into spreadsheets. That human bridge is the bottleneck: it costs administrative staff hours every week, introduces transcription errors, and delays the data by days. By the time anyone notices a student is at risk of exclusion, the damage is done. Students have no visibility into their own record, and submitting a medical certificate means physically walking it to an office.",
+      "Teachers took attendance on paper and copied it into spreadsheets. That left room for errors and made it hard to see which students needed follow-up.",
     solution:
-      "A single system that captures attendance at the source and makes it immediately queryable. Teachers open a session and display a QR code that rotates every 30 seconds; students scan it in the mobile app. Because a QR code on a screen can be photographed and forwarded, the scan alone is not trusted. The server scores it against GPS proximity to campus, the client's Wi-Fi subnet and a known device fingerprint, and the weighted total decides whether the record is accepted as present, downgraded to late, or rejected outright. Justifications, timetable changes, and reporting all live in the same data model, so an approved certificate updates the student's rate the moment an admin clicks approve.",
+      "The teacher starts a session and projects a rotating QR code. Each scan is checked against the session, device and location. Teachers can review exceptions, and administrators can export the same records as CSV or PDF.",
 
-    highlights: [
-      "HMAC-SHA256 signed QR tokens with a 30-second TTL, single-use nonces, and configurable clock-skew tolerance — a screenshotted code is worthless within half a minute.",
-      "Four-signal validation engine (signature, geofence, Wi-Fi subnet, device fingerprint) with tunable weights and thresholds, so each campus can trade strictness against friction without touching code.",
-      "Offline-first mobile scanning: scans captured without connectivity queue on-device and sync in idempotent batches keyed on session, student and nonce, so a flaky network never produces duplicate or lost records.",
-      "Three role-scoped portals behind RBAC — admin, teacher and student — spanning 32 controllers, 106 routes and 59 Blade views.",
-      "Service-layer architecture: eleven single-responsibility services keep business logic out of controllers and unit-testable in isolation.",
-      "Timetable change-request workflow letting teachers propose session moves that administrators approve or reject, with the full history kept in an audit log.",
-    ],
 
     architecture: [
-      {
-        layer: "Backend — Laravel 12 / PHP 8.2",
-        detail:
-          "Service pattern over Eloquent. Controllers stay thin and delegate to injected services extending a shared BaseService; 26 migrations model the academic domain (filières, groups, modules, sessions, profiles) separately from the attendance domain (records, QR tokens, device fingerprints, campus locations, justifications).",
-      },
-      {
-        layer: "QR & anti-fraud subsystem",
-        detail:
-          "Six dedicated services: QrTokenService (sign, verify, rotate), GeolocationService (Haversine geofence with an accuracy floor), WifiSubnetService (CIDR matching on client IP), DeviceFingerprintService (per-user trust scores, revocable), ValidationScoreService (weighted aggregation to a present/late/rejected verdict), and OfflineQueueService (deduplicated batch sync).",
-      },
-      {
-        layer: "Frontend — Blade, Tailwind v4, Alpine.js",
-        detail:
-          "Server-rendered Blade with Alpine for local interactivity and Preline UI for the component layer. Chart.js drives dashboard analytics, Vite bundles assets. No SPA framework, which keeps the payload small and the auth model simple.",
-      },
-      {
-        layer: "Mobile — NativePHP",
-        detail:
-          "A separate Laravel application compiled to a native Android binary, giving camera access for QR scanning and device geolocation while reusing the same PHP skill set and Blade templates as the web app.",
-      },
-      {
-        layer: "API & auth",
-        detail:
-          "Laravel Sanctum tokens secure 34 API routes consumed by the mobile client. Spatie Laravel Permission provides granular role and permission checks enforced at the route-middleware level.",
-      },
-      {
-        layer: "Testing",
-        detail:
-          "61 PHPUnit tests across feature and unit suites, with dedicated coverage for every QR service — token forgery and expiry, geofence boundaries, subnet matching, fingerprint trust, and score aggregation.",
-      },
+      { layer: "Android app", detail: "NativePHP reads the QR code and location. If the device is offline, it queues the check-in for later." },
+      { layer: "Validation", detail: "Laravel checks the token, location, network and device. A scoring service classifies the check-in as present, late or rejected." },
+      { layer: "Storage", detail: "The sync service filters out duplicate submissions before recording attendance." },
+      { layer: "Tests", detail: "PHPUnit covers expired codes, location boundaries and how the individual checks affect the final result." },
     ],
 
     challenges: [
       {
+        title: "Detecting shared QR codes",
         challenge:
           "A QR code displayed on a projector can be photographed and sent to an absent friend, who scans it from home. Signature verification alone cannot detect this — the token is genuine.",
         solution:
-          "Treat presence as a score rather than a boolean. The HMAC signature is a hard gate worth 100 points, but geolocation (40), Wi-Fi subnet (30) and device fingerprint (30) contribute independently; 70 or above marks present, 40 to 69 marks late for manual review, below 40 is rejected. A remote scan passes the signature and fails the other three.",
+          "The server checks the signature first. It then weighs location, the campus network and the device fingerprint. Borderline scans go to a teacher for review.",
         tradeoff:
-          "No single signal is reliable on its own — GPS drifts indoors, campus Wi-Fi is not universally available, and phones get replaced. Weighting rather than requiring all four means a genuinely present student with a weak GPS lock still gets counted, at the cost of a narrow band where a determined cheater on campus Wi-Fi could still succeed. That band is deliberately routed to 'late' for a human to check.",
+          "GPS can drift indoors, and students sometimes change phones. Combining signals avoids relying on one sensor, but teachers still need to check uncertain scans.",
       },
       {
+        title: "Checking in offline",
         challenge:
           "Classrooms have unreliable connectivity, but attendance must not depend on the network being up at 9:00 sharp.",
         solution:
@@ -541,6 +504,7 @@ export const PROJECTS: Project[] = [
           "Offline scans cannot be validated against server-side rate limits at capture time, and their timestamps come from the device clock. This is bounded by the token's own 30-second expiry, evaluated server-side at sync — a stale queued token is rejected regardless of when it was captured.",
       },
       {
+        title: "Supporting students without a camera",
         challenge:
           "Not every student has a phone with a working camera, and a system that hard-fails for them is worse than paper.",
         solution:
@@ -549,6 +513,7 @@ export const PROJECTS: Project[] = [
           "The text code is easier to relay verbally to someone off-campus than a QR image is, so it leans harder on the geolocation and Wi-Fi signals to stay honest. Manual overrides bypass scoring entirely and are recorded in the audit log for that reason.",
       },
       {
+        title: "Calculating absence rates",
         challenge:
           "Absence rates are read constantly — on dashboards, in at-risk reports, per student, per group, per module — and recomputing them from the raw record table on every view does not scale.",
         solution:
@@ -608,8 +573,17 @@ export const PROJECTS: Project[] = [
       "Multi-tenant support so several training centers can share one deployment with isolated data and per-campus validation weights.",
     ],
 
+    poster: {
+      name: "AttendanceFlow AMS",
+      artwork: "/imgs/covers/solicode-ams.webp",
+      accent: "#625df8",
+      layout: "laptop",
+      headline: ["Attendance,", "tracked in real time."],
+      inset: "/imgs/attendanceflow/optimised/admin-justifications.webp",
+    },
     cover: {
       src: "/imgs/attendanceflow/optimised/admin-dashboard.webp",
+      device: "wide",
       alt: "Administrator dashboard with attendance KPIs and Chart.js analytics",
     },
 
@@ -678,12 +652,131 @@ export const PROJECTS: Project[] = [
   },
 
   {
+    slug: "youss-pub",
+    featured: true,
+    title: "Youss Pub",
+    tagline: "A bilingual print catalog and quote builder for a print shop in Tangier.",
+    summary: "Customers choose a product, configure the print job and get an initial estimate. The workshop reviews the request before confirming the quote.",
+    role: "I built the product catalog, pricing interface and quote form in Vue and TypeScript.",
+    highlights: [
+      "Vue Router gives each product its own page. Vue I18n handles French and English copy.",
+      "The Vite build pre-renders public pages so the catalog is readable before Vue loads.",
+      "VeeValidate uses Zod schemas to check quote requests before submission."
+    ],
+    year: "2026",
+    categories: [
+      "Website",
+      "Frontend"
+    ],
+    stack: [
+      "vue",
+      "typescript",
+      "vite",
+      "tailwind"
+    ],
+    stackExtras: [
+      "Vue Router",
+      "Vue I18n",
+      "VeeValidate",
+      "Zod",
+      "Vitest"
+    ],
+    status: "Live",
+    url: "www.yousspub.ma",
+    poster: {
+      name: "Youss Pub",
+      accent: "#f2334e",
+      layout: "window",
+      headline: [
+        "From print specs",
+        "to a quote."
+      ]
+    },
+    cover: {
+      src: "/imgs/websites/youss-pub.webp",
+      alt: "Youss Pub home page with a printing press and quote button"
+    },
+    gallery: [
+      {
+        src: "/imgs/websites/youss-products.webp",
+        alt: "Print catalog with product type filters"
+      },
+      {
+        src: "/imgs/websites/youss-quote.webp",
+        alt: "Quote request form and workshop contact information"
+      }
+    ],
+    links: {
+      live: "https://www.yousspub.ma/"
+    }
+  },
+  {
+    slug: "dr-laila-khairane",
+    title: "Dr Laila Khairane",
+    tagline: "A dental practice website where patients can explore treatments and request an appointment.",
+    summary: "The site brings treatments, opening hours and directions together for a dental practice in Tangier. Patients can request a consultation, call the practice or start a WhatsApp conversation.",
+    role: "I developed the responsive Next.js site and the appointment request form.",
+    highlights: [
+      "React components group treatment information, the clinic gallery and contact options on one page.",
+      "The form collects a consultation type, preferred date and time slot.",
+      "Direct links open WhatsApp, the phone dialler or directions to the clinic."
+    ],
+    year: "2026",
+    categories: [
+      "Website",
+      "Frontend"
+    ],
+    stack: [
+      "nextjs",
+      "react",
+      "typescript",
+      "tailwind"
+    ],
+    stackExtras: [
+      "App Router",
+      "Lucide",
+      "Vercel Analytics"
+    ],
+    status: "Live",
+    url: "www.dentistelailakhairane.ma",
+    poster: {
+      name: "Dr Laila Khairane",
+      accent: "#89adc5",
+      layout: "stage",
+      headline: [
+        "Dental care",
+        "in Tangier."
+      ]
+    },
+    cover: {
+      src: "/imgs/websites/dr-laila-khairane.webp",
+      alt: "Dr Laila Khairane’s practice homepage with appointment and WhatsApp buttons"
+    },
+    gallery: [
+      {
+        src: "/imgs/websites/khairane-services.webp",
+        alt: "Treatment cards on the clinic website"
+      },
+      {
+        src: "/imgs/websites/khairane-contact.webp",
+        alt: "Appointment request form with time slots and practice details"
+      }
+    ],
+    links: {
+      live: "https://www.dentistelailakhairane.ma/"
+    }
+  },
+  {
     slug: "venuvibe",
+    highlights: [
+      "React hooks keep date and category filters independent.",
+      "The PHP backend reads listings and booking requests from MySQL.",
+      "Venue owners manage availability and respond to requests in their dashboard.",
+    ],
     title: "VenuVibe",
     tagline:
-      "A marketplace connecting venue owners with event planners, with booking and vendor management built in.",
-    summary:
-      "A full-stack marketplace that bridges venue owners and event planners. It handles the booking workflow end to end and gives vendors an administrative panel to manage their listings, availability and incoming requests.",
+      "Event planners find and book venues while owners manage availability and requests.",
+    summary: "Planners filter venues and request a date. The owner sees the same request alongside the venue’s availability.",
     year: "2025",
     role: "Full-stack developer",
     categories: ["Full Stack", "Frontend"],
@@ -699,19 +792,27 @@ export const PROJECTS: Project[] = [
 
     challenges: [
       {
+        title: "Combining date and category filters",
         challenge:
-          "Filtering events across multiple dates and categories at once meant holding a large, interdependent state tree in the client.",
+          "Planners need to change dates without losing their selected categories.",
         solution:
-          "Decoupled the state into custom React hooks so each slice of filtering logic could be reasoned about and tested on its own.",
+          "I kept dates and categories in separate React hooks so I could change or test either filter independently.",
       },
       {
+        title: "Loading the owner dashboard",
         challenge:
-          "The vendor dashboard needed tight access control without making client-facing queries slow.",
+          "Owners check the same venue listings and booking requests throughout the day. Repeating the database work on each visit slowed the dashboard down.",
         solution:
-          "Tuned the MySQL joins and added caching on the read paths, keeping venue-owner queries responsive.",
+          "I adjusted the MySQL joins and cached frequently requested data so the dashboard could reuse earlier results.",
       },
     ],
 
+    poster: {
+      name: "VenuVibe",
+      accent: "#ad68fb",
+      layout: "stage",
+      headline: ["Find the space.", "Plan the event."],
+    },
     cover: {
       src: "/screenshots/optimised/Venuvibe.webp",
       alt: "VenuVibe event marketplace showing venue listings with date and category filters",
@@ -725,15 +826,84 @@ export const PROJECTS: Project[] = [
   },
 
   {
+    slug: "restaurant-of-tangier",
+    title: "Restaurants of Tangier",
+    tagline: "Find a restaurant in Tangier, check its specialty and open the map.",
+    summary: "I built a restaurant directory for Tangier with a public search page and an admin panel. An administrator can update a restaurant’s address or map link without editing the page itself.",
+    year: "2024",
+    role: "Full-stack developer",
+    categories: ["Full Stack"],
+    stack: ["javascript", "html5", "css"],
+    stackExtras: ["Node.js", "Express", "JSON"],
+    highlights: [
+      "The restaurant list and detail pages read from the same Express API.",
+      "The detail page uses the ID in the URL to fetch a single restaurant.",
+      "The admin panel adds, edits and removes listings. The server saves each change to a JSON file.",
+    ],
+    poster: {
+      name: "Restaurants of Tangier",
+      artwork: "/imgs/covers/restaurants-of-tangier.webp",
+      accent: "#39c19b",
+      layout: "monitor",
+      headline: ["Where to eat", "in Tangier."],
+    },
+    cover: {
+      src: "/screenshots/optimised/RestaurantOfTangier.webp",
+      alt: "Restaurant search over a sunset view of Tangier’s waterfront",
+    },
+    gallery: [
+      {
+        src: "/screenshots/optimised/RestaurantOfTangierAdmin.webp",
+        alt: "Restaurant editor and searchable table of listings with edit and delete controls",
+      },
+    ],
+    links: { source: "https://github.com/abdelhaymallouli/Restaurant-of-Tangier" },
+  },
+
+  {
+    slug: "world-haven-book-store",
+    title: "WordHaven",
+    tagline: "Browse books by category, save a reading list and mark books as finished.",
+    summary: "I built a bookstore interface where readers can search by title, read a summary and explore related books. The reading list stays in the same browser between visits, without an account.",
+    year: "2024",
+    role: "Frontend developer",
+    categories: ["Frontend"],
+    stack: ["javascript", "html5", "css"],
+    stackExtras: ["JSON", "localStorage"],
+    highlights: [
+      "The catalog and detail pages load their book data from the same JSON file.",
+      "The detail page recommends other books in the same category.",
+      "The wishlist and reading status are saved separately in localStorage.",
+    ],
+    poster: {
+      name: "WordHaven",
+      artwork: "/imgs/covers/word-haven.webp",
+      accent: "#71b86c",
+      layout: "stage",
+      headline: ["A bookstore made", "for readers."],
+    },
+    cover: {
+      src: "/screenshots/optimised/wordhaven.webp",
+      alt: "WordHaven reading list banner, weekly highlights and book catalog",
+      device: "tall",
+    },
+    links: { source: "https://github.com/abdelhaymallouli/WordHaven-Bookstore" },
+  },
+
+  {
     slug: "weatherwise",
+    highlights: [
+      "Geopy turns the city name into latitude and longitude.",
+      "The Python client sends those coordinates to the weather service using Requests.",
+      "Tkinter displays the readings together so you can check the wind and temperature in one place.",
+    ],
     title: "WeatherWise",
     tagline:
-      "A desktop weather client that turns raw meteorological API data into a readable forecast.",
-    summary:
-      "A Python desktop application demonstrating API orchestration. It resolves a location, queries a weather service, and renders the response as a clean Tkinter interface rather than leaving the user to read raw JSON.",
+      "Search a city to see its temperature, humidity, wind speed and air pressure in one desktop window.",
+    summary: "I wanted to check the weather with a single search. You enter a city name, and the app finds its coordinates and uses them to request local conditions.",
     year: "2024",
     role: "Developer",
-    categories: ["Backend"],
+    categories: ["Desktop"],
     stack: ["python"],
     stackExtras: [
       "Tkinter",
@@ -744,8 +914,13 @@ export const PROJECTS: Project[] = [
       "Object-oriented programming",
     ],
 
-    status: "Live",
 
+    poster: {
+      name: "WeatherWise",
+      accent: "#1dadd7",
+      layout: "window",
+      headline: ["Local weather,", "at a glance."],
+    },
     cover: {
       src: "/screenshots/optimised/WeatherWise.webp",
       alt: "WeatherWise desktop interface showing current conditions and forecast for a searched location",
@@ -756,11 +931,16 @@ export const PROJECTS: Project[] = [
 
   {
     slug: "personal-finance-manager",
+    highlights: [
+      "PHP saves income and expenses in MySQL and handles changes to individual transactions.",
+      "The dashboard groups expenses by category so a long list of purchases is easier to compare.",
+      "Chart.js plots those totals alongside the recent transactions.",
+    ],
     title: "Personal Finance Manager",
     tagline:
-      "Budget tracking with a dashboard that turns transaction history into something you can act on.",
+      "Track income and expenses, then compare spending by category with interactive charts.",
     summary:
-      "A budget tracking application built around a dashboard view. It visualises transaction data so spending patterns are visible at a glance rather than buried in a table.",
+      "I built a dashboard that turns individual transactions into a monthly view of income and spending. A category breakdown shows where the money went.",
     year: "2024",
     role: "Full-stack developer",
     categories: ["Full Stack", "Dashboard"],
@@ -771,31 +951,34 @@ export const PROJECTS: Project[] = [
       "Secure CRUD operations",
     ],
 
-    /*
-     * Fourth featured slot. A dashboard with real data visualisation says
-     * more about full-stack range than a front-end exercise does, which is
-     * why this took the place World Haven previously held.
-     */
-    featured: true,
-    status: "Live",
 
+    poster: {
+      name: "Personal Finance Manager",
+      accent: "#24c997",
+      layout: "layers",
+      headline: ["See where your", "money goes."],
+    },
     cover: {
       src: "/screenshots/optimised/PersonalFinance.webp",
       alt: "Personal finance dashboard with spending charts and a recent transaction list",
     },
 
     links: {
-      source: "https://github.com/abdelhaymallouli/personal-finance-manager-php",
+      source: "https://github.com/abdelhaymallouli/personal-finance-app-php",
     },
   },
 
   {
     slug: "farha-cultural-event-platform",
+    highlights: [
+      "PHP controllers handle event searches and ticket reservations.",
+      "Visitors can download an invoice for a booking.",
+      "The data layer uses prepared PDO statements for MySQL queries.",
+    ],
     title: "Farha Cultural Event Platform",
     tagline:
-      "A ticketing platform for a cultural association, built around data integrity and a secure booking flow.",
-    summary:
-      "A ticketing solution for a cultural association. It carries event listings with advanced filtering and an end-to-end booking flow, with security handled at the database boundary rather than bolted on.",
+      "Browse cultural events, reserve tickets and download invoices in one place.",
+    summary: "I built the booking flow for a cultural association, from filtering the event calendar to downloading an invoice for a reservation.",
     year: "2024",
     role: "Full-stack developer",
     categories: ["Full Stack", "Backend"],
@@ -808,8 +991,13 @@ export const PROJECTS: Project[] = [
       "Page Controller pattern",
     ],
 
-    status: "Live",
 
+    poster: {
+      name: "Farha",
+      accent: "#eb657f",
+      layout: "stage",
+      headline: ["Local events,", "one ticket away."],
+    },
     cover: {
       src: "/screenshots/optimised/FarhaCultural.webp",
       alt: "Farha cultural event platform showing an event listing with filters and a booking action",
@@ -838,10 +1026,6 @@ export const FEATURED_PROJECTS = VISIBLE_PROJECTS.filter(
   (project) => project.featured,
 );
 
-export const PROJECT_CATEGORIES = Array.from(
-  new Set(VISIBLE_PROJECTS.flatMap((project) => project.categories)),
-).sort() as ProjectCategory[];
-
 export function getProjectBySlug(slug: string): Project | undefined {
   return VISIBLE_PROJECTS.find((project) => project.slug === slug);
 }
@@ -858,6 +1042,9 @@ export function localizeProject(project: Project, locale: string): Project {
   return {
     ...project,
     tagline: tr.tagline,
+    poster: project.poster && tr.headline
+      ? { ...project.poster, artwork: undefined, headline: tr.headline }
+      : project.poster,
     summary: tr.summary,
     role: tr.role,
     status: tr.status ?? project.status,
@@ -866,6 +1053,8 @@ export function localizeProject(project: Project, locale: string): Project {
     problem: tr.problem ?? project.problem,
     solution: tr.solution ?? project.solution,
     highlights: tr.highlights ?? project.highlights,
+    stackExtras: tr.stackExtras ?? project.stackExtras,
+    architecture: tr.architecture ?? project.architecture,
     challenges: tr.challenges ?? project.challenges,
     metrics: project.metrics?.map((metric, i) => ({
       ...metric,
@@ -902,3 +1091,26 @@ export function getLocalizedProjectBySlug(
   const project = getProjectBySlug(slug);
   return project ? localizeProject(project, locale) : undefined;
 }
+
+const categoryNamesDE: Partial<Record<ProjectCategory, string>> = {
+  "Full Stack": "Full-Stack",
+  "AI & LLM": "KI & LLM",
+  Website: "Webseite",
+  Mobile: "Mobil",
+  EdTech: "Bildung",
+};
+
+// Keep both language catalogues and detail-page content out of the client grid.
+export function getArchiveProjects(locale: string) {
+  return getLocalizedProjects(locale).map(({
+    slug, title, url, year, tagline, status, categories, stack, stackExtras, poster, cover, gallery,
+  }) => ({
+    slug, title, url, year, tagline, status, categories, stack, stackExtras, poster,
+    cover: cover ?? gallery?.[0],
+    categoryLabels: categories.map((name) =>
+      locale === "de" ? categoryNamesDE[name] ?? name : name
+    ),
+  }));
+}
+
+export type ArchiveProject = ReturnType<typeof getArchiveProjects>[number];

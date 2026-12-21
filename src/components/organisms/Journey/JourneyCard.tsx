@@ -1,192 +1,64 @@
-"use client";
-
 import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
-import { motion, useTransform, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Card } from "@/components/atoms/Card";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
-import { Chip } from "@/components/atoms/Chip";
-import type { Milestone, MilestoneKind } from "@/utils/career";
+import type { Milestone } from "@/utils/career";
 
-const KIND_RAIL: Record<MilestoneKind, string> = {
-  Education: "from-dusty-green",
-  Role: "from-ink",
-  Outlook: "from-line-strong",
-};
-
-const KIND_DOT_RING: Record<MilestoneKind, string> = {
-  Education: "ring-dusty-green/60",
-  Role: "ring-ink/60",
-  Outlook: "ring-line-strong",
-};
-
-const KIND_DOT_BG: Record<MilestoneKind, string> = {
-  Education: "bg-dusty-green",
-  Role: "bg-ink",
-  Outlook: "bg-line-strong",
-};
-
-/**
- * JourneyCard — renders a single milestone card and its timeline node.
- */
 export function JourneyCard({
   milestone,
-  index,
-  count,
-  progress,
-  reduceMotion,
+  active,
   onOpen,
 }: {
   milestone: Milestone;
-  index: number;
-  count: number;
-  progress: MotionValue<number>;
-  reduceMotion: boolean;
-  onOpen: (m: Milestone) => void;
+  active: boolean;
+  onOpen: (milestone: Milestone) => void;
 }) {
   const t = useTranslations("journey");
-  const hasMore = Boolean(
-    milestone.details?.length || milestone.certificate || milestone.tech?.length,
-  );
-
-  const left = index % 2 === 0;
-  const start = index / count;
-  const settled = start + (1 / count) * 0.4;
-
-  const opacity = useTransform(progress, [start, settled], [0, 1]);
-  const y = useTransform(progress, [start, settled], [20, 0]);
+  if (milestone.kind === "Outlook") {
+    return (
+      <li className="relative pl-8 sm:pl-12">
+        <span aria-hidden="true" className="absolute top-6 left-1 z-10 size-2 rounded-full bg-primary">
+          <span className="absolute inset-0 rounded-full bg-primary/60 motion-safe:animate-ping" />
+        </span>
+        <div className="border-t border-line-strong pt-5 pb-1">
+          <h3 className="text-base font-semibold tracking-tight sm:text-lg">{milestone.title}</h3>
+          <p className="mt-1.5 text-meta text-secondary">{milestone.detail}</p>
+        </div>
+      </li>
+    );
+  }
 
   return (
-    <li
-      className={cn(
-        "relative mb-8 last:mb-0",
-        /*
-         * Fixed height, not `min-h`: the spine places every dot at an equal
-         * fraction of the track, so rows must share the same height.
-         */
-        "lg:mb-0 lg:flex lg:h-[26rem] lg:items-center",
-        left ? "lg:justify-start" : "lg:justify-end",
-      )}
-    >
-      <motion.div
-        style={reduceMotion ? undefined : { opacity, y }}
+    <li className="group relative pl-8 sm:pl-12">
+      <span
+        aria-hidden="true"
         className={cn(
-          "relative w-full lg:w-[34%]",
-          reduceMotion && "opacity-100",
+          "absolute top-[1.3rem] sm:top-[1.65rem] left-0 z-10 size-4 rounded-full border-4 border-subtle transition-colors",
+          active ? "bg-primary ring-1 ring-primary" : "bg-muted/60 group-hover:bg-ink",
         )}
-      >
-        {/* ── Dot: sits on the curve at the card's inner edge ── */}
-        <span
-          aria-hidden="true"
-          className={cn(
-            "absolute top-1/2 z-20 hidden lg:block",
-            "-translate-y-1/2 rounded-full",
-            "h-4 w-4 ring-2 ring-offset-2 ring-offset-subtle shadow-[0_0_10px_2px_color-mix(in_srgb,var(--color-primary)_35%,transparent)]",
-            KIND_DOT_RING[milestone.kind],
-            KIND_DOT_BG[milestone.kind],
-            left ? "-right-2" : "-left-2",
-          )}
-        />
-
-        {/* ── Card ── */}
-        <Card
-          className={cn(
-            "group/card relative overflow-hidden",
-            "shadow-subtle transition-all duration-300 ease-out",
-            "hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift",
-            milestone.kind === "Outlook" && "border-dashed",
-          )}
+      />
+      <div className="relative border-t border-line-strong py-4 pr-12 sm:py-5 sm:pr-14">
+        <h3 className={cn("text-balance text-base leading-snug tracking-tight sm:text-lg motion-safe:transition-colors", active ? "font-bold text-black" : "font-semibold text-ink")}>
+          {milestone.title}
+        </h3>
+        {milestone.meta && <p className="mt-1 text-meta leading-6 text-ink">{milestone.meta}</p>}
+        <p className="mt-1 text-meta text-muted">
+          {t(`kind.${milestone.kind}`)} · {milestone.period}
+        </p>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => onOpen(milestone)}
+          className="absolute inset-0 cursor-pointer rounded-lg"
         >
-          {/* Left rail */}
-          <span
-            aria-hidden="true"
-            className={cn(
-              "absolute inset-y-4 left-0 w-[3px] rounded-r-full bg-gradient-to-b to-transparent",
-              KIND_RAIL[milestone.kind],
-            )}
-          />
-
-          {/* Hover corner wash */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-16 -top-16 h-40 w-40 rounded-full bg-primary/10 opacity-0 blur-3xl transition-opacity duration-300 group-hover/card:opacity-100"
-          />
-
-          <div className="relative p-6 pl-7 sm:p-7 sm:pl-8">
-            {/* Header row: year pill + kind label */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span
-                className={cn(
-                  "inline-flex items-center rounded-md px-2.5 py-0.5",
-                  "bg-ink font-mono text-micro font-bold tracking-[0.1em] text-accent-warm",
-                )}
-              >
-                {milestone.year}
-              </span>
-              <Eyebrow as="span" size="xs">
-                {t(`kind.${milestone.kind}`)}
-              </Eyebrow>
-            </div>
-
-            <h3 className="mt-5 text-balance text-title font-semibold leading-[1.25] tracking-tight text-ink">
-              {milestone.title}
-            </h3>
-
-            {milestone.meta && (
-              <p className="mt-2 font-mono text-caption text-muted">
-                {milestone.meta}
-              </p>
-            )}
-
-            {milestone.detail && (
-              <p className="mt-4 max-w-[46ch] text-pretty text-body leading-[1.65] text-secondary">
-                {milestone.detail}
-              </p>
-            )}
-
-            {milestone.tags && milestone.tags.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-1.5">
-                {milestone.tags.map((tag) => (
-                  <li key={tag}>
-                    <Chip size="sm">{tag}</Chip>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="mt-6 flex items-center justify-between gap-4 border-t border-line pt-4">
-              {hasMore && (
-                <button
-                  type="button"
-                  onClick={() => onOpen(milestone)}
-                  className={cn(
-                    "inline-flex items-center gap-1.5",
-                    "text-meta font-medium text-ink",
-                    "after:absolute after:inset-0 after:content-['']",
-                    "transition-colors hover:text-accent",
-                    "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
-                  )}
-                >
-                  <span className="link-underline">{t("seeMore")}</span>
-                  <Plus
-                    className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover/card:rotate-90"
-                    aria-hidden="true"
-                  />
-                </button>
-              )}
-
-              <span
-                aria-hidden="true"
-                className="ml-auto shrink-0 font-mono text-micro tabular-nums tracking-[0.05em] text-muted"
-              >
-                {String(index + 1).padStart(2, "0")} /{" "}
-                {String(count).padStart(2, "0")}
-              </span>
-            </div>
-          </div>
-        </Card>
-      </motion.div>
+          <span className="sr-only">{t("seeMore")} — {milestone.title}</span>
+          <span className={cn(
+            "absolute top-3 right-0 sm:top-4 grid size-10 place-items-center rounded-full border transition-colors group-hover:border-primary group-hover:bg-primary group-focus-within:bg-primary",
+            active ? "border-primary bg-primary" : "border-line-strong",
+          )}>
+            <Plus className="size-4 text-ink transition-transform duration-300 ease-out motion-safe:group-hover:rotate-180" aria-hidden="true" />
+          </span>
+        </button>
+      </div>
     </li>
   );
 }

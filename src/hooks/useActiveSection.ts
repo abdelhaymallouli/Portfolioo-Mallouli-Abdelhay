@@ -2,22 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * Tracks which section is currently in view, for nav highlighting.
- *
- * Uses a single IntersectionObserver over all sections rather than scroll
- * maths, so it stays off the main thread. The `rootMargin` shrinks the
- * viewport to a band across the upper-middle of the screen: a section counts
- * as "active" once it reaches roughly where the eye reads, not when its very
- * first pixel appears.
- *
- * When several sections intersect that band at once, the highest one wins —
- * matching reading order rather than observer callback order.
- *
- * @param ids Section element ids, in document order.
- */
+/** Highlight the section crossing the reading line, leaving the hero unselected. */
 export function useActiveSection(ids: readonly string[]) {
-  const [activeId, setActiveId] = useState<string>(ids[0] ?? "");
+  const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     const elements = ids
@@ -26,23 +13,35 @@ export function useActiveSection(ids: readonly string[]) {
 
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    let observer: IntersectionObserver;
 
-        if (visible[0]) setActiveId(visible[0].target.id);
-      },
-      {
-        // Active band ≈ 20%–65% down the viewport.
-        rootMargin: "-20% 0px -35% 0px",
-        threshold: 0,
-      },
-    );
+    function observeSections() {
+      observer?.disconnect();
+      const height = window.innerHeight;
+      const line = Math.round(height * 0.35);
+      // IntersectionObserver only reports changes, so retain unchanged sections.
+      const visible = new Set<Element>();
 
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) visible.add(entry.target);
+            else visible.delete(entry.target);
+          }
+          setActiveId(elements.find((element) => visible.has(element))?.id ?? "");
+        },
+        { rootMargin: `-${line}px 0px -${height - line - 1}px 0px` },
+      );
+
+      elements.forEach((element) => observer.observe(element));
+    }
+
+    observeSections();
+    window.addEventListener("resize", observeSections);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", observeSections);
+    };
   }, [ids]);
 
   return activeId;

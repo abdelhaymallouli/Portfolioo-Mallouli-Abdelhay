@@ -1,123 +1,82 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight, Download } from "lucide-react";
 import { Container } from "@/components/atoms/Container";
 import { ButtonLink } from "@/components/atoms/Button";
+import { NameMark } from "@/components/atoms/NameMark";
 import { StatusDot } from "@/components/atoms/StatusDot";
 import { HeroBackdrop } from "@/components/atoms/HeroBackdrop";
-import { Reveal } from "@/components/motion/Reveal";
+import { localisedPath } from "@/i18n/routing";
 import { HERO, SITE } from "@/data/content";
+import styles from "./Hero.module.css";
 
-/**
- * Hero — a dark inset panel carrying the whole first screen.
- *
- * The panel is the only inverted surface above the contact CTA, and it earns
- * that: against a page of warm light sections it reads as a distinct object
- * rather than as a header, and it gives the horizon glow somewhere to live.
- * A 2px gutter (`p-2` on the wrapper) keeps it from touching the viewport
- * edge, which is what makes it a panel instead of a background.
- *
- * Composition is asymmetric: the headline takes the left two-thirds at
- * display size, with the paragraph and both CTAs in a narrow right column.
- * Centring would force the headline to a narrower measure and cost it the
- * scale that makes the first screen land. Below `lg` the columns stack in
- * DOM order, which is already the reading order.
- *
- * No screenshots here. The name at the bottom sets the scale, and the work
- * itself gets the full-width showcase grid immediately below — putting
- * previews in both places made the first two screens say the same thing.
- */
 export async function Hero() {
+  const locale = await getLocale();
   const t = await getTranslations("hero");
 
   return (
-    <section className="w-full p-2">
-      {/*
-       * `justify-between` pins the copy to the top and the wordmark to the
-       * bottom, so the gap between them absorbs the viewport height rather
-       * than the two blocks drifting apart at a fixed distance.
-       */}
-      <div className="relative flex min-h-[90vh] flex-col justify-between overflow-hidden rounded-3xl bg-surface-dark pt-36 md:min-h-screen md:pt-44 lg:pt-52">
-        <HeroBackdrop />
+    <section className="w-full p-2 [container-type:inline-size]">
+      <div className="relative flex min-h-[calc(100svh-1rem)] flex-col [--name-size:20cqw] sm:[--name-size:calc(20.5cqw_-_20px)] [--tail:0px] sm:[--tail:calc(var(--name-size)*0.2)] pt-[clamp(5.5rem,15svh,9rem)] sm:pt-[clamp(6rem,17svh,14rem)] sm:portrait:pt-[19svh] lg:landscape:pt-[clamp(6.5rem,34svh-11vw,13rem)]">
+        {/* Keep the full name inside the panel on phones. Larger screens expose the descender. */}
+        <div className="absolute inset-x-0 top-0 bottom-[var(--tail)] overflow-hidden rounded-3xl bg-surface-dark">
+          <HeroBackdrop />
+        </div>
 
         <Container className="relative z-10">
-          {SITE.availability.open && (
-            <Reveal>
-              <p className="inline-flex w-fit items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-1.5 pl-3 pr-4 text-caption text-white/70 backdrop-blur-sm">
-                <StatusDot />
-                {t("availability", {
-                  mode: t("availabilityMode"),
-                })}
-              </p>
-            </Reveal>
-          )}
-
-          <div className="mt-6 flex flex-col items-start gap-8 md:mt-10 lg:flex-row lg:gap-12">
-            <Reveal delay={0.05} className="lg:flex-1">
-              {/*
-               * `text-balance` evens the line lengths rather than leaving an
-               * orphan word on the last line. No explicit measure — the
-               * column width already does that job.
-               */}
-              <h1 className="text-balance text-display-sm font-semibold leading-[1.03] tracking-tight text-white sm:text-display-lg md:text-display-lg lg:text-display-xl">
+          <div className="mt-6 grid items-start gap-6 max-sm:[@media(max-height:750px)]:mt-4 max-sm:[@media(max-height:750px)]:gap-4 lg:mt-[clamp(1.25rem,3svh,2.5rem)] lg:landscape:grid-cols-[minmax(0,1fr)_min(40vw,28rem)] lg:gap-8 xl:gap-12">
+            <div>
+              <h1 className="text-balance text-[clamp(2rem,min(14.6vw,7.2svh),4.5rem)] max-sm:[&:lang(de)]:text-[8.5vw] sm:[&:lang(de)]:text-[min(8.5vw,4.5rem)] font-[650] leading-[1.03] tracking-tight text-white [overflow-wrap:anywhere] sm:portrait:text-[min(8.5vw,6rem)] lg:landscape:text-[clamp(2.75rem,min(5.45vw,14svh_-_3.8vw),4.5rem)] lg:landscape:[&:lang(de)]:text-[clamp(2.6rem,min(4.65vw,6.8svh),4.5rem)]">
                 {t("headline")}
               </h1>
-            </Reveal>
-
-            <div className="lg:max-w-md lg:pt-3">
-              <Reveal delay={0.1}>
-                <p className="text-pretty text-lead leading-[1.7] text-white/70">
-                  {t("intro")}
+              {SITE.availability.open && (
+                <p className="mt-3 flex items-center gap-2.5 text-meta text-white/75">
+                  <StatusDot />
+                  {t("availability")}
                 </p>
-              </Reveal>
+              )}
+            </div>
 
-              <Reveal delay={0.15}>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <ButtonLink
-                    href={HERO.primaryCta.href}
-                    size="lg"
-                    className="border-white/25"
-                  >
-                    {t("primaryCta")}
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </ButtonLink>
+            <div className="max-w-xl lg:landscape:pt-2 lg:portrait:max-w-2xl">
+              <p className="text-pretty text-body leading-[1.7] text-white/70 max-sm:[@media(max-height:750px)]:text-meta max-sm:[@media(max-height:750px)]:leading-[1.45] sm:text-lead lg:portrait:text-xl lg:portrait:leading-relaxed">
+                {t("intro")}
+              </p>
 
-                  <ButtonLink
-                    href={HERO.secondaryCta.href}
-                    variant="secondary"
-                    size="lg"
-                    /* Secondary defaults to a light fill — inverted here. */
-                    className="border-white/25 bg-white/5 text-white hover:border-white/40 hover:bg-white/10"
-                  >
-                    {t("secondaryCta")}
-                    <Download
-                      className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </ButtonLink>
-                </div>
-              </Reveal>
+              <div className="mt-6 flex flex-col gap-3 max-sm:[@media(max-height:750px)]:mt-4 max-sm:[@media(max-height:750px)]:gap-2 sm:flex-row sm:flex-wrap sm:items-center lg:portrait:mt-8">
+                <ButtonLink
+                  href={localisedPath(HERO.primaryCta.href, locale)}
+                  size="lg"
+                  className="border-white/25 lg:pr-4 xl:pr-6"
+                >
+                  {t("primaryCta")}
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-focus-visible/btn:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </ButtonLink>
+
+                <ButtonLink
+                  href={HERO.secondaryCta.href}
+                  variant="secondary"
+                  size="lg"
+                  /* Secondary defaults to a light fill — inverted here. */
+                  className="border-white/25 bg-white/5 text-base text-white hover:border-white/40 hover:bg-white/10 lg:px-4 xl:px-6"
+                >
+                  {t("secondaryCta")}
+                  <Download
+                    className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-y-0.5 group-focus-visible/btn:translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </ButtonLink>
+              </div>
             </div>
           </div>
         </Container>
 
-        {/*
-         * The name at display scale, running the full width of the panel and
-         * clipped at the bottom edge. `22vw` is what makes it read as
-         * architecture rather than as a caption — at anything smaller it
-         * looks like a heading that failed to fit.
-         *
-         * Decorative: the nav wordmark already carries the name for assistive
-         * tech, so this is hidden rather than announced a second time.
-         */}
-        <p
-          aria-hidden="true"
-          className="pointer-events-none relative z-0 -mb-[0.12em] mt-20 select-none whitespace-nowrap bg-gradient-to-b from-white/30 to-transparent bg-clip-text text-center text-[22vw] font-semibold leading-[0.8] tracking-[-0.045em] text-transparent"
-        >
-          {SITE.name}
-        </p>
+        <div className="relative flex flex-1 items-end max-sm:min-h-[46cqw] max-sm:pb-[3cqw] pt-8 max-sm:[@media(max-height:680px)]:pt-5">
+          <div className={styles.sunrise} aria-hidden="true">
+            <div className={styles.light} />
+          </div>
+          <NameMark placement="hero" />
+        </div>
       </div>
     </section>
   );

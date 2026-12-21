@@ -13,9 +13,6 @@ const Journey = dynamic(() =>
 const Bento = dynamic(() =>
   import("@/components/organisms/Bento").then((mod) => mod.Bento),
 );
-const Skills = dynamic(() =>
-  import("@/components/organisms/Skills").then((mod) => mod.Skills),
-);
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,7 +33,6 @@ export default async function Home({
       <About />
       <Journey />
       <Bento />
-      <Skills />
       <FAQ />
     </PageShell>
   );

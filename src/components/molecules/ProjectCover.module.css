@@ -1,0 +1,262 @@
+.cover {
+  font-weight: 400;
+  font-family: var(--font-brand), system-ui, sans-serif;
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: white;
+  background: color-mix(in srgb, var(--tint) 6%, #030406);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 49% 75% at 76% 59%, color-mix(in srgb, var(--tint) 82%, transparent), transparent 85%),
+    radial-gradient(ellipse 50% 55% at 8% -15%, color-mix(in srgb, var(--tint) 34%, transparent), transparent);
+}
+
+.horizon {
+  position: absolute;
+  inset: 58% -20% -108%;
+  border-radius: 50%;
+  border-top: 1px solid color-mix(in srgb, var(--tint) 62%, transparent);
+  box-shadow: 0 -3cqw 10cqw color-mix(in srgb, var(--tint) 12%, transparent);
+}
+
+.identity, .headline, .tools {
+  position: absolute;
+  left: 6%;
+}
+
+.identity {
+  top: 11%;
+  font-size: clamp(10px, 2cqw, 18px);
+  font-weight: 500;
+  display: flex;
+  gap: .9cqw;
+  align-items: center;
+}
+
+.identity::before {
+  content: "";
+  width: .85cqw;
+  aspect-ratio: 1;
+  background: var(--tint);
+  box-shadow: 0 0 1.4cqw var(--tint);
+}
+
+.headline {
+  top: 22%;
+  width: 35%;
+  font-size: clamp(18px, 4.1cqw, 32px);
+  line-height: 1.07;
+  letter-spacing: -.047em;
+  font-weight: 550;
+  text-wrap: balance;
+}
+
+.headline span {
+  color: color-mix(in srgb, var(--tint) 46%, white);
+}
+
+.tools {
+  bottom: 10%;
+  display: flex;
+  gap: .55cqw;
+  font-size: 1.6cqw;
+  color: #ffffffe0;
+}
+
+.tools span {
+  padding: .5cqw 1.15cqw;
+  border: 1px solid #ffffff18;
+  background: #ffffff0a;
+  border-radius: 99px;
+}
+
+.monitor {
+  position: absolute;
+  width: 51%;
+  aspect-ratio: 1.68;
+  right: 5%;
+  top: 45%;
+  transform: translateY(-50%) perspective(110cqw) rotateY(-13deg) rotateX(3deg);
+}
+
+.monitor::before, .monitor::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(90deg,#15151a,#3a393f 48%,#202025);
+}
+
+.monitor::before {
+  left: 43%;
+  top: 99%;
+  width: 14%;
+  height: 19%;
+  box-shadow: inset 0 2cqw 1.5cqw -1cqw #000;
+}
+
+.monitor::after {
+  top: 117%;
+  left: 34%;
+  width: 32%;
+  height: 2.3%;
+  border-top: 1px solid #ffffff35;
+  border-radius: 40%;
+  box-shadow: 0 .7cqw 1.4cqw .2cqw #0009;
+}
+
+.display, .inset {
+  position: absolute;
+  overflow: hidden;
+  background: #0a0a0d;
+  box-shadow: 0 0 0 1px #ffffff24, 0 1.4cqw 3cqw #0009;
+}
+
+.display {
+  inset: 0;
+  border: .78cqw solid #09090b;
+  border-radius: 1.1cqw;
+}
+
+.inset {
+  width: 24%;
+  aspect-ratio: 1.95;
+  right: 36%;
+  bottom: 9%;
+  border-top: 1.2cqw solid #191920;
+  border-radius: .65cqw;
+  transform: perspective(66cqw) rotateY(9deg);
+}
+
+/* The dashboard screenshots are wider than the marketing pages. */
+.scene:has(.inset) .monitor { aspect-ratio: 2; }
+.scene:has(.inset) .display img,
+.inset img {
+  object-fit: contain;
+  background: white;
+}
+
+@container (width < 520px) {
+  .tools { font-size: 2.05cqw; }
+  .tools span { padding: .6cqw 1.25cqw; }
+  .headline { top: 24%; }
+}
+
+@container (width < 350px) {
+  .tools { display: none; }
+  .identity { font-size: 3cqw; }
+}
+
+/* Stack the same screens under the caption in the two narrow home slots. */
+@container (aspect-ratio < 7/5) {
+  .scene {
+    background: radial-gradient(ellipse 72% 50% at 55% 70%, color-mix(in srgb, var(--tint) 85%, transparent), transparent);
+  }
+  .identity { top: 8%; left: 8%; font-size: 3.2cqw; gap: 1.6cqw; }
+  .identity::before { width: 1.5cqw; }
+  .headline { left: 8%; top: 16%; width: 85%; font-size: min(7cqw, 7.35cqh); }
+  .headline span { display: block; }
+  .tools { display: none; }
+  .monitor { top: 61%; width: min(75cqw, 75cqh); right: 50%; transform: translate(50%,-50%) perspective(140cqw) rotateY(-10deg); }
+  .display { border-width: 1.1cqw; border-radius: 1.6cqw; }
+  .inset { bottom: 13%; right: 11%; width: min(39cqw, 39cqh); border-top-width: 2cqw; }
+  .horizon { top: 52%; }
+}
+
+/* Device geometry changes with the product, independently of the tile size. */
+.scene[data-layout="laptop"] .monitor {
+  transform: translateY(-50%) perspective(105cqw) rotateY(12deg) rotateX(-4deg);
+  top: 52%;
+}
+.scene[data-layout="laptop"] .monitor::before {
+  top: 100%;
+  left: -6%;
+  width: 112%;
+  height: 5%;
+  background: linear-gradient(90deg, #444450, #cecedb 3%, #535460 20%, #aaaab6 86%, #3c3c42);
+  border-radius: 0 0 2cqw 2cqw;
+}
+.scene[data-layout="laptop"] .monitor::after {
+  top: 100%;
+  left: 42%;
+  width: 16%;
+  border-radius: 0 0 1cqw 1cqw;
+}
+.scene[data-layout="laptop"] .inset {
+  right: 5%;
+  bottom: 11%;
+}
+
+.scene:is([data-layout="stage"], [data-layout="window"], [data-layout="layers"]) .monitor::before,
+.scene:is([data-layout="stage"], [data-layout="window"], [data-layout="layers"]) .monitor::after {
+  display: none;
+}
+.scene[data-layout="stage"] {
+  background: radial-gradient(ellipse 60% 84% at 50% 110%, var(--tint), transparent),
+              radial-gradient(ellipse 50% 50% at 50% 35%, color-mix(in srgb, var(--tint) 27%, transparent), transparent);
+}
+.scene[data-layout="stage"] .identity,
+.scene[data-layout="stage"] .headline {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.scene[data-layout="stage"] .identity { top: 8%; }
+.scene[data-layout="stage"] .headline { top: 19%; width: 94%; }
+.scene[data-layout="stage"] .tools { display: none; }
+.scene[data-layout="stage"] .monitor {
+  top: 38%;
+  right: 50%;
+  transform: translateX(50%) perspective(115cqw) rotateX(7deg);
+  width: 65%;
+  aspect-ratio: 1.5;
+}
+.scene[data-layout="stage"] .horizon { top: 49%; }
+.scene[data-layout="window"] .monitor {
+  transform: translateY(-50%) rotate(4deg);
+  top: 51%;
+}
+.scene[data-layout="window"] .display {
+  border: 1px solid #ffffff7a;
+  border-radius: 1cqw;
+}
+.scene[data-layout="layers"] .monitor {
+  transform: translateY(-50%) perspective(90cqw) rotateY(-18deg) rotateZ(-4deg);
+  top: 53%;
+  right: 7%;
+}
+.scene[data-layout="layers"] .display {
+  border: 1px solid #ffffff42;
+  box-shadow: 0 1cqw 4cqw #0008, 1.7cqw -1.7cqw 0 -1px #093834, 1.7cqw -1.7cqw #ffffff60,
+              3.3cqw -3.3cqw 0 -1px #0c504d, 3.3cqw -3.3cqw #ffffff42;
+}
+
+@container (aspect-ratio < 7/5) {
+  .scene[data-layout="stage"] .headline { top: 16%; }
+  .scene[data-layout="stage"] .monitor { width: 88%; top: 39%; aspect-ratio: 1.1; }
+  .scene[data-layout="laptop"] .monitor,
+  .scene[data-layout="layers"] .monitor {
+    top: 62%;
+    right: 50%;
+    transform: translate(50%, -50%) perspective(130cqw) rotateY(12deg) rotateX(-5deg);
+  }
+  .scene[data-layout="layers"] .monitor {
+    transform: translate(50%, -42%) perspective(125cqw) rotateY(-15deg) rotateZ(-4deg);
+  }
+  .scene[data-layout="laptop"] .inset { right: 12%; bottom: 13%; }
+  .scene[data-layout="window"] .monitor { transform: translate(50%, -50%) rotate(4deg); top: 62%; }
+}
+
+/* Narrow archive cards still leave room for the headline and the screen. */
+@container (width < 420px) and (aspect-ratio >= 7/5) {
+  .headline { font-size: 4.5cqw; }
+  .identity { font-size: 2.6cqw; }
+}
+@container (width < 260px) and (aspect-ratio >= 7/5) {
+  .headline { font-size: 4.3cqw; }
+}

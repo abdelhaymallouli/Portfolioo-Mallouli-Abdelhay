@@ -1,0 +1,63 @@
+/* Anchor every layer of light to the same point on the horizon. */
+.sunrise {
+  --ridge: clamp(1rem, 100% - 20cqw, 58%);
+  position: absolute;
+  inset: 0 0 var(--tail);
+  overflow: hidden;
+  border-radius: 0 0 1.5rem 1.5rem;
+  pointer-events: none;
+}
+
+
+.light {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - var(--ridge));
+  height: min(var(--ridge), 16cqw);
+  background:
+    radial-gradient(ellipse 5% 1.1cqw at 50% 100%, #fffef2 8%, #ffe4a5a6 36%, transparent 100%),
+    radial-gradient(ellipse 16% 2.3cqw at 50% 100%, #ffdd9d 0%, #ffac5366 42%, transparent 100%),
+    radial-gradient(ellipse 9% 56% at 50% 100%, #ffc877c9, #ff994535 53%, transparent 100%),
+    radial-gradient(ellipse 38% 100% at 50% 100%, #ff7a303d, #ff763315 58%, transparent 100%);
+}
+
+.sunrise::before,
+.sunrise::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: var(--ridge);
+  height: 50cqw;
+  min-height: 100%;
+  border-radius: 9999px;
+}
+
+.sunrise::before {
+  background:
+    radial-gradient(ellipse 24% 5cqw at 50% 0%, #ffb46724, transparent),
+    var(--color-surface-dark);
+}
+
+/* Only the lit edge crosses the letters. */
+.sunrise::after {
+  z-index: 1;
+  padding: 1px;
+  background:
+    radial-gradient(ellipse 43% 16% at 50% 0%, #fffde8 9%, #ffbd70 45%, transparent),
+    linear-gradient(#f7cea1ba, #fa9a6333 26%, transparent 55%);
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+}
+
+@media (width < 64rem) {
+  .sunrise { --ridge: clamp(1.5rem, 100% - 32cqw, 65%); }
+  .sunrise::before, .sunrise::after {
+    border-radius: 50% 50% 0 0 / 25cqw 25cqw 0 0;
+  }
+}
+
+@media (width < 40rem) {
+  .sunrise { --ridge: min(100% - 34cqw, 65%); }
+  .sunrise::before, .sunrise::after {
+    border-radius: 50% 50% 0 0 / 17cqw 17cqw 0 0;
+  }
+}

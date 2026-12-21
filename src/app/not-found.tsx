@@ -25,9 +25,6 @@ export default function RootNotFound() {
         suppressHydrationWarning
         className="flex min-h-screen flex-col items-center justify-center gap-6 bg-canvas px-6 text-center"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-          404
-        </p>
         <h1 className="text-balance text-3xl font-medium tracking-tight text-ink">
           This page doesn&apos;t exist.
         </h1>

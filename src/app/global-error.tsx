@@ -30,9 +30,6 @@ export default function GlobalError({
         suppressHydrationWarning
         className="flex min-h-screen flex-col items-center justify-center gap-6 bg-canvas px-6 text-center"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-          Error
-        </p>
         <h1 className="text-balance text-3xl font-medium tracking-tight text-ink">
           Something went wrong.
         </h1>

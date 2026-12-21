@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { localeAlternates, routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/pageMetadata";
+import { routing } from "@/i18n/routing";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/atoms/Container";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { ButtonLink } from "@/components/atoms/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { CopyEmail } from "@/components/molecules/CopyEmail";
 import { TECH } from "@/lib/tech-icons";
-import { BEWERBUNG, SITE } from "@/data/content";
+import { SITE } from "@/data/content";
 import { EXPERIENCE, LANGUAGES } from "@/data/career";
 import { formatRoleTitle } from "@/utils/career";
 
@@ -26,10 +26,10 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "bewerbung" });
 
+  // Shared directly with employers. Keep crawlers able to read the noindex directive.
   return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-    alternates: localeAlternates("/bewerbung", locale),
+    ...pageMetadata("/bewerbung", locale, t("metaTitle"), t("metaDescription")),
+    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   };
 }
 
@@ -54,11 +54,11 @@ export default async function BewerbungPage({
 
   return (
     <PageShell>
-      <PageHeader width="reading">
+      <PageHeader width="reading" className="pt-24 sm:pt-28 md:pt-32">
         <Reveal>
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 text-sm text-secondary transition-colors hover:text-ink"
+            className="group inline-flex min-h-11 items-center gap-2 text-sm text-secondary transition-colors hover:text-ink"
           >
             <ArrowLeft
               className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -70,13 +70,11 @@ export default async function BewerbungPage({
 
         {/* Header */}
         <Reveal delay={0.05}>
-          <Eyebrow className="mt-10">{t("eyebrow")}</Eyebrow>
-
-          <h1 className="mt-6 text-balance text-display-sm font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-display-lg">
+          <h1 className="mt-6 text-balance text-[clamp(1.75rem,8.75vw,2rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-display-lg">
             {t("headline")}
           </h1>
 
-          <p className="mt-6 text-pretty text-lead leading-[1.7] text-secondary">
+          <p className="mt-6 text-pretty text-body leading-[1.7] sm:text-lead text-secondary">
             {t("intro")}
           </p>
         </Reveal>
@@ -84,7 +82,7 @@ export default async function BewerbungPage({
         {/* Actions */}
         <Reveal delay={0.1}>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <ButtonLink href={SITE.resumeHref} size="lg">
+            <ButtonLink href={SITE.resumeHref} size="lg" className="max-[360px]:pr-3 max-[360px]:text-sm">
               <Download className="h-4 w-4" aria-hidden="true" />
               {t("downloadResume")}
             </ButtonLink>
@@ -103,13 +101,13 @@ export default async function BewerbungPage({
 
         {/* Pitch */}
         <Reveal delay={0.15}>
-          <section className="mt-20 border-t border-line pt-12">
-            <Eyebrow as="h2">{t("whatIBring")}</Eyebrow>
-            <ul className="mt-8 space-y-5">
+          <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
+            <h2 className="content-title">{t("whatIBring")}</h2>
+            <ul className="mt-5 space-y-5">
               {pitch.map((point) => (
                 <li
                   key={point}
-                  className="flex gap-4 text-pretty text-lead leading-[1.7] text-secondary"
+                  className="flex gap-4 text-pretty text-body leading-[1.7] sm:text-lead text-secondary"
                 >
                   <span
                     aria-hidden="true"
@@ -124,10 +122,10 @@ export default async function BewerbungPage({
 
         {/* Experience */}
         <Reveal delay={0.2}>
-          <section className="mt-20 border-t border-line pt-12">
-            <Eyebrow as="h2">{t("experience")}</Eyebrow>
+          <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
+            <h2 className="content-title">{t("experience")}</h2>
 
-            <ol className="mt-8 space-y-10">
+            <ol className="mt-5 space-y-10">
               {EXPERIENCE.map((job) => {
                 const achievements = tCareer.raw(
                   `experience.${job.id}.achievements`,
@@ -188,18 +186,18 @@ export default async function BewerbungPage({
 
         {/* Languages */}
         <Reveal delay={0.25}>
-          <section className="mt-20 border-t border-line pt-12">
-            <Eyebrow as="h2">{t("languages")}</Eyebrow>
+          <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
+            <h2 className="content-title">{t("languages")}</h2>
             <ul className="mt-8">
               {LANGUAGES.map((lang) => (
                 <li
                   key={lang.id}
-                  className="flex items-baseline justify-between gap-6 border-b border-line py-4 last:border-b-0"
+                  className="flex items-baseline justify-between gap-4 border-b border-line py-4 last:border-b-0"
                 >
                   <span className="text-body text-ink">
                     {tCareer(`languages.${lang.id}.name`)}
                   </span>
-                  <span className="text-sm text-muted">
+                  <span className="text-right text-sm text-muted">
                     {tCareer(`languages.${lang.id}.level`)}
                   </span>
                 </li>
@@ -210,8 +208,8 @@ export default async function BewerbungPage({
 
         {/* Close */}
         <Reveal delay={0.3}>
-          <section className="mt-20 border-t border-line pt-12">
-            <h2 className="text-2xl font-medium tracking-[-0.025em] text-ink">
+          <section className="mt-12 border-t border-line pt-7 md:mt-16 md:pt-10">
+            <h2 className="content-title text-ink">
               {t("close")}
             </h2>
             <p className="mt-3 text-pretty text-body leading-[1.7] text-secondary">

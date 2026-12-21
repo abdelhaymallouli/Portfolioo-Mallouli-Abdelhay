@@ -3,180 +3,58 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/atoms/Container";
 import { SectionHeading } from "@/components/atoms/SectionHeading";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { ButtonLink } from "@/components/atoms/Button";
+import { NameMark } from "@/components/atoms/NameMark";
 import { GlowBackdrop } from "@/components/atoms/GlowBackdrop";
-import { SocialLinks, type SocialKey } from "@/components/atoms/SocialLinks";
+import { BackToTop } from "@/components/atoms/BackToTop";
 import { CopyEmail } from "@/components/molecules/CopyEmail";
 import { NAV_LINKS, SITE } from "@/data/content";
 
-/**
- * Site footer — the closing statement, not just a sitemap.
- *
- * This absorbed the standalone Contact section. Both were dark, and both
- * asked for the same thing; stacking them meant the page ended on the same
- * note twice. Merging puts the ask inside the card at the top of the footer,
- * which is where a reader who scrolled this far already expects it.
- *
- * Because `PageShell` renders this on every route, the CTA now closes the
- * case studies and the archive too — not just the home page.
- *
- * Colour is constrained by contrast on the two grounds here: `white/50`
- * measures 5.29:1 on the panel and 5.24:1 on the card, both passing AA, while
- * `white/40` drops to 3.77:1 and fails. Muted text floors at 50%.
- */
 export async function Footer() {
   const t = await getTranslations("footer");
   const tNav = await getTranslations("nav");
-  const year = new Date().getFullYear();
-
-  const socialLabels: Record<SocialKey, string> = {
-    github:   t("github"),
-    linkedin: t("linkedin"),
-    email:    t("email"),
-  };
-
-  const columns = [
-    {
-      heading: t("navigate"),
-      links: [
-        ...NAV_LINKS.map((link) => ({
-          label: tNav(link.id),
-          href: link.href,
-        })),
-        { label: t("allProjects"), href: "/projects" },
-      ],
-    },
-    {
-      heading: t("sections"),
-      links: [
-        { label: t("evidence"), href: "/#credentials" },
-        { label: t("journey"), href: "/#journey" },
-        { label: t("faq"),     href: "/#faq" },
-      ],
-    },
-    {
-      heading: t("connect"),
-      links: [
-        { label: t("github"),   href: SITE.github },
-        { label: t("linkedin"), href: SITE.linkedin },
-        { label: t("email"),    href: `mailto:${SITE.email}` },
-        { label: t("resume"),   href: SITE.resumeHref },
-      ],
-    },
+  const links = [
+    ...NAV_LINKS.map(({ id, href }) => ({ label: tNav(id), href })),
+    { label: t("faq"), href: "/#faq" },
+    { label: t("allProjects"), href: "/projects" },
   ];
+  const linkStyle = "inline-flex min-h-11 items-center py-2 text-meta text-white/75 transition-colors hover:text-white";
 
   return (
     <footer className="relative overflow-hidden bg-surface-dark">
       <GlowBackdrop />
-
-      <Container className="relative z-10 pb-10 pt-20">
-        {/* ---------------- CTA card ---------------- */}
-        <div className="relative flex min-h-[26rem] flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/5 md:min-h-[28rem]">
-          {/*
-           * Ghost wordmark, anchored to the bottom of the card and clipped by
-           * it. Decorative — the name is already in the DOM below — so it is
-           * hidden rather than announced a second time.
-           */}
-          <span
-            aria-hidden="true"
-            className="watermark-invert pointer-events-none absolute inset-x-0 bottom-0 translate-y-[18%] select-none whitespace-nowrap text-center text-[clamp(3.5rem,15vw,18.75rem)]"
-          >
-            {SITE.name.split(" ")[0]}
-          </span>
-
-          <div className="relative z-10 flex flex-col gap-8 p-6 sm:p-10 md:flex-row md:items-start md:justify-between md:p-14">
-            <div className="max-w-[34rem]">
-              <SectionHeading
-                tone="dark"
-                title={t("contactHeading")}
-                description={t("contactBody")}
-              />
+      <Container className="relative z-10 pt-section-sm pb-7 md:pt-section">
+        <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+          <div className="flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-start lg:justify-between lg:p-10 lg:pb-4">
+            <div className="max-w-md">
+              <SectionHeading tone="dark" title={t("contactHeading")} description={t("contactBody")} />
             </div>
-
-            <div className="flex shrink-0 flex-col items-start gap-3">
-              <ButtonLink
-                href={`mailto:${SITE.email}`}
-                size="lg"
-                /* The default white/20 border disappears on this ground. */
-                className="border-white/25"
-              >
+            <div className="flex min-w-0 flex-col items-start gap-3 max-sm:[&>*]:w-full max-sm:[&>*]:justify-center sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0 lg:flex-col lg:items-start">
+              <ButtonLink href={`mailto:${SITE.email}`} size="lg">
                 {t("getInTouch")}
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"
-                  aria-hidden="true"
-                />
+                <ArrowUpRight aria-hidden="true" className="size-4" />
               </ButtonLink>
-
               <CopyEmail email={SITE.email} tone="dark" />
             </div>
           </div>
+          <NameMark placement="footer" />
         </div>
 
-        {/* ---------------- Link columns ---------------- */}
-        <nav
-          aria-label={t("label")}
-          className="mt-20 grid gap-10 sm:grid-cols-3 sm:gap-8"
-        >
-          {columns.map((column) => (
-            <div key={column.heading}>
-              <Eyebrow as="h3" tone="dark">
-                {column.heading}
-              </Eyebrow>
-              <ul className="mt-5 flex flex-col gap-3.5">
-                {column.links.map((link) => {
-                  const external = link.href.startsWith("http");
-                  const plain =
-                    external || link.href.startsWith("mailto:") ||
-                    link.href.endsWith(".pdf");
-
-                  const className =
-                    "text-sm text-white/80 transition-colors duration-200 ease-out hover:text-white";
-
-                  return (
-                    <li key={link.label}>
-                      {/*
-                       * `next/link` prefetches, which is wasted on a mailto,
-                       * an external URL or a static PDF — those render as
-                       * plain anchors.
-                       */}
-                      {plain ? (
-                        <a
-                          href={link.href}
-                          target={external ? "_blank" : undefined}
-                          rel={external ? "noopener noreferrer" : undefined}
-                          className={className}
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link href={link.href} className={className}>
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </nav>
-
-        {/* ---------------- Bottom bar ---------------- */}
-        <div className="mt-16 flex flex-col gap-6 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between md:gap-0">
-          <div>
-            <Link
-              href="/"
-              className="text-body font-medium tracking-tight text-white"
-            >
-              {SITE.name}
-            </Link>
-            <p className="mt-1 text-xs text-white/50">
-              © {year} · {t("positioning")}
-            </p>
+        <nav aria-label={t("label")} className="mt-6 flex flex-col gap-4 sm:mt-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="grid grid-cols-2 min-[425px]:grid-cols-[1fr_1fr_auto] gap-x-2 sm:flex sm:flex-wrap sm:gap-x-6">
+            {links.map(({ label, href }) => (
+              <Link prefetch={false} key={href} className={linkStyle} href={href}>{label}</Link>
+            ))}
           </div>
-
-          <SocialLinks labels={socialLabels} />
+          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6">
+            <a className={linkStyle} href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a className={linkStyle} href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a className={linkStyle} href={SITE.resumeHref} download>{t("resume")} ↓</a>
+          </div>
+        </nav>
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/15 pt-5 text-caption text-white/60">
+          <p>© {new Date().getFullYear()} <Link prefetch={false} href="/" className="hover:text-white">{SITE.name}</Link></p>
+          <BackToTop label={tNav("backToTop")} />
         </div>
       </Container>
     </footer>

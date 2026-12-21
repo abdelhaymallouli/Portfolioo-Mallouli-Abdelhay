@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
@@ -53,7 +53,6 @@ export function Reveal({
   as = "div",
   repeat = false,
 }: RevealProps) {
-  const reduceMotion = useReducedMotion();
   const MotionTag = motion[as];
 
   const variants: Variants = {
@@ -67,8 +66,8 @@ export function Reveal({
 
   return (
     <MotionTag
-      className={className}
-      initial={reduceMotion ? false : "hidden"}
+      className={`motion-reduce:opacity-100! motion-reduce:transform-none! ${className ?? ""}`}
+      initial="hidden"
       whileInView="visible"
       viewport={{ once: !repeat, amount: 0.2 }}
       variants={variants}
@@ -95,13 +94,12 @@ export function RevealGroup({
   className?: string;
   as?: "div" | "ul" | "ol" | "dl";
 }) {
-  const reduceMotion = useReducedMotion();
   const MotionTag = motion[as];
 
   return (
     <MotionTag
-      className={className}
-      initial={reduceMotion ? false : "hidden"}
+      className={`motion-reduce:opacity-100! motion-reduce:transform-none! ${className ?? ""}`}
+      initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.15 }}
       variants={{
@@ -132,7 +130,7 @@ export function RevealItem({
 
   return (
     <MotionTag
-      className={className}
+      className={`motion-reduce:opacity-100! motion-reduce:transform-none! ${className ?? ""}`}
       variants={{
         hidden: { opacity: 0, y: offset },
         visible: {

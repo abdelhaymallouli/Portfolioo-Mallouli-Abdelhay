@@ -1,57 +1,49 @@
 "use client";
 
-import { ReactLenis } from "lenis/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect } from "react";
+import type Lenis from "lenis";
 
-/**
- * Lenis smooth scrolling.
- *
- * Two deliberate constraints:
- *
- * 1. Disabled entirely when `prefers-reduced-motion` is set. Hijacking the
- *    scroll position is exactly the kind of motion that triggers vestibular
- *    discomfort, so we hand control back to the browser rather than just
- *    shortening the duration.
- *
- * 2. Disabled on coarse pointers (touch). Native mobile scrolling already has
- *    platform-tuned momentum; overriding it feels laggy and breaks
- *    pull-to-refresh and overscroll behaviours.
- */
-export function SmoothScroll({ children }: { children: ReactNode }) {
-  const [enabled, setEnabled] = useState(false);
+let activeScroll: Lenis | undefined;
 
+export function scrollToTop() {
+  document.getElementById("main")?.focus({ preventScroll: true });
+  if (activeScroll) activeScroll.scrollTo(0, { duration: 1.2 });
+  else window.scrollTo({ top: 0 });
+}
+
+/** Touch and reduced-motion visitors use native scrolling and skip the download. */
+export function SmoothScroll() {
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const touchQuery = window.matchMedia("(pointer: coarse)");
+    const native = window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)");
+    let disposed = false;
 
-    const resolve = () => setEnabled(!motionQuery.matches && !touchQuery.matches);
-
-    resolve();
-    motionQuery.addEventListener("change", resolve);
-    touchQuery.addEventListener("change", resolve);
-
-    return () => {
-      motionQuery.removeEventListener("change", resolve);
-      touchQuery.removeEventListener("change", resolve);
-    };
-  }, []);
-
-  if (!enabled) return <>{children}</>;
-
-  return (
-    <ReactLenis
-      root
-      options={{
-        // ~1.1s glide: long enough to read as smooth, short enough that the
-        // page still feels responsive to a flick.
+    async function sync() {
+      if (native.matches) {
+        activeScroll?.destroy();
+        activeScroll = undefined;
+        return;
+      }
+      const { default: Lenis } = await import("lenis");
+      if (disposed || native.matches || activeScroll) return;
+      activeScroll = new Lenis({
+        autoRaf: true,
         duration: 1.1,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         wheelMultiplier: 1,
         touchMultiplier: 2,
-      }}
-    >
-      {children}
-    </ReactLenis>
-  );
+      });
+    }
+
+    void sync();
+    native.addEventListener("change", sync);
+    return () => {
+      disposed = true;
+      native.removeEventListener("change", sync);
+      activeScroll?.destroy();
+      activeScroll = undefined;
+    };
+  }, []);
+
+  return null;
 }

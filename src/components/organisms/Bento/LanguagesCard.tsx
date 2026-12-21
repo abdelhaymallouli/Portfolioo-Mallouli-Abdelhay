@@ -1,38 +1,28 @@
 import { getTranslations } from "next-intl/server";
-import { Card } from "@/components/atoms/Card";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
-import { Reveal } from "@/components/motion/Reveal";
+import { ChevronDown } from "lucide-react";
 import type { SpokenLanguage } from "@/data/career";
 
-/** Bento card listing spoken languages and localized proficiency levels. */
-export async function LanguagesCard({
-  languages,
-}: {
-  languages: SpokenLanguage[];
-}) {
+export async function LanguagesCard({ languages }: { languages: SpokenLanguage[] }) {
   const t = await getTranslations("evidence");
-  const tCareer = await getTranslations("career");
+  const career = await getTranslations("career");
 
   return (
-    <Reveal delay={0.15} offset={16} className="md:col-span-1">
-      <Card className="flex h-full flex-col border border-line bg-card p-8 shadow-subtle">
-        <Eyebrow as="h3">{t("languages")}</Eyebrow>
-        <ul className="mt-5 flex flex-col divide-y divide-line">
-          {languages.map((lang) => (
-            <li
-              key={lang.id}
-              className="flex justify-between py-2.5 first:pt-0 last:pb-0"
-            >
-              <span className="text-sm font-medium text-ink">
-                {tCareer(`languages.${lang.id}.name`)}
-              </span>
-              <span className="font-mono text-xs text-muted">
-                {tCareer(`languages.${lang.id}.level`)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Card>
-    </Reveal>
+    <details className="group">
+      <summary className="relative grid cursor-pointer list-none items-center gap-1.5 py-5 md:grid-cols-[23%_1fr] md:gap-5 [&::-webkit-details-marker]:hidden">
+        <span className="text-base font-semibold tracking-tight sm:text-lg">{t("languages")}</span>
+        <span className="pr-8 text-meta leading-6 text-ink group-open:hidden">
+          {languages.map(({id}) => career(`languages.${id}.name`)).join("  ·  ")}
+        </span>
+        <ChevronDown aria-hidden="true" className="absolute top-4 right-0 size-8 rounded-full border border-line-strong p-1.5 group-open:rotate-180 group-hover:bg-primary motion-safe:transition" />
+      </summary>
+      <dl className="grid gap-y-3 pb-5 text-meta sm:grid-cols-2 md:ml-[calc(23%+1.25rem)] lg:grid-cols-4">
+        {languages.map(({id}) => (
+          <div key={id} className="flex flex-wrap justify-between gap-x-4 sm:block">
+            <dt className="font-medium">{career(`languages.${id}.name`)}</dt>
+            <dd className="text-caption text-secondary">{career(`languages.${id}.level`)}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
   );
 }

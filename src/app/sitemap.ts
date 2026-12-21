@@ -13,35 +13,21 @@ import { VISIBLE_PROJECTS } from "@/data/projects";
  * content competing with each other.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  /* Absolute form of the same helper the pages use for their canonicals, so
-     the sitemap and the <link rel="canonical"> tags can never disagree. */
-  const localised = (path: string, locale: string) =>
-    `${SITE.url}${localisedPath(path, locale)}`.replace(/\/$/, "") ||
-    SITE.url;
-
-  const paths = [
-    { path: "", priority: 1 },
-    { path: "/projects", priority: 0.8 },
-    { path: "/bewerbung", priority: 0.5 },
-    ...VISIBLE_PROJECTS.map((project) => ({
-      path: `/projects/${project.slug}`,
-      priority: 0.7,
-    })),
+  const absolute = (path: string, locale: string) =>
+    new URL(localisedPath(path, locale), SITE.url).href;
+  const pages = [
+    "", "/projects",
+    ...VISIBLE_PROJECTS.map(({ slug }) => "/projects/" + slug),
   ];
 
-  return paths.flatMap(({ path, priority }) =>
-    routing.locales.map((locale) => ({
-      url: localised(path, locale),
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority,
-      alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((alt) => [alt, localised(path, alt)]),
-        ),
-      },
-    })),
-  );
+  return pages.flatMap((path) => {
+    const languages = Object.fromEntries(
+      routing.locales.map((locale) => [locale, absolute(path, locale)]),
+    );
+    languages["x-default"] = absolute(path, routing.defaultLocale);
+    return routing.locales.map((locale) => ({
+      url: absolute(path, locale),
+      alternates: { languages },
+    }));
+  });
 }

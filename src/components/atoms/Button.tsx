@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 /**
- * The dot pattern inside the marker: a downward chevron rendered on a 5×4
+ * The dot pattern inside the marker: a right arrow rendered on a 5×4
  * grid. Declared as data so the shape is legible here rather than buried in
  * twenty hand-written spans.
  */
@@ -16,6 +16,10 @@ const ARROW_MATRIX = [
   [1, 1, 1, 1, 1],
   [0, 0, 0, 1, 0],
 ] as const;
+
+const markerDots = ARROW_MATRIX.flatMap((row, y) =>
+  row.map((lit, x) => (x * 4) + "px " + (y * 4) + "px 0 " + (lit ? "black" : "rgb(0 0 0 / 25%)"))
+).join(", ");
 
 /** Marker box dimensions per size. */
 const MARKER_GEOMETRY: Record<Size, string> = {
@@ -33,25 +37,13 @@ function Marker({ size }: { size: Size }) {
       aria-hidden="true"
       className={cn(
         "absolute inset-y-0 left-1 z-10 my-auto flex flex-col items-center justify-center",
-        "rounded-sm bg-primary transition-transform duration-300 ease-out",
-        "group-hover/btn:rotate-180",
+        "rounded-sm bg-primary transition-[left,translate] duration-500 ease-in-out",
+        "group-hover/btn:left-[calc(100%_-_0.25rem)] group-hover/btn:-translate-x-full",
         MARKER_GEOMETRY[size],
       )}
     >
-      <span className="flex flex-col gap-px">
-        {ARROW_MATRIX.map((row, y) => (
-          <span key={y} className="flex gap-px">
-            {row.map((lit, x) => (
-              <span
-                key={x}
-                className={cn(
-                  "inline-block size-[3px] shrink-0 rounded-full",
-                  lit ? "bg-black" : "bg-black/25",
-                )}
-              />
-            ))}
-          </span>
-        ))}
+      <span className="relative h-[15px] w-[19px] transition-transform duration-500 ease-in-out group-hover/btn:rotate-180">
+        <span className="absolute top-0 left-0 size-[3px] rounded-full" style={{ boxShadow: markerDots }} />
       </span>
     </span>
   );
@@ -66,8 +58,8 @@ const VARIANTS: Record<Variant, string> = {
 
 const SIZES: Record<Size, string> = {
   sm: "h-9 px-3.5 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-body",
+  md: "h-11 px-4 text-sm",
+  lg: "h-12 px-6 text-[length:var(--text-body)]",
 };
 
 /** Left padding on `primary` has to clear the marker that sits inside it. */
@@ -80,7 +72,7 @@ const MARKER_SIZES: Record<Size, string> = {
 const BASE =
   "group/btn relative inline-flex cursor-pointer items-center justify-center gap-2 " +
   "rounded-lg font-medium tracking-tight whitespace-nowrap " +
-  "transition-all duration-700 ease-in-out " +
+  "transition-[color,background-color,border-color] duration-700 ease-in-out " +
   "active:translate-y-px " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
   "disabled:pointer-events-none disabled:opacity-40";
@@ -90,6 +82,23 @@ interface BaseProps {
   size?: Size;
   className?: string;
   children: ReactNode;
+}
+
+function ButtonContent({ variant, size = "md", children }: BaseProps) {
+  const marked = variant === "primary";
+  return (
+    <>
+      {marked && <Marker size={size} />}
+      <span
+        className={cn(
+          "inline-flex items-center gap-2",
+          marked && "transition-opacity delay-300 duration-150 group-hover/btn:delay-0 group-hover/btn:opacity-0",
+        )}
+      >
+        {children}
+      </span>
+    </>
+  );
 }
 
 type ButtonLinkProps = BaseProps &
@@ -117,18 +126,9 @@ export function ButtonLink({
   const isAsset = typeof href === "string" && /\.[a-z0-9]+$/i.test(href);
 
   const body = (
-    <>
-      {marked && <Marker size={size} />}
-      {/*
-       * Label stays fully visible at all times. The original `group-hover/btn:opacity-0`
-       * faded the text out as the marker swept across — the button appeared blank
-       * mid-hover, which looked broken and made the action unclear. The marker
-       * animation is enough visual feedback on its own.
-       */}
-      <span className="inline-flex items-center gap-2 text-white">
-        {children}
-      </span>
-    </>
+    <ButtonContent variant={variant} size={size}>
+      {children}
+    </ButtonContent>
   );
 
   if (typeof href === "string" && (isProtocol || isAsset)) {
@@ -152,7 +152,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} className={classes} {...rest}>
+    <Link prefetch={false} href={href} className={classes} {...rest}>
       {body}
     </Link>
   );
@@ -182,16 +182,9 @@ export function Button({
       )}
       {...rest}
     >
-      {marked && <Marker size={size} />}
-      {/*
-       * Label stays fully visible at all times. The original `group-hover/btn:opacity-0`
-       * faded the text out as the marker swept across — the button appeared blank
-       * mid-hover, which looked broken and made the action unclear. The marker
-       * animation provides enough visual feedback on its own.
-       */}
-      <span className="inline-flex items-center gap-2 text-white">
+      <ButtonContent variant={variant} size={size}>
         {children}
-      </span>
+      </ButtonContent>
     </button>
   );
 }

@@ -1,93 +1,39 @@
-import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
-import { TECH, type TechKey } from "@/lib/tech-icons";
-import { SidebarBox } from "./CaseStudyBlock";
+import { getTranslations } from "next-intl/server";
+import { TECH } from "@/lib/tech-icons";
+import type { Project } from "@/data/projects";
+import { CaseStudyFact } from "./CaseStudyBlock";
 
-/**
- * ProjectSidebar — displays the project's stack, role, and external links.
- */
-export function ProjectSidebar({
-  stack,
-  stackExtras,
-  role,
-  liveUrl,
-  sourceUrl,
-  labels,
-}: {
-  stack: TechKey[];
-  stackExtras?: string[];
-  role?: string;
-  liveUrl: string | null;
-  sourceUrl: string | null;
-  labels: {
-    stack: string;
-    myRole: string;
-    links: string;
-    liveSite: string;
-    sourceCode: string;
-  };
-}) {
-  const externalLinks = [
-    liveUrl ? { label: labels.liveSite, href: liveUrl } : null,
-    sourceUrl ? { label: labels.sourceCode, href: sourceUrl } : null,
-  ].filter((item): item is { label: string; href: string } => item !== null);
+export async function ProjectSidebar({ project }: { project: Project }) {
+  const t = await getTranslations("caseStudy");
+  const { team, duration, role, stack, stackExtras } = project;
 
   return (
-    <Reveal delay={0.05} className="space-y-4">
-      <SidebarBox label={labels.stack}>
-        <ul className="flex flex-wrap gap-2">
+    <aside className="min-w-0 border-t border-line-strong pt-6">
+      <h2 className="content-title">{t("myRole")}</h2>
+      <p className="mt-3 text-pretty text-body leading-[1.6] text-ink">{role}</p>
+      {(team || duration) && (
+        <dl className="mt-5">
+          {team && <CaseStudyFact label={t("facts.team")} value={team} />}
+          {duration && <CaseStudyFact label={t("facts.duration")} value={duration} />}
+        </dl>
+      )}
+      <div className="mt-4 border-t border-line-strong pt-6">
+        <h2 className="content-title">{t("stack")}</h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
           {stack.map((tech) => {
             const { Icon, label } = TECH[tech];
             return (
-              <li key={tech}>
-                <span className="inline-flex h-8 items-center gap-2 rounded-lg border border-line px-3 text-caption text-ink">
-                  <Icon className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
-                  {label}
-                </span>
+              <li key={tech} className="inline-flex min-h-8 items-center gap-2 rounded-lg border border-line bg-card/80 px-3 text-caption">
+                <Icon className="size-3.5" aria-hidden="true" />
+                {label}
               </li>
             );
           })}
-
-          {stackExtras?.map((extra) => (
-            <li key={extra}>
-              <span className="inline-flex h-8 items-center rounded-lg border border-line px-3 text-caption text-secondary">
-                {extra}
-              </span>
-            </li>
-          ))}
         </ul>
-      </SidebarBox>
-
-      {role && (
-        <SidebarBox label={labels.myRole}>
-          <p className="text-pretty text-sm leading-[1.6] text-secondary">
-            {role}
-          </p>
-        </SidebarBox>
-      )}
-
-      {externalLinks.length > 0 && (
-        <SidebarBox label={labels.links}>
-          <ul className="space-y-2">
-            {externalLinks.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-ink"
-                >
-                  <span className="link-underline">{item.label}</span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </SidebarBox>
-      )}
-    </Reveal>
+        {stackExtras?.length ? (
+          <p className="mt-4 text-pretty text-meta leading-relaxed text-ink">{stackExtras.join(" · ")}</p>
+        ) : null}
+      </div>
+    </aside>
   );
 }

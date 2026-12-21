@@ -3,8 +3,7 @@
  *
  * Three parts, all decorative and all `aria-hidden`:
  *
- * 1. A soft white orb bleeding in from the left, which lifts the ground from
- *    flat black and gives the portrait beside it something to sit against.
+ * 1. A soft white orb bleeding in from the left, which lights the section heading.
  * 2. Two large near-black orbs (#1c1a17) at very high blur. They read as
  *    almost nothing individually — their job is to break the evenness of the
  *    ground so it looks lit rather than filled.
@@ -21,7 +20,7 @@
  */
 export function GlowBackdrop() {
   return (
-    <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden [content-visibility:auto]">
       {/* Masked grid. */}
       <div
         className="absolute inset-0"

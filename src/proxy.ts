@@ -26,6 +26,6 @@ export const config = {
    * perfectly correct in the HTML.
    */
   matcher: [
-    "/((?!api|_next|_vercel|icon|apple-icon|opengraph-image|.*\\..*).*)",
+    "/((?!api|_next|_vercel|icon|apple-icon|(?:en|de)/opengraph-image|opengraph-image|.*\\..*).*)",
   ],
 };

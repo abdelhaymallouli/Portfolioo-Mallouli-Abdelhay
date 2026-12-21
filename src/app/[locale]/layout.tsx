@@ -1,33 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, DM_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { localeAlternates, localisedPath, routing } from "@/i18n/routing";
 import { SITE } from "@/data/content";
 import { LANGUAGES } from "@/data/career";
-import dynamic from "next/dynamic";
-const SmoothScroll = dynamic(
-  () =>
-    import("@/components/providers/SmoothScroll").then(
-      (mod) => mod.SmoothScroll,
-    ),
-);
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
 
-/** Everything: display and body. Variable font, so no weight axis to declare. */
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+/** Keep the original lettering on the name marks and project artwork. */
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-/**
- * Metadata, code, and tabular figures. DM Mono has no variable axis, so the
- * weights actually used have to be declared explicitly.
- */
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   weight: ["400", "500"],
+  preload: false,
   subsets: ["latin"],
   display: "swap",
 });
@@ -50,30 +47,15 @@ export async function generateMetadata({
   const description = t("description");
 
   const keywords = [
-    "Web Development",
-    "Create Website",
-    "Web Development Company",
-    "Full Stack Developer",
-    "Software Developer",
-    "Custom Website Creation",
-    "Hire Web Developer",
-    "Web Application Development",
-    "React Developer",
-    "Next.js Developer",
-    "Laravel Developer",
-    "Go Developer",
-    "Website Creation Company",
-    "Full Stack Web Development",
-    "Custom Software Engineering",
-    "Frontend and Backend Developer",
-    "Tangier Web Developer",
-    "Morocco Software Engineer",
+    t("role"), "Abdelhay Mallouli", "Tangier", "C#", ".NET", "WPF",
+    "Laravel", "PHP", "React", "Vue", "TypeScript", "Go", "Kotlin",
   ];
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
 
   return {
     metadataBase: new URL(siteUrl),
+    verification: { google: "Z2cq9N35GlRPbUNivl9knYLnW9pKGf8oDrXBfn0K-MQ" },
     title: {
       default: title,
       template: `%s — ${SITE.name}`,
@@ -89,15 +71,15 @@ export async function generateMetadata({
       title,
       description,
       url: localisedPath("", locale),
-      siteName: `${SITE.name} — Web Development & Custom Software`,
+      siteName: title,
       type: "website",
       locale: OG_LOCALE[locale] ?? OG_LOCALE.en,
       images: [
         {
-          url: "/logo/Logo_Primary.png",
+          url: "/" + locale + "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: `${SITE.name} — Web Development & Custom Website Creation`,
+          alt: title,
         },
       ],
     },
@@ -105,7 +87,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/logo/Logo_Primary.png"],
+      images: ["/" + locale + "/opengraph-image"],
     },
     robots: {
       index: true,
@@ -149,9 +131,7 @@ function buildStructuredData({
       },
       sameAs: [SITE.github, SITE.linkedin],
       knowsAbout: [
-        "Web Development",
-        "Website Creation",
-        "Custom Software Development",
+        "Software Development", "C#", ".NET", "WPF", "SOLID", "TDD", "DDD",
         "Full Stack Web Development",
         "React.js",
         "Next.js",
@@ -164,59 +144,10 @@ function buildStructuredData({
     },
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "@id": `${SITE.url}/#organization`,
-      name: `${SITE.name} — Web Development & Custom Software Services`,
-      url: SITE.url,
-      logo: `${SITE.url}/logo/Logo_Primary.png`,
-      image: `${SITE.url}/logo/Logo_Primary.png`,
-      description,
-      telephone: SITE.phone,
-      email: SITE.email,
-      priceRange: "$$",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Tangier",
-        addressCountry: "Morocco",
-      },
-      areaServed: "Worldwide",
-      serviceType: [
-        "Web Development",
-        "Website Creation",
-        "Custom Web Application Development",
-        "Full Stack Software Engineering",
-      ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Web Development Services",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Custom Website Creation",
-              description:
-                "High-performance website development tailored to business objectives.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: "Full Stack Web Application Development",
-              description:
-                "End-to-end web software development using Next.js, React, Laravel, and Go.",
-            },
-          },
-        ],
-      },
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
       url: SITE.url,
-      name: `${SITE.name} — Custom Web Development & Software Creation`,
+      name: `${SITE.name} — ${role}`,
       publisher: {
         "@id": `${SITE.url}/#person`,
       },
@@ -261,6 +192,7 @@ export default async function RootLayout({
 
   const t = await getTranslations({ locale, namespace: "nav" });
   const tMeta = await getTranslations({ locale, namespace: "meta" });
+  const { nav, common, career, journey, certifications, projects, caseStudy, architecture } = await getMessages();
   const structuredData = buildStructuredData({
     role: tMeta("role"),
     description: tMeta("description"),
@@ -269,7 +201,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${dmMono.variable} h-full`}
+      className={`${manrope.variable} ${plexMono.variable} ${inter.variable} h-full`}
     >
       {/*
        * `suppressHydrationWarning` covers attributes that browser extensions
@@ -295,13 +227,9 @@ export default async function RootLayout({
           {t("skipToContent")}
         </a>
 
-        {/*
-         * Messages are passed to the client tree here. next-intl sends only
-         * what client components actually reference, so the catalogue does not
-         * ship wholesale to the browser.
-         */}
-        <NextIntlClientProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+        <NextIntlClientProvider messages={{ nav, common, career, journey, certifications, projects, caseStudy, architecture }}>
+          <SmoothScroll />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

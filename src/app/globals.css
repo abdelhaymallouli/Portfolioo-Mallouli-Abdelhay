@@ -40,13 +40,11 @@
    * true black reads harder than the rest of the palette and flattens the
    * step down to body copy.
    *
-   * `muted` is darkened from the reference's #8b8b8b, which measured 2.9:1 on
-   * the canvas and fails AA for the small meta text it carries. #6b6b6b holds
-   * the same tonal role at 4.9:1.
+   * Muted labels stay readable on both light backgrounds.
    */
   --color-ink: #343434; /* Headings — 10.2:1 on canvas */
   --color-secondary: #000000; /* Body copy — maximum legibility */
-  --color-muted: #6b6b6b; /* Tertiary / meta — 4.9:1 */
+  --color-muted: #565656;
 
   /* --- Lines --- */
   --color-line: #00000012; /* Hairline, tinted from the ground */
@@ -87,8 +85,9 @@
   --color-danger: #dc2626;
 
   /* --- Type --- */
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-dm-mono);
+  --font-sans: var(--font-manrope);
+  --font-brand: var(--font-inter);
+  --font-mono: var(--font-ibm-plex-mono);
 
   --tracking-tight: -0.025em;
 
@@ -113,7 +112,7 @@
   --text-caption--line-height: 1.5;
   --text-meta: 0.875rem; /* 14px — metadata, labels */
   --text-meta--line-height: 1.5;
-  --text-body: 0.9375rem; /* 15px — default body */
+  --text-body: 1rem; /* 16px */
   --text-body--line-height: 1.65;
   --text-lead: 1.0625rem; /* 17px — section descriptions, hero intro */
   --text-lead--line-height: 1.7;
@@ -133,8 +132,8 @@
    * Section rhythm is 80px mobile / 120px desktop, matching the reference's
    * py-20 md:py-30 beat.
    */
-  --spacing-section: 7.5rem; /* 120px — desktop */
-  --spacing-section-sm: 5rem; /* 80px — mobile */
+  --spacing-section: 5rem; /* 80px — desktop */
+  --spacing-section-sm: 3rem; /* 48px — mobile */
 
   /* --- Layout --- */
   --container-page: 90rem; /* 1440px — max width */
@@ -202,21 +201,21 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 450;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/*
- * One family across display and body. Geist carries both, so hierarchy
- * comes from size, weight and tracking rather than a second typeface.
- */
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* Keep technical labels and the original artwork at their native regular weight. */
+:where(.font-mono) { font-weight: 400; }
 
 /* Tabular figures keep metrics from shifting width as they count. */
 .tabular {
@@ -262,85 +261,21 @@ html.lenis body {
   max-width: var(--container-reading);
 }
 
-/**
- * Ghost watermark — the oversized section word that sits behind content.
- *
- * Painted as a clipped gradient that fades to transparent rather than a flat
- * low-opacity fill, so the letterforms dissolve downward into the page instead
- * of ending on a hard edge. Always `aria-hidden`: it repeats the visible
- * heading and would otherwise be announced twice.
- */
-@utility watermark {
-  /*
-   * Fades from the warm stone toward transparent so the letterforms dissolve
-   * downward into the page rather than ending on a hard edge — which is what
-   * lets the cards overlap it without the cut looking accidental.
-   *
-   * No `opacity` here. The stone at 22% over the #f0efec canvas measured
-   * 1.24:1, which is below the threshold where an edge is perceptible at all
-   * — the word was rendering but effectively invisible. The fade now lives
-   * entirely in the gradient's own alpha stops, so the top of the letterform
-   * stays solid enough to read as texture.
-   */
-  background-image: linear-gradient(
-    180deg,
-    rgb(140 136 121 / 0.55),
-    rgb(140 136 121 / 0.12) 70%,
-    transparent 95%
-  );
-  background-clip: text;
-  color: transparent;
-  letter-spacing: -0.04em;
-  font-weight: 500;
-  line-height: 0.875;
-  user-select: none;
+/* Consistent reading hierarchy across sections, project pages and dialogs. */
+@utility section-title {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-/**
- * The same watermark, inverted for dark grounds.
- *
- * The warm stone above is tuned against the #f0efec canvas and disappears
- * entirely on the dark surface — this is not a tweak of the same value but a
- * different one, so it gets its own utility rather than a modifier.
- *
- * White at 30% over `surface-dark` is the top stop: bright enough to read as a
- * deliberate mark, far enough below the body text to never compete with it.
- */
-@utility watermark-invert {
-  background-image: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.3),
-    rgb(255 255 255 / 0.06) 65%,
-    transparent 92%
-  );
-  background-clip: text;
-  color: transparent;
-  letter-spacing: -0.04em;
-  font-weight: 500;
-  line-height: 0.875;
-  user-select: none;
-}
-
-/**
- * Display scale for the decorative watermark.
- *
- * Namespaced `ghost-*` rather than `display-*`: the type scale above owns
- * `display-sm|md|lg` for real headings, and the two collided — `--text-
- * display-md` was declared twice, so the 280px watermark value silently won
- * and every section heading would have rendered at watermark size.
- *
- * Declared as `--text-*` theme entries rather than `@utility` rules because
- * Tailwind only generates responsive variants for the former: hand-rolled
- * `@utility` versions emit the unprefixed class alone, which left the word
- * stuck at one size on every viewport.
- */
-@theme {
-  --text-ghost-sm: 100px;
-  --text-ghost-sm--line-height: 0.875;
-  --text-ghost-md: 200px;
-  --text-ghost-md--line-height: 0.875;
-  --text-ghost-lg: 280px;
-  --text-ghost-lg--line-height: 0.875;
+@utility content-title {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
 }
 
 /**
@@ -391,7 +326,24 @@ html.lenis body {
   backdrop-filter: blur(12px);
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* ---------- Accessibility ---------- */
+
+/* Keep navigation readable when a fragment opens below the dark hero before hydration. */
+html:has(main :target) .nav-initial {
+  background-color: rgb(0 0 0 / 0.92);
+}
+
+/* Section anchors already clear the floating header via scroll-padding. */
+main :is(section, div)[id] { scroll-margin-top: 0; }
+:lang(de):is(p, h1, h2, h3, summary, dd) { overflow-wrap: anywhere; }
+:lang(de):is(p, dd) { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+@media (pointer: coarse) {
+  :where(a, button, summary) { touch-action: manipulation; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -407,8 +359,8 @@ html.lenis body {
 /* Focus ring: visible, consistent, and never removed. */
 :focus-visible {
   outline: 2px solid var(--color-accent);
+  box-shadow: 0 0 0 5px var(--color-ink);
   outline-offset: 2px;
-  border-radius: 2px;
 }
 
 /* Selection uses the accent at low alpha rather than the browser default. */

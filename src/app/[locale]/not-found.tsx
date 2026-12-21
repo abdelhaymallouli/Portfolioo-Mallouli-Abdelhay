@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/atoms/Container";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { ButtonLink } from "@/components/atoms/Button";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -39,9 +38,7 @@ export default async function NotFound() {
     <PageShell>
       <PageHeader width="reading">
         <Reveal>
-          <Eyebrow className="font-mono">{t("eyebrow")}</Eyebrow>
-
-          <h1 className="mt-6 text-balance text-display-sm font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-display-lg">
+          <h1 className="text-balance text-display-sm font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:text-display-lg">
             {t("title")}
           </h1>
 

@@ -1,10 +1,11 @@
 {
   "meta": {
-    "role": "Full-Stack Webentwickler & Website Erstellung Spezialist",
-    "description": "Full-Stack Webentwickler & Software-Ingenieur für individuelle Webentwicklung, Website-Erstellung, Next.js, React, Laravel und Go. Entwickler für moderne Webanwendungen engagieren."
+    "role": "Softwareentwickler",
+    "description": "Abdelhay Mallouli ist Softwareentwickler in Tanger, Marokko. Seine Schwerpunkte sind Webanwendungen, C# und .NET."
   },
   "nav": {
     "work": "Projekte",
+    "skills": "Kenntnisse",
     "about": "Über mich",
     "journey": "Werdegang",
     "home": "{name} — Startseite",
@@ -21,71 +22,50 @@
   },
   "footer": {
     "label": "Fußzeile",
-    "navigate": "Navigation",
-    "sections": "Bereiche",
-    "connect": "Kontakt",
     "allProjects": "Alle Projekte",
-    "evidence": "Nachweise",
-    "journey": "Werdegang",
+    "evidence": "Kenntnisse",
     "faq": "FAQ",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
-    "email": "E-Mail",
     "resume": "Lebenslauf",
     "getInTouch": "Kontakt aufnehmen",
-    "positioning": "Individuelle Webentwicklung & Software-Engineering-Lösungen.",
-    "contactHeading": "Sprechen wir über Ihr Projekt.",
-    "contactBody": "Enge Zusammenarbeit mit Ihrem Team für Full-Stack-Systeme, die im Produktivbetrieb bestehen — vom Datenmodell bis zur Oberfläche. Wenn Sie genau solche Systeme bauen, erreichen Sie mich am schnellsten per E-Mail; ich antworte innerhalb von zwei Tagen."
+    "contactHeading": "Kontakt",
+    "contactBody": "Sie suchen einen Entwickler? Schreiben Sie mir kurz, um welche Stelle es geht und mit wem ich zusammenarbeiten würde."
   },
   "hero": {
-    "availability": "Verfügbar für {mode}",
-    "availabilityMode": "Festanstellung",
-    "headline": "Individuelle Webentwicklung & performante Webanwendungen.",
-    "intro": "Spezialisiert auf maßgeschneiderte Webentwicklung, Full-Stack-Anwendungen und skalierbare Backend-Architekturen. Hochperformante Websysteme mit React, Next.js, Laravel und Go.",
+    "availability": "Offen für eine Vollzeitstelle",
+    "headline": "Softwareentwickler",
+    "intro": "Ich entwickle Webanwendungen und automatisiere wiederkehrende Aufgaben. Zurzeit liegt mein Schwerpunkt auf der Backend-Entwicklung mit C# und .NET.",
     "primaryCta": "Projekte ansehen",
-    "secondaryCta": "Lebenslauf herunterladen"
+    "secondaryCta": "Lebenslauf"
   },
   "evidence": {
-    "eyebrow": "Nachweise",
-    "title": "Was die Arbeit ergibt.",
-    "description": "Ein Hackathon-Sieg, ausgelieferte Integrationen, eine getestete Codebasis — dazu die Zertifikate, Sprachen und der Stack dahinter.",
-    "languages": "Sprachen",
-    "certifications": "Zertifikate",
-    "coreStack": "Stack & Ökosystem",
-    "more": "{count} weitere",
-    "stats": {
-      "hackathon": {
-        "label": "OFPPT Hackathon 2026",
-        "note": "Erster Platz mit CampusOS im vierköpfigen Team"
-      },
-      "integrations": {
-        "label": "Produktiv-Integrationen ausgeliefert",
-        "note": "Mattermost-Plugins zur Automatisierung von HR-Prozessen bei Pragmatic Minds"
-      },
-      "tests": {
-        "label": "Automatisierte Tests geschrieben",
-        "note": "61 PHPUnit-Tests bei AttendanceFlow, 69 bei CampusOS"
-      }
-    }
+    "title": "Kenntnisse",
+    "languages": "Sprachen"
   },
   "certifications": {
-    "credentials": "Qualifikationen",
+    "viewAll": "Alle {count} Zertifikate ansehen",
     "title": "Zertifikate",
-    "subtitle": "{count} abgeschlossen — alle überprüfbar.",
+    "subtitle": "Öffnen Sie ein Zertifikat, um die Details zu sehen.",
     "close": "Schließen"
   },
   "journey": {
-    "eyebrow": "Werdegang",
-    "title": "Wie ich hierher kam.",
-    "description": "Wo ich studiert, was ich gebaut und wo ich gearbeitet habe — älteste zuerst.",
+    "title": "Mein Werdegang",
+    "description": "Von SOLICODE in Tanger zu Teams in Marokko und Deutschland.",
     "seeMore": "Mehr anzeigen",
+    "previous": "Vorherige Station",
+    "next": "Nächste Station",
+    "skills": "Kompetenzen",
     "stack": "Stack",
     "close": "Schließen",
     "kind": {
       "Education": "Ausbildung",
-      "Role": "Position",
-      "Outlook": "Ausblick"
-    }
+      "Role": "Praktikum",
+      "Outlook": "Nächste Stelle"
+    },
+    "prevShort": "Zurück",
+    "nextShort": "Weiter",
+    "work": "Meine Aufgaben",
+    "source": "Quellcode auf GitHub",
+    "remote": "Remote"
   },
   "career": {
     "employmentType": {
@@ -97,157 +77,171 @@
     },
     "education": {
       "baccalaureate": {
-        "programme": "Baccalauréat, Physik und Chemie",
-        "period": "2023 — 2024",
-        "detail": "Marokkanisches Abitur mit Schwerpunkt auf fortgeschrittener Mathematik und Naturwissenschaften.",
-        "details": [
-          "Fundierte Grundlagen in Mathematik: Analysis, komplexe Zahlen und Statistik.",
-          "Kernmodule in Physik: Mechanik, Elektrizitätslehre und Kernphysik.",
-          "Aufbau der analytischen Denkweise, auf der meine Softwareentwicklung aufbaut.",
-          "Zertifizierte Mehrsprachigkeit in Arabisch, Französisch und Englisch."
-        ]
+        "programme": "Baccalauréat in Naturwissenschaften",
+        "period": "Sept. 2023 – Juni 2024",
+        "detail": "Ich schloss die Schule mit den Schwerpunkten Physik und Chemie ab.",
+        "details": []
       },
       "solicode-web": {
-        "programme": "Webentwicklung — Doppelzertifizierung Simplon & OFPPT",
-        "period": "2024 — 2025",
-        "detail": "Vollständiger Entwicklungszyklus in praxisorientierter Pädagogik — vom UI/UX-Design bis zum Backend.",
+        "programme": "Full-Stack-Webentwicklung",
+        "period": "Sept. 2024 – Juli 2025",
+        "detail": "Ich entwickelte Webanwendungen von der Datenbank bis zur Benutzeroberfläche.",
         "details": [
-          "Entwurf nutzerzentrierter Oberflächen und Wireframes in Figma nach Design-Thinking- und Usability-Prinzipien.",
-          "Entwicklung dynamischer Backends in nativem PHP mit OOP und PDO für sicheren Datenbankzugriff.",
-          "Entwurf relationaler Datenbanken: MCD/MLD-Modelle, komplexes SQL und sichere CRUD-Operationen.",
-          "Umsetzung responsiver Frontends mit modernem JavaScript (ES6+), React (Hooks, Router) und Tailwind CSS.",
-          "Versionsverwaltung und Teamarbeit in Git/GitHub: Branching-Workflows, Pull Requests und Merges.",
-          "Durchführung von Projektzyklen nach Agile/Scrum vom ersten Entwurf bis zum Deployment."
+          "Ich modellierte Daten in MySQL und entwickelte PHP-Backends mit PDO.",
+          "Ich erstellte Oberflächen in React und prüfte Änderungen im Team mit Git."
         ],
         "certificateName": "Abschlusszertifikat: Webentwicklung"
       },
       "solicode-mobile": {
-        "programme": "Mobile- & Full-Stack-Entwicklung — Doppelzertifizierung Simplon & OFPPT",
-        "period": "2025 — 2026",
-        "detail": "Vertiefung in nativer Android-Entwicklung und Enterprise-Webarchitektur mit DevOps, automatisierten Tests und Serveradministration.",
+        "programme": "Mobile App-Entwicklung",
+        "period": "Sept. 2025 – Juli 2026",
+        "detail": "Ich entwickelte native Android-Apps in Kotlin mit Jetpack Compose.",
         "details": [
-          "Entwicklung nativer Android-Apps mit Kotlin und Jetpack Compose, MVVM und reaktivem State.",
-          "Architektur robuster Laravel-Backends: Eloquent ORM, eigene Middleware und REST-APIs.",
-          "API-Anbindung auf Mobile mit Retrofit und Coroutines für asynchrone Abläufe.",
-          "Umsetzung einer vollständigen Teststrategie — Unit- und Integrationstests mit PHPUnit und Mocking.",
-          "Professionelle Teamarbeit nach Scrum: GitFlow und strikte Code-Reviews.",
-          "System- und Webserver-Administration: Apache, VirtualHosts, IPv4-Routing, DNS/DHCP und SSL/TLS-Zertifikate."
+          "Mit MVVM trennte ich den Zustand der Ansichten von der Oberfläche.",
+          "Ich band REST-APIs an und schrieb Unit- und Integrationstests."
         ],
         "certificateName": "Abschlusszertifikat: Mobile- & Full-Stack-Entwicklung"
       }
     },
     "experience": {
-      "mooroot": {
-        "role": "Full-Stack- & KI-Entwickler",
-        "period": "Juni 2026 — Heute",
-        "summary": "End-to-End-Feature-Entwicklung und KI-Integration für eine Dokumentenplattform, die Markdown in gebrandete Präsentationen umwandelt.",
+      "logidesk": {
+        "role": "PHP-Entwickler",
+        "period": "Sept. – Okt. 2026",
+        "summary": "Ich arbeitete am Frontend und Backend einer bestehenden PHP-Anwendung.",
         "achievements": [
-          "Entwurf und Umsetzung der UI- und Backend-Schichten (Laravel, Alpine.js, Tailwind CSS) zum Rendern und Strukturieren von Präsentationen.",
-          "Wartung und Optimierung einer Multi-Tenant-Architektur sowie einer automatisierten PDF-Pipeline mit Headless Chromium auf einem Linux-Server.",
-          "Qualitätssicherung durch SOLID-Prinzipien und TDD mit PHPUnit, um Layout-Regressionen im Render-Pfad zu verhindern."
+          "Ich behob Fehler im bestehenden PHP-Code.",
+          "Ich passte die Anwendungslogik und die zugehörigen Ansichten gemeinsam an."
+        ],
+        "headings": [
+          "Wartung",
+          "Funktionen"
+        ]
+      },
+      "mooroot": {
+        "role": "Full-Stack-Entwickler",
+        "period": "Juni – Aug. 2026",
+        "summary": "Ich entwickelte ein Werkzeug, das A4-Berichte und PowerPoint-Präsentationen erzeugt.",
+        "achievements": [
+          "Ich entwickelte wiederverwendbare React-Komponenten mit TypeScript und Tailwind CSS.",
+          "In Laravel setzte ich die Mandantentrennung und rollenbasierte Zugriffsrechte um.",
+          "Ich integrierte die Claude-API und schrieb automatisierte Tests."
+        ],
+        "headings": [
+          "Berichtseditor",
+          "Zugriffsrechte",
+          "API und Tests"
         ]
       },
       "pragmatic-minds": {
-        "role": "Backend- & Automatisierungsentwickler",
-        "period": "Juli 2025 — August 2025",
-        "summary": "Architektur und Auslieferung einer Reihe von Mattermost-Plugins und Go-Microservices zur Automatisierung interner HR-Prozesse.",
+        "role": "Entwickler für Backend und Automatisierung",
+        "period": "Juli 2025",
+        "summary": "Ich entwickelte mit einem deutschen Team im Homeoffice Go-Dienste und Mattermost-Plugins.",
         "achievements": [
-          "Entwicklung von Moco-bot in Go zur Automatisierung der Zeiterfassungs-Compliance durch Integration der Personio- und MOCO-APIs.",
-          "Implementierung eines Echtzeit-Kalendersynchronisations-Plugins über die Microsoft Graph API mit OAuth 2.0.",
-          "Entwurf einer sicheren, DSGVO-konformen Key-Value-Speicherung für interne Kollaborationsdaten.",
-          "Containerisierung aller Dienste mit Docker inklusive Hot-Reloading-Entwicklungsumgebungen."
+          "Moco Bot gleicht Zeiteinträge in MOCO mit genehmigten Abwesenheiten in Personio ab.",
+          "Bei fehlenden Stunden verweist eine private Mattermost-Nachricht auf die betroffenen Tage.",
+          "Ich band Outlook-Kalender über Microsoft Graph und OAuth 2.0 an."
+        ],
+        "headings": [
+          "Zeiterfassung",
+          "Private Erinnerungen",
+          "Kalenderintegration"
         ]
       }
     },
     "outlook": {
-      "year": "Nächster Schritt",
-      "title": "Backend-Tiefe und ein starkes Team",
-      "detail": "Auf der Suche nach einer Full-Stack- oder Backend-Position, in der Codequalität und nachhaltige Architektur zählen und ich meine Erfahrung mit Tests und API-Design einbringen kann."
+      "year": "Als Nächstes",
+      "title": "Softwareentwickler",
+      "detail": "Offen für eine Vollzeitstelle."
     },
     "languages": {
-      "ar": { "name": "Arabisch", "level": "Muttersprache" },
-      "en": { "name": "Englisch", "level": "B2/C1 — Verhandlungssicher" },
-      "fr": { "name": "Französisch", "level": "B1 — Mittelstufe" },
-      "de": { "name": "Deutsch", "level": "B1/B2 — Mittelstufe" }
+      "ar": {
+        "name": "Arabisch",
+        "level": "Muttersprache"
+      },
+      "en": {
+        "name": "Englisch",
+        "level": "B2/C1 — Verhandlungssicher"
+      },
+      "fr": {
+        "name": "Französisch",
+        "level": "B1 — Mittelstufe"
+      },
+      "de": {
+        "name": "Deutsch",
+        "level": "B1/B2 — Mittelstufe"
+      }
     }
   },
   "skills": {
-    "title": "Ökosystem & Kerntechnologien"
+    "desktop": "Desktop",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "mobile": "Mobil",
+    "practice": "Softwaretechnik",
+    "learning": "Im Fokus · {topics}"
   },
   "faq": {
-    "title": "Häufig gestellte Fragen",
-    "emailPrompt": "Etwas nicht beantwortet? Schreiben Sie mir an",
-    "hiringTitle": "Suchen Sie jemanden für eine passende Stelle?",
-    "hiringBody": "Ich bin offen für Festanstellung, Werkverträge und freiberufliche Arbeit — vor Ort in Marokko oder remote. Gerne gehe ich jede der Fallstudien im Detail durch.",
-    "getInTouch": "Kontakt aufnehmen",
+    "title": "Häufige Fragen",
     "items": [
       {
-        "question": "Welche Art von Position suchen Sie?",
-        "answer": "Full-Stack-Positionen in Festanstellung, auf Vertragsbasis oder freiberuflich. Ich schließe derzeit ein Praktikum bei Mooroot in Tanger ab und bin offen für Arbeit vor Ort in Marokko oder remote mit internationalen Teams. Ein Remote-Praktikum bei einem Unternehmen in Deutschland habe ich bereits erfolgreich abgeschlossen."
+        "question": "Welche Stelle suchen Sie?",
+        "answer": "Ich suche eine Vollzeitstelle, am liebsten in der Backend-Entwicklung mit C# und .NET."
       },
       {
-        "question": "Wo befinden Sie sich und wie funktioniert die Zusammenarbeit über Zeitzonen hinweg?",
-        "answer": "Tanger, Marokko — UTC+1, die meiste Zeit des Jahres dieselbe Zeitzone wie Berlin und Paris und eine Stunde vor London. Während meines Praktikums bei Pragmatic Minds in Kirchheim unter Teck habe ich den gesamten deutschen Arbeitstag ohne Reibungsverluste mitgearbeitet."
+        "question": "Arbeiten Sie auch remote?",
+        "answer": "Ja. Ich lebe in Tanger und kann sowohl remote als auch vor Ort in Marokko arbeiten."
       },
       {
-        "question": "Wie sieht Ihr Tech-Stack in der Praxis aus?",
-        "answer": "Laravel und PHP für den Großteil der Backend-Arbeit. Go überall dort, wo ein Dienst klein und schnell sein muss. React mit TypeScript im Frontend, meist über Inertia oder Next.js. Dazu MySQL und PostgreSQL, Docker, GitHub Actions und Tailwind. CampusOS und AttendanceFlow sind hier vollständig dokumentiert."
-      },
-      {
-        "question": "Wie nähern Sie sich einem unbekannten System?",
-        "answer": "Ich möchte zuerst das Datenmodell, die Systemgrenzen und mögliche Fehlerzustände verstehen, bevor ich auf die Feature-Liste schaue. Saubere Schichten zahlen sich nur aus, wenn sie früh festgelegt werden — in den ersten Tagen lese ich daher Migrationen und verfolge Requests Ende-zu-Ende."
-      },
-      {
-        "question": "Schreiben Sie wirklich Tests?",
-        "answer": "Ja. AttendanceFlow hat 61 PHPUnit-Tests und CampusOS 69 — mit gezielter Abdeckung für kritische Bereiche wie Token-Fälschung, Ablaufzeiten, Geofence-Grenzen, Subnetz-Prüfung und Score-Berechnung. TDD ist für mich der Weg, Korrektheit zu verifizieren, keine nachträgliche Kennzahl."
-      },
-      {
-        "question": "Wie gehen Sie mit Sicherheit und Datenschutz um?",
-        "answer": "RBAC, OAuth2 und DSGVO-bewusste Datenverarbeitung gehören in denselben Commit wie das Feature selbst, nicht in einen nachträglichen Check vor dem Launch. Bei CampusOS lief die gesamte KI-Inferenz lokal über Ollama und Mistral, damit regulierte Studierendendaten das Campus-Netzwerk nie verlassen."
-      },
-      {
-        "question": "Wie erreicht man Sie am schnellsten?",
-        "answer": "Per E-Mail an abdelhay.mallouli@gmail.com — ich antworte innerhalb von zwei Tagen. Lebenslauf und LinkedIn sind oben auf der Seite verlinkt, und ich stelle Ihnen jede der Fallstudien gerne persönlich vor."
+        "question": "Übernehmen Sie auch freiberufliche Aufträge?",
+        "answer": "Gelegentlich übernehme ich Aufträge für Websites. Schreiben Sie mir kurz, was Sie brauchen und bis wann. Dann kann ich Ihnen sagen, ob ich Zeit dafür habe."
       }
     ]
   },
   "showcase": {
-    "watermark": "Projekte",
+    "viewProject": "Projekt ansehen",
     "heading": "Ausgewählte Projekte",
-    "viewAll": "Alle {count} Projekte ansehen",
-    "viewProject": "Projekt ansehen"
+    "viewAll": "Alle {count} Projekte ansehen"
   },
   "projects": {
     "metaTitle": "Projekte",
-    "metaDescription": "Ein vollständiges Archiv meiner Entwicklungsarbeit, filterbar nach Technologie.",
+    "metaDescription": "Webanwendungen, Kundenwebsites und C#-Tools von Abdelhay Mallouli mit Screenshots, Quellcode und technischen Entscheidungen.",
     "count": "{count, plural, one {# Projekt} other {# Projekte}}",
-    "title": "Alles, was ich gebaut habe.",
-    "description": "Nach Kategorie filtern oder nach Technologien suchen. Jedes Projekt führt zu einer vollständigen Fallstudie.",
-    "searchPlaceholder": "Projekte oder Technologien suchen",
+    "title": "Alle Projekte",
+    "back": "Zurück zur Auswahl",
+    "searchPlaceholder": "Projekt oder Technik suchen",
     "searchLabel": "Projekte durchsuchen",
     "clearSearch": "Suche zurücksetzen",
     "filterLabel": "Nach Kategorie filtern",
     "all": "Alle",
     "empty": "Keine passenden Projekte.",
     "reset": "Filter zurücksetzen",
-    "thumbnailPlaceholder": "{title} — Platzhalterbild"
+    "thumbnailPlaceholder": "{title} — Platzhalterbild",
+    "web": "Web",
+    "desktop": "Desktop",
+    "mobile": "Mobil",
+    "client": "Kundenprojekte"
   },
   "caseStudy": {
+    "zoomIn": "Vergrößern",
+    "zoomOut": "An Fenster anpassen",
+    "preview": "Screenshots von {title} anzeigen",
+    "previous": "Vorheriger Screenshot",
+    "next": "Nächster Screenshot",
+    "close": "Vorschau schließen",
+    "openScreen": "Screenshot von {title} in einem neuen Tab öffnen",
     "notFound": "Projekt nicht gefunden",
     "allProjects": "Alle Projekte",
     "visitSite": "Website besuchen",
-    "sourceCode": "Quellcode",
-    "overview": "Überblick",
-    "stack": "Stack",
+    "sourceCode": "Auf GitHub ansehen",
+    "overview": "Zum Projekt",
+    "stack": "Technologien",
     "myRole": "Meine Rolle",
     "links": "Links",
     "liveSite": "Live-Website",
-    "problem": "Das Problem",
-    "approach": "Der Ansatz",
-    "whatWasHard": "Was schwierig war",
-    "tradeoff": "Kompromiss",
+    "features": "Umsetzung",
+    "previousProject": "Vorheriges Projekt",
+    "signIn": "Anmeldung bei {title}",
     "moreScreens": "Weitere Ansichten",
-    "results": "Ergebnisse",
     "nextProject": "Nächstes Projekt",
     "screenshots": "Screenshots",
     "facts": {
@@ -256,28 +250,35 @@
       "year": "Jahr",
       "duration": "Dauer",
       "status": "Status"
-    }
+    },
+    "website": "Kundenwebsite",
+    "application": "Anwendung",
+    "development": "In Entwicklung",
+    "console": "Konsolenanwendung",
+    "decisions": "Technische Entscheidungen",
+    "tradeoff": "Abwägung",
+    "sample": "Konsolenausgabe mit Beispielaufgaben",
+    "live": "Online",
+    "flow": "So funktioniert die Anmeldung"
   },
   "bewerbung": {
     "metaTitle": "Bewerbung",
-    "metaDescription": "Bewerbungsübersicht — Erfahrung, Arbeitsweise und Verfügbarkeit, geschrieben für Personalverantwortliche.",
+    "metaDescription": "Meine Erfahrung als Softwareentwickler, meine Arbeitsweise und meine Kontaktdaten.",
     "back": "Zurück zum Portfolio",
     "downloadResume": "Lebenslauf herunterladen",
     "scheduleCall": "Gespräch vereinbaren",
-    "whatIBring": "Was ich mitbringe",
+    "whatIBring": "Wie ich arbeite",
     "experience": "Berufserfahrung",
     "languages": "Sprachen",
     "close": "Sprechen wir.",
     "availability": "Verfügbar für {modes}. Per E-Mail erreichen Sie mich am schnellsten.",
-    "modes": "Festanstellung, Werkvertrag, freiberufliche Webentwicklung",
-    "eyebrow": "Bewerbung",
-    "headline": "Was ich in Ihr Team einbringe.",
-    "intro": "Was ich mache, wie ich arbeite und wo ich es eingesetzt habe — mit den technischen Details, die Entscheider vor dem ersten Gespräch brauchen.",
+    "modes": "eine Festanstellung in der Softwareentwicklung und freiberufliche Projekte",
+    "headline": "Softwareentwickler aus Tanger.",
+    "intro": "Ich suche eine Vollzeitstelle, in der ich Backend-Dienste entwickeln und alltägliche Aufgaben vereinfachen kann. Ich habe mit Teams in Marokko und Deutschland gearbeitet. Zurzeit liegt mein Schwerpunkt auf C# und .NET.",
     "pitch": [
-      "Ich liefere Ende-zu-Ende: Datenmodell, API, Oberfläche, Deployment. SOLID-Prinzipien und Atomic Design definieren klare Schnittstellen, sodass kein Feature an Übergaben hängen bleibt.",
-      "Ich teste dort, wo es zählt. TDD mit PHPUnit ist Teil meines Entwicklungsprozesses, kein nachträglicher Haken.",
-      "Ich habe Produktivsysteme mit Laravel, Go und KI-Integrationen ausgeliefert — im internen Team in Tanger ebenso wie remote für ein Team in Deutschland.",
-      "Ich schreibe Code für den nächsten Leser. Review-Feedback setze ich konstruktiv um, statt es zu verteidigen."
+      "Ich pflege bestehenden Code und entwickle neue Funktionen im Backend und in der Oberfläche.",
+      "Ich halte Änderungen klein und schreibe Tests für Regeln, die man leicht übersieht.",
+      "Wenn ein Ablauf zu viele Schritte hat, lasse ich ihn mir zuerst von den Menschen zeigen, die ihn täglich nutzen."
     ]
   },
   "about": {
@@ -285,18 +286,10 @@
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "email": "E-Mail",
-    "portraitPlaceholder": "{name} — Platzhalter für Porträt",
+    "intro": "Ich bin Abdelhay, Softwareentwickler aus Tanger. Angefangen habe ich mit Webentwicklung. Bald wollte ich wissen, was hinter der Oberfläche passiert.",
     "paragraphs": [
-      "Ich bin Full-Stack-Entwickler aus Tanger. Die meisten Systeme, an denen ich arbeite, haben reale Konsequenzen — Anwesenheitsnachweise, Prüfungszulassungen oder Risikobewertungen. Das erfordert eine andere Verantwortung als ein beliebiges Frontend-Feature.",
-      "Wenn ein System darüber entscheidet, ob jemand zur Prüfung zugelassen wird, zählt Korrektheit vor Cleverness. Ich beginne nicht bei der Oberfläche, sondern beim Datenmodell, durchdenke jeden Fehlerfall und baue das Frontend erst, wenn das Fundament steht.",
-      "Die Remote-Arbeit für ein deutsches Team hat meine Arbeitsweise geprägt. Ich konnte Entscheidungen nicht am Schreibtisch erklären — die Commit-Historie und der Code mussten über Zeitzonen und Sprachgrenzen hinweg für sich sprechen.",
-      "Im Backend verbringe ich die meiste Zeit, weil sich Fehler dort potenzieren. Eine Oberfläche lässt sich an einem Nachmittag neu gestalten, mit einem fehlerhaften Datenbankschema lebt man jahrelang. Aus demselben Grund betreibe ich KI auf eigener Infrastruktur statt externer APIs.",
-      "Ich habe mich mehr als einmal für Korrektheit statt Geschwindigkeit entschieden. Lieber übergebe ich vier Systeme, die ich Zeile für Zeile erklären kann, als zwanzig, die ich ungern wieder öffne."
-    ],
-    "facts": [
-      { "label": "Standort", "value": "Tanger, Marokko" },
-      { "label": "Fokus", "value": "Backend-Architektur, Full-Stack-Umsetzung" },
-      { "label": "Aktuell", "value": "Offen für neue Aufgaben" }
+      "Heute arbeite ich mit C# und .NET und lerne, wie ich mit WPF Anwendungen für Windows entwickle.",
+      "Ich lasse mir gerne zeigen, wie jemand eine Aufgabe im Alltag erledigt. Gemeinsam finden wir heraus, welche Schritte sich automatisieren lassen."
     ]
   },
   "common": {
@@ -304,10 +297,19 @@
   },
   "notFound": {
     "metaTitle": "Seite nicht gefunden",
-    "eyebrow": "404",
     "title": "Diese Seite existiert nicht.",
     "description": "Der Link ist möglicherweise veraltet oder die Seite wurde verschoben. Die Projekte sind alle noch da.",
     "home": "Zurück zur Startseite",
     "projects": "Projekte ansehen"
+  },
+  "architecture": {
+    "title": "So greifen die Teile ineinander",
+    "menu": "MainMenu liest Befehle und zeigt Ergebnisse in der Konsole an.",
+    "manager": "TaskManager validiert Aufgaben, sortiert Prioritäten und prüft Fristen.",
+    "contract": "ITaskRepository legt fest, wie Aufgaben geladen, erstellt, geändert und gelöscht werden.",
+    "json": "JsonTaskRepository liest und schreibt die Aufgaben in tasks.json.",
+    "fake": "FakeTaskRepository hält Testdaten im Speicher und lässt die Aufgabendatei unverändert.",
+    "tests": "Tests für überfällige Aufgaben ansehen",
+    "source": "Quelldatei ansehen"
   }
 }

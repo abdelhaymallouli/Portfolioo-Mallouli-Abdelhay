@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useLenis } from "lenis/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUp, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/atoms/Container";
@@ -37,34 +36,39 @@ export function Navbar({
 }) {
   const t = useTranslations("nav");
   const reduceMotion = useReducedMotion();
-  const [scrolled, setScrolled] = useState(false);
-  const [passedHero, setPassedHero] = useState(false);
+  const [scrolled, setScrolled] = useState<boolean | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [nearFooter, setNearFooter] = useState(false);
 
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const hideBar = trackSections && scrolled && nearFooter && !menuOpen;
+
+  // Native fragments work even when the visitor revisits the current hash.
+  const SectionLink = trackSections ? "a" : Link;
   const activeSection = useActiveSection(trackSections ? SECTION_IDS : []);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      setPassedHero(window.scrollY > window.innerHeight);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Hide navbar and show scroll-to-top when the footer is in view
+  // A short results page can expose the footer even before the first scroll.
   useEffect(() => {
+    if (!trackSections) return;
     const footer = document.querySelector("footer");
     if (!footer) return;
     const observer = new IntersectionObserver(
-      ([entry]) => setNearFooter(entry.isIntersecting),
-      { threshold: 0.05 }
+      ([entry]) => setNearFooter(entry.intersectionRatio >= 0.6),
+      { threshold: 0.6 }
     );
     observer.observe(footer);
     return () => observer.disconnect();
-  }, []);
+  }, [trackSections]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -72,14 +76,26 @@ export function Navbar({
     const prev = html.style.overflow;
     html.style.overflow = "hidden";
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const close = () => setMenuOpen(false);
+    const outside = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) close();
     };
-    window.addEventListener("keydown", onKey);
-
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      close();
+      toggle.current?.focus();
+    };
+    wide.addEventListener("change", close);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     return () => {
       html.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
     };
   }, [menuOpen]);
 
@@ -88,55 +104,22 @@ export function Navbar({
   // page, which never change `pathname`, so an effect would miss them.
   const closeMenu = () => setMenuOpen(false);
 
-  /*
-   * Use Lenis for the scroll-to-top FAB so the easing stays consistent with
-   * the rest of the page. `window.scrollTo` bypasses Lenis and produces a
-   * jarring jump when smooth-scroll is active on desktop.
-   *
-   * Lenis is null on mobile/touch (SmoothScroll disables it on coarse
-   * pointers) and when `prefers-reduced-motion` is on. In those cases the
-   * hook returns null and we fall back to the native instant scroll.
-   */
-  const lenis = useLenis();
-  const scrollToTop = () => {
-    if (lenis) {
-      lenis.scrollTo(0, { duration: 1.2 });
-    } else {
-      window.scrollTo({ top: 0 });
-    }
-  };
-
   return (
     <>
-    {/* Scroll-to-top FAB */}
     <AnimatePresence>
-      {passedHero && (
-        <motion.button
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.85 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.85 }}
-          transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0, 0, 0.2, 1] }}
-          onClick={scrollToTop}
-          aria-label={t("backToTop")}
-          className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-primary shadow-lift transition-all duration-200 hover:scale-110 hover:shadow-xl sm:bottom-8 sm:right-8"
-        >
-          <ArrowUp className="h-5 w-5 text-ink" aria-hidden="true" />
-        </motion.button>
-      )}
-    </AnimatePresence>
-
-    <AnimatePresence>
-    {!nearFooter && (
+    {!hideBar && (
     <motion.header
+      ref={header}
       initial={{ opacity: 1, y: 0 }}
-      animate={{ opacity: nearFooter ? 0 : 1, y: reduceMotion ? 0 : nearFooter ? -80 : 0 }}
+      animate={{ opacity: 1, y: 0 }}
       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -80 }}
       transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0, 0, 0.2, 1] }}
-      className="fixed inset-x-0 top-4 z-50 mx-auto w-full lg:max-w-[calc(100%-4rem)]">
+      className="fixed inset-x-0 top-3 sm:top-4 z-50 mx-auto w-full lg:max-w-[calc(100%-4rem)]">
       <Container>
         <div
           className={cn(
-            "rounded-xl transition-all duration-300 ease-out",
+            "rounded-xl",
+            scrolled === null ? "nav-initial" : "transition-colors duration-200 ease-out",
             /*
              * Transparent at rest only where something dark sits behind it —
              * i.e. the home hero, where a fill would read as a second box
@@ -148,32 +131,21 @@ export function Navbar({
              * immediately.
              */
             scrolled || menuOpen || !darkHero
-              ? "border border-white/10 bg-black/80 backdrop-blur-lg"
+              ? "border border-white/10 bg-black/85 backdrop-blur-lg"
               : "border border-transparent",
           )}
         >
-          <div className="flex h-16 items-center justify-between gap-8 px-4 sm:px-5">
-            {/*
-             * Wordmark: the monogram in a brand-fill tile, with the full name
-             * beside it. The name is hidden below `sm` — at that width it was
-             * competing with the CTA for the same row — but the mark stays,
-             * so the bar is never anonymous.
-             */}
-            <Link
+          <div className="flex h-14 items-center justify-between gap-3 px-3 sm:h-16 sm:px-5 lg:gap-3 xl:gap-6">
+            <Link prefetch={false}
               href="/"
               onClick={closeMenu}
               aria-label={t("home", { name: SITE.name })}
-              /* `outline-accent`, matching every other focus ring on the site
-                 (globals.css). This was the one place the brand fill doubled
-                 as a focus indicator, which also put the ring directly on the
-                 logo tile painted in that same colour — the one background it
-                 cannot show up against. */
-              className="group/logo flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="group/logo flex min-h-11 shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary transition-transform duration-200 ease-out group-hover/logo:-rotate-6">
                 <Logo className="h-full w-full text-ink" />
               </span>
-              <span className="hidden text-body font-medium tracking-tight text-white sm:inline">
+              <span className="text-sm font-brand font-medium tracking-tight text-white sm:text-body">
                 {SITE.name}
               </span>
             </Link>
@@ -181,18 +153,18 @@ export function Navbar({
             {/* Desktop nav */}
             <nav
               aria-label={t("primary")}
-              className="hidden items-baseline gap-2 md:flex"
+              className="hidden items-baseline xl:gap-2 lg:flex"
             >
               {NAV_LINKS.map((link) => {
                 const active = trackSections && activeSection === link.id;
 
                 return (
-                  <Link
+                  <SectionLink
                     key={link.href}
-                    href={link.href}
+                    href={trackSections ? `#${link.id}` : link.href}
                     aria-current={active ? "true" : undefined}
                     className={cn(
-                      "relative px-3 py-2 text-sm font-medium transition-colors duration-200",
+                      "relative px-2 xl:px-3 py-3 text-sm whitespace-nowrap font-medium transition-colors duration-200",
                       active ? "text-white" : "text-white/70 hover:text-white",
                     )}
                   >
@@ -206,13 +178,13 @@ export function Navbar({
                         className="absolute inset-x-3 -bottom-0.5 h-px bg-primary"
                       />
                     )}
-                  </Link>
+                  </SectionLink>
                 );
               })}
             </nav>
 
             <div className="flex items-center gap-2">
-              <LocaleSwitcher className="hidden sm:flex" />
+              <LocaleSwitcher className="hidden sm:flex" onSelect={closeMenu} />
 
               {/*
                * Straight to mail rather than to an in-page anchor: the
@@ -222,18 +194,19 @@ export function Navbar({
               <ButtonLink
                 href={`mailto:${SITE.email}`}
                 size="sm"
-                className="hidden sm:inline-flex"
+                className="hidden min-h-11 sm:inline-flex lg:pointer-fine:min-h-9"
               >
                 {t("getInTouch")}
               </ButtonLink>
 
               <button
+                ref={toggle}
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
                 aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
-                className="-mr-1 grid h-10 w-10 place-items-center rounded-lg text-white transition-colors duration-200 hover:bg-white/10 md:hidden"
+                className="-mr-1 grid size-11 place-items-center rounded-lg text-white transition-colors duration-200 hover:bg-white/10 lg:hidden"
               >
                 {menuOpen ? (
                   <X className="h-5 w-5" aria-hidden="true" />
@@ -254,41 +227,45 @@ export function Navbar({
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0, 0, 0.2, 1] }}
-                className="overflow-hidden md:hidden"
+                className="overflow-hidden lg:hidden"
               >
-                <div className="flex flex-col px-4 pb-4 sm:px-5">
+                <div data-lenis-prevent className="flex max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom))] [@media(max-height:480px)]:grid [@media(max-height:480px)]:grid-cols-2 [@media(max-height:480px)]:gap-x-4 flex-col overflow-y-auto overscroll-contain px-4 pb-4 sm:px-5">
                   {NAV_LINKS.map((link) => (
-                    <Link
+                    <SectionLink
                       key={link.href}
-                      href={link.href}
+                      href={trackSections ? `#${link.id}` : link.href}
                       onClick={closeMenu}
-                      className="border-t border-white/10 py-3.5 text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                      aria-current={trackSections && activeSection === link.id ? "location" : undefined}
+                      className="border-t border-white/10 py-3.5 text-base text-white/85 hover:text-white aria-current:text-primary"
                     >
                       {t(link.id)}
-                    </Link>
+                    </SectionLink>
                   ))}
-                  <Link
+                  <Link prefetch={false}
                     href="/projects"
                     onClick={closeMenu}
-                    className="border-t border-white/10 py-3.5 text-sm text-white/70 transition-colors duration-200 hover:text-white"
+                    className="border-t border-white/10 py-3.5 text-base text-white/85 hover:text-white aria-current:text-primary"
                   >
                     {t("allProjects")}
                   </Link>
 
                   {/* The switcher is hidden beside the CTA below `sm`, so the
                       sheet is where it lives on a phone. */}
-                  <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-                    <span className="text-sm text-white/50">
+                  <div className="flex items-center justify-between border-t border-white/10 pt-3 sm:hidden">
+                    <span className="text-sm text-white/75">
                       {t("language")}
                     </span>
-                    <LocaleSwitcher />
+                    <LocaleSwitcher onSelect={closeMenu} />
                   </div>
 
+                  <ButtonLink href={`mailto:${SITE.email}`} className="mt-4 min-h-11 w-full shrink-0 sm:hidden" onClick={closeMenu}>
+                    {t("getInTouch")}
+                  </ButtonLink>
                   <ButtonLink
                     href={SITE.resumeHref}
                     variant="secondary"
                     size="md"
-                    className="mt-4 w-full"
+                    className="mt-3 min-h-11 w-full shrink-0"
                     onClick={closeMenu}
                   >
                     {t("downloadResume")}

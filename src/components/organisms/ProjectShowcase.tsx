@@ -2,8 +2,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/atoms/Container";
 import { ButtonLink } from "@/components/atoms/Button";
-import { Watermark } from "@/components/atoms/Watermark";
+import { SectionHeading } from "@/components/atoms/SectionHeading";
 import { ProjectShowcaseCard } from "@/components/molecules/ProjectShowcaseCard";
+import { localisedPath } from "@/i18n/routing";
 import { Reveal } from "@/components/motion/Reveal";
 import {
   getLocalizedFeaturedProjects,
@@ -22,18 +23,18 @@ import {
  * into a rhythm the eye can predict and skip past.
  */
 const SPANS = [
-  "md:col-span-7 lg:col-span-9",
-  "md:col-span-7 lg:col-span-5",
-  "md:col-span-7 lg:col-span-5",
-  "md:col-span-7 lg:col-span-9",
+  "sm:col-span-7 lg:col-span-9",
+  "sm:col-span-7 lg:col-span-5",
+  "sm:col-span-7 lg:col-span-5",
+  "sm:col-span-7 lg:col-span-9",
 ] as const;
 
 /** `sizes` must track SPANS, or the browser fetches the wrong candidate. */
 const SIZES = [
-  "(min-width: 1024px) 64vw, (min-width: 768px) 50vw, 100vw",
-  "(min-width: 1024px) 36vw, (min-width: 768px) 50vw, 100vw",
-  "(min-width: 1024px) 36vw, (min-width: 768px) 50vw, 100vw",
-  "(min-width: 1024px) 64vw, (min-width: 768px) 50vw, 100vw",
+  "(min-width: 1024px) 64vw, (min-width: 640px) 50vw, 100vw",
+  "(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw",
+  "(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 100vw",
+  "(min-width: 1024px) 64vw, (min-width: 640px) 50vw, 100vw",
 ] as const;
 
 /**
@@ -50,57 +51,49 @@ export async function ProjectShowcase() {
   return (
     <section
       id="work"
-      className="relative scroll-mt-24 py-section-sm md:py-section"
+      className="py-section-sm md:py-section"
     >
-      <Container className="relative">
-        <Watermark className="left-8 -top-16 sm:-left-6  lg:left-8 lg:-top-48 z-0">
-          {t("watermark")}
-        </Watermark>
+      <Container>
+        <SectionHeading title={t("heading")} />
+        <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-8 sm:mt-8 sm:grid-cols-14 lg:gap-5">
+          {featured.slice(0, 4).map((project, index) => {
+            const spanClass =
+              featured.length === 1
+                ? "col-span-1 sm:col-span-14 [--tile:clamp(18rem,55vw,37.5rem)]"
+                : `${SPANS[index % SPANS.length]} [--tile:clamp(15rem,74vw,23rem)] sm:[--tile:clamp(15rem,34vw,20rem)] lg:[--tile:clamp(19rem,31vw,25rem)]`;
+            const sizeValue =
+              featured.length === 1
+                ? "(min-width: 1024px) 90vw, 100vw"
+                : SIZES[index % SIZES.length];
 
-        {/*
-         * The watermark is `aria-hidden`, so without this the section would
-         * have no heading at all and its tiles would float free in the
-         * document outline. Visually hidden because the giant ghost word
-         * already does the labelling job on screen.
-         */}
-        <h2 className="sr-only">{t("heading")}</h2>
-
-        {/*
-        
-         * Cap height, not box height, sets these. The watermark's box is
-         * 87.5 / 175 / 245px, but Inter's capitals fill only ~70% of that and
-         * sit low in it — measuring from the box top left an obvious dead gap
-         * above the cards. These land the card edge just past the baseline so
-         * the word is cut, not floating clear of it.
-         */}
-        <div className="relative z-10 mt-14 grid grid-cols-1 gap-6 md:mt-28 md:grid-cols-14 lg:mt-40">
-          {featured.slice(0, 4).map((project, index) => (
-            <Reveal
-              key={project.slug}
-              delay={index * 0.05}
-              offset={16}
-              className={`${SPANS[index]} h-[340px] md:h-[440px]`}
-            >
-              {/*
-               * No `priority`: this grid sits below the fold on every
-               * viewport, so eager-loading it would compete with the hero for
-               * the preload slot without ever being the LCP element.
-               */}
-              <ProjectShowcaseCard
-                project={project}
-                sizes={SIZES[index]}
-                className="h-full"
-              />
-            </Reveal>
-          ))}
+            return (
+              <Reveal
+                key={project.slug}
+                delay={index * 0.05}
+                offset={16}
+                className={spanClass}
+              >
+                {/*
+                 * No `priority`: this grid sits below the fold on every
+                 * viewport, so eager-loading it would compete with the hero for
+                 * the preload slot without ever being the LCP element.
+                 */}
+                <ProjectShowcaseCard
+                  project={project}
+                  sizes={sizeValue}
+                  className="h-full"
+                />
+              </Reveal>
+            );
+          })}
         </div>
 
         {/*
          * The only route to the full archive now that the case-study section
          * is gone — without it the four featured tiles are a dead end.
          */}
-        <Reveal delay={0.1} className="relative z-10 mt-12">
-          <ButtonLink href="/projects" variant="secondary" size="lg">
+        <Reveal delay={0.1} className="mt-8 sm:mt-10">
+          <ButtonLink href={localisedPath("/projects", locale)} variant="secondary" className="min-h-12 max-sm:w-full">
             {t("viewAll", { count: VISIBLE_PROJECTS.length })}
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-200 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"

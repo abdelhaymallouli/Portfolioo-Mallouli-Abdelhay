@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { useInView, useMotionValue, useSpring } from "framer-motion";
+import { useMotionPreference } from "@/hooks/useMotionPreference";
 
 interface CounterProps {
   value: number;
   suffix?: string;
   prefix?: string;
   decimals?: number;
+  minDigits?: number;
   className?: string;
 }
 
@@ -23,11 +25,12 @@ export function Counter({
   suffix = "",
   prefix = "",
   decimals = 0,
+  minDigits = 1,
   className,
 }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
 
   const motionValue = useMotionValue(0);
   const spring = useSpring(motionValue, { stiffness: 60, damping: 20 });
@@ -47,7 +50,7 @@ export function Counter({
       <span className="sr-only">{label}</span>
       <span aria-hidden="true">
         {prefix}
-        {rendered.toFixed(decimals)}
+        {rendered.toFixed(decimals).padStart(minDigits, "0")}
         {suffix}
       </span>
     </span>

@@ -1,16 +1,13 @@
 "use client";
 
-import { useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import {
-  useScroll,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { Container, Section } from "@/components/atoms/Container";
-import { SectionHeading } from "@/components/atoms/SectionHeading";
+import { HeroBackdrop } from "@/components/atoms/HeroBackdrop";
+import { JourneyArc } from "@/components/atoms/JourneyArc";
 import { buildMilestones, type Milestone } from "@/utils/career";
 import { JourneySpine } from "./JourneySpine";
 import { JourneyCard } from "./JourneyCard";
@@ -23,59 +20,82 @@ const MilestoneDialog = dynamic(
   { ssr: false },
 );
 
-/**
- * Journey — composes the career timeline section:
- * scroll progress tracking, serpentine spine, milestone cards, and detail modal.
- */
+/** The timeline stays readable independently of scroll position. */
 export function Journey() {
   const t = useTranslations("journey");
   const tCareer = useTranslations("career");
-  const reduceMotion = useReducedMotion();
-  const trackRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useMotionPreference();
+  const trackRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
   const [open, setOpen] = useState<Milestone | null>(null);
   const milestones = useMemo(() => buildMilestones(tCareer), [tCareer]);
 
+  const entries = milestones.filter(({ kind }) => kind !== "Outlook");
   const { scrollYProgress } = useScroll({
     target: trackRef,
-    offset: ["start 0.75", "end 0.85"],
+    offset: ["start center", "end center"],
   });
 
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  // Measure only when row geometry changes. Scroll frames read cached boundaries.
+  const boundaries = useRef<number[]>([]);
+  useEffect(() => {
+    const list = trackRef.current;
+    if (!list) return;
+    const rows = Array.from(list.children) as HTMLLIElement[];
+    const observer = new ResizeObserver(() => {
+      const height = list.offsetHeight;
+      if (!height) return;
+      boundaries.current = rows.map((row) => row.offsetTop / height);
+      const progress = scrollYProgress.get();
+      setActive(Math.max(0, boundaries.current.findLastIndex((top) => top <= progress)));
+    });
+    for (const row of rows) observer.observe(row);
+    return () => observer.disconnect();
+  }, [milestones, scrollYProgress]);
 
-  const spineClip = useTransform(progress, (v) => {
-    const pct = Math.min(100, Math.max(0, v * 100));
-    return `inset(0 0 ${100 - pct}% 0)`;
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    setActive(Math.max(0, boundaries.current.findLastIndex((top) => top <= progress)));
   });
 
   return (
-    <Section id="journey" tone="subtle">
-      <Container>
-        <SectionHeading
-          eyebrow={t("eyebrow")}
-          title={t("title")}
-          description={t("description")}
-        />
+    <Section id="journey" tone="subtle" className="scroll-mt-12 pb-0 md:pb-0">
+      <Container className="grid items-start gap-7 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+        <header className="relative isolate overflow-hidden rounded-3xl bg-surface-dark text-white md:sticky md:top-28 [@media(max-height:560px)]:static">
+          <HeroBackdrop />
+          <div className="relative p-6 pb-0 lg:p-9 lg:pb-0">
+            <h2 className="section-title">
+              {t("title")}
+            </h2>
+            <p className="mt-3 max-w-[35ch] text-pretty text-meta leading-6 text-white/75">
+              {t("description")}
+            </p>
+          </div>
+          <div className="mt-4 sm:mt-6 lg:mt-10">
+            <JourneyArc active={active} count={milestones.length} />
+          </div>
+          <div aria-hidden="true" className="relative flex items-end justify-between gap-4 bg-surface-dark px-6 pb-6 lg:px-9 lg:pb-9">
+            <motion.span key={milestones[active].year} initial={reduceMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="text-[clamp(2.75rem,5.2vw,4.75rem)] font-medium leading-none tracking-[-0.06em]">
+              {milestones[active].kind === "Outlook" ? "→" : milestones[active].year}
+            </motion.span>
+            <span className="mb-1 font-mono text-xs text-white/65">
+              {milestones[active].kind === "Outlook" ? t("kind.Outlook") : (
+                <>
+                  <span className="text-primary">{String(active + 1).padStart(2, "0")}</span>
+                  {" / "}{String(entries.length).padStart(2, "0")}
+                </>
+              )}
+            </span>
+          </div>
+        </header>
 
-        <div ref={trackRef} className="relative mt-16 lg:mt-24">
-          <JourneySpine
-            count={milestones.length}
-            spineClip={spineClip}
-            reduceMotion={Boolean(reduceMotion)}
-          />
-
-          <ol className="relative">
+        <div className="relative min-w-0">
+          <JourneySpine progress={scrollYProgress} reduceMotion={Boolean(reduceMotion)} />
+          <ol ref={trackRef} className="relative">
             {milestones.map((milestone, index) => (
               <JourneyCard
-                key={`${milestone.year}-${milestone.title}`}
+                key={milestone.sortKey}
                 milestone={milestone}
-                index={index}
-                count={milestones.length}
-                progress={progress}
-                reduceMotion={Boolean(reduceMotion)}
+                active={index === active}
                 onOpen={setOpen}
               />
             ))}
@@ -83,7 +103,15 @@ export function Journey() {
         </div>
       </Container>
 
-      <MilestoneDialog milestone={open} onClose={() => setOpen(null)} />
+      {open && (
+        <MilestoneDialog
+          entries={entries}
+          stopCount={milestones.length}
+          index={entries.findIndex((item) => item.sortKey === open.sortKey)}
+          onSelect={setOpen}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </Section>
   );
 }
