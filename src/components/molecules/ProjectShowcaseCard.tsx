@@ -23,7 +23,7 @@ export async function ProjectShowcaseCard({
       href={`/projects/${project.slug}`}
       className={cn(styles.card, "group relative block rounded-3xl focus-visible:outline-offset-4", className)}
     >
-      <div aria-hidden="true" className="relative h-[var(--tile)] overflow-hidden rounded-2xl bg-surface-dark sm:rounded-3xl">
+      <div aria-hidden="true" className="relative [content-visibility:auto] h-[var(--tile)] overflow-hidden rounded-2xl bg-surface-dark sm:rounded-3xl">
         <div className="absolute inset-0 transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-visible:scale-[1.03]">
           <ProjectCover project={project} sizes={sizes} format="showcase" />
         </div>

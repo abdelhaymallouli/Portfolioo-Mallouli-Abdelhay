@@ -368,3 +368,32 @@ main :is(section, div)[id] { scroll-margin-top: 0; }
   background-color: color-mix(in srgb, var(--color-accent) 14%, transparent);
   color: var(--color-ink);
 }
+
+/* Offscreen sections retain their last rendered height for scroll navigation. */
+#about, #skills, #faq, footer {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--section-height);
+}
+
+#about { --section-height: 28rem; }
+#skills { --section-height: 39rem; }
+#faq { --section-height: 26rem; }
+footer { --section-height: 38rem; }
+
+@media (width < 48rem) {
+  #about { --section-height: 36rem; }
+  #skills { --section-height: 58rem; }
+  #faq { --section-height: 36rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal:not(.reveal-visible, :focus-within) {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+
+  .reveal-visible {
+    transition: opacity 450ms cubic-bezier(0, 0, 0.2, 1) var(--delay),
+                transform 450ms cubic-bezier(0, 0, 0.2, 1) var(--delay);
+  }
+}
