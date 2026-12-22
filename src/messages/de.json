@@ -178,7 +178,7 @@
     "frontend": "Frontend",
     "mobile": "Mobil",
     "practice": "Softwaretechnik",
-    "learning": "Im Fokus · {topics}"
+    "hexagonal": "Hexagonale Architektur"
   },
   "faq": {
     "title": "Häufige Fragen",
@@ -288,7 +288,7 @@
     "email": "E-Mail",
     "intro": "Ich bin Abdelhay, Softwareentwickler aus Tanger. Angefangen habe ich mit Webentwicklung. Bald wollte ich wissen, was hinter der Oberfläche passiert.",
     "paragraphs": [
-      "Heute arbeite ich mit C# und .NET und lerne, wie ich mit WPF Anwendungen für Windows entwickle.",
+      "Ich entwickle Windows-Anwendungen mit C#, .NET und WPF. Ich trenne die Geschäftslogik von der Oberfläche, damit ich sie unabhängig testen kann.",
       "Ich lasse mir gerne zeigen, wie jemand eine Aufgabe im Alltag erledigt. Gemeinsam finden wir heraus, welche Schritte sich automatisieren lassen."
     ]
   },

@@ -48,7 +48,7 @@ export async function generateMetadata({
 
   const keywords = [
     t("role"), "Abdelhay Mallouli", "Tangier", "C#", ".NET", "WPF",
-    "Laravel", "PHP", "React", "Vue", "TypeScript", "Go", "Kotlin",
+    "Laravel", "Symfony", "PHP", "React", "Vue", "TypeScript", "Go", "Kotlin",
   ];
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
@@ -132,6 +132,7 @@ function buildStructuredData({
       sameAs: [SITE.github, SITE.linkedin],
       knowsAbout: [
         "Software Development", "C#", ".NET", "WPF", "SOLID", "TDD", "DDD",
+        "Test-Driven Development", "Domain-Driven Design", "Hexagonal Architecture", "Symfony",
         "Full Stack Web Development",
         "React.js",
         "Next.js",

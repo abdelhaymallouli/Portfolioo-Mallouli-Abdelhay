@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
-import { TECH } from "@/lib/tech-icons";
+import { TECH, type TechMeta } from "@/lib/tech-icons";
 
 const technologies = Object.values(TECH);
 
-export function Technology({ label }: { label: string }) {
-  const tech = technologies.find((item) => item.label === label);
+export function Technology({
+  label,
+  tech = technologies.find(item => item.label === label),
+}: { label: string; tech?: TechMeta }) {
   return (
     <span className="group/tech inline-flex items-center gap-2">
       {tech && (

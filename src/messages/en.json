@@ -178,7 +178,7 @@
     "frontend": "Frontend",
     "mobile": "Mobile",
     "practice": "Engineering",
-    "learning": "Learning {topics}"
+    "hexagonal": "Hexagonal Architecture"
   },
   "faq": {
     "title": "Common questions",
@@ -288,7 +288,7 @@
     "email": "Email",
     "intro": "I’m Abdelhay, a software developer from Tangier. I started on the web and got curious about what happens behind the screen.",
     "paragraphs": [
-      "These days I work with C# and .NET, and I’m learning to build Windows apps with WPF.",
+      "I build Windows apps with C#, .NET and WPF. I keep the business rules separate from the interface so I can test them on their own.",
       "I like sitting down with someone who does the same task every day and figuring out which steps we can automate."
     ]
   },
